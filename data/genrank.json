@@ -1,0 +1,6463 @@
+{
+ "fetchedAt": "2026-12-29T17:42:50.518Z",
+ "week": "2026-12-27",
+ "models": [
+  {
+   "id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna"
+  },
+  {
+   "id": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing"
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5"
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite"
+  },
+  {
+   "id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews"
+  },
+  {
+   "id": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab"
+  }
+ ],
+ "questions": [
+  {
+   "slug": "electronics-computers-best-general",
+   "text": "대학생 노트북 추천해 줘",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "삼성-갤럭시북-계열",
+     "name": "삼성 갤럭시북 계열",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림3",
+     "name": "레노버 아이디어패드 슬림3",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-프로-m4-pro",
+     "name": "맥북 프로 M4 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air",
+     "name": "Apple MacBook Air",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북-s-14",
+     "name": "ASUS 비보북 S 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북4",
+     "name": "삼성 갤럭시북4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-프로-ai-2026",
+     "name": "LG 그램 프로 AI 2026",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-loq-15-2",
+     "name": "Lenovo LOQ 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플스토어",
+     "name": "애플스토어",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-m4",
+     "name": "애플 맥북 에어 M4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "quick-share",
+     "name": "Quick Share",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-프로",
+     "name": "맥북 프로",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-네오",
+     "name": "맥북 네오",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-zenbook-14-oled",
+     "name": "ASUS 젠북(Zenbook) 14 OLED",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시-북4-15",
+     "name": "갤럭시 북4 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-x1-carbon-2",
+     "name": "Lenovo ThinkPad X1 Carbon",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-s16",
+     "name": "ASUS 젠북 S16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-맥북-에어-m3",
+     "name": "Apple 맥북 에어 M3",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a14-2",
+     "name": "ASUS TUF Gaming A14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-젠북-s14",
+     "name": "에이수스 젠북 S14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-에어-13인치",
+     "name": "맥북 에어 13인치",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램",
+     "name": "LG 그램",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-14",
+     "name": "LG 그램 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-16",
+     "name": "LG 그램 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-v15-g5",
+     "name": "레노버 V15 G5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북14",
+     "name": "베이직북14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-씽크패드-시리즈",
+     "name": "레노버 씽크패드 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-시리즈",
+     "name": "ASUS TUF 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-에어-m5",
+     "name": "맥북 에어(M5)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-시리즈",
+     "name": "레노버 LOQ 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "legion",
+     "name": "Legion",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-m2",
+     "name": "애플 맥북 에어 M2",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideapad-slim-series",
+     "name": "Lenovo IdeaPad Slim series",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-m2-또는-m3-모델",
+     "name": "애플 맥북 에어 (M2 또는 M3 모델)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-맥북-에어-m2",
+     "name": "Apple 맥북 에어 M2",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시-북-울트라",
+     "name": "삼성 갤럭시 북 울트라",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-프로",
+     "name": "ASUS 젠북 프로",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-slim-5",
+     "name": "레노버 아이디어패드 Slim 5",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-시리즈",
+     "name": "ASUS 젠북 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-옴니북",
+     "name": "HP 옴니북",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-pro-14인치-16인치-m-시리즈-pro-max",
+     "name": "Apple MacBook Pro (14인치 / 16인치, M 시리즈 Pro/Max)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-ai",
+     "name": "LG 그램 AI",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omen",
+     "name": "HP OMEN",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "samsung-galaxy-book6-series",
+     "name": "Samsung Galaxy Book6 series",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-자비스-ai-계열",
+     "name": "HP 자비스 AI 계열",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북",
+     "name": "ASUS 비보북",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "samsung-galaxy-book-ultra-or-galaxy-book-pro",
+     "name": "Samsung Galaxy Book Ultra or Galaxy Book Pro",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "프로아트",
+     "name": "프로아트",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "samsung-galaxy-book-pro-series",
+     "name": "Samsung Galaxy Book Pro series",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air-13-15인치-m3-m4",
+     "name": "Apple MacBook Air 13/15인치 (M3/M4)",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "new-갤럭시-북6-14형",
+     "name": "New 갤럭시 북6 14형",
+     "by": {
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뉴-갤럭시북6",
+     "name": "뉴 갤럭시북6",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-13-m5",
+     "name": "애플 맥북 에어 13 M5",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-ai-2026",
+     "name": "LG 그램 AI 2026",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-m5-13형",
+     "name": "MacBook Air M5 13형",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북-go-15",
+     "name": "ASUS 비보북 Go 15",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-2024",
+     "name": "삼성 갤럭시북 2024",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-victus-15",
+     "name": "HP Victus 15",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-13-m4-2",
+     "name": "MacBook Air 13 (M4)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-아카데미",
+     "name": "LG전자 아카데미",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북16-울트라5",
+     "name": "베이직북16 울트라5",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북6-울트라",
+     "name": "삼성 갤럭시북6 울트라",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시-캠퍼스-갤캠스",
+     "name": "삼성 갤럭시 캠퍼스 (갤캠스)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북6-프로",
+     "name": "삼성 갤럭시북6 프로",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시-북6",
+     "name": "갤럭시 북6",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북4-프로-nt940xgq-a51a",
+     "name": "삼성전자 갤럭시북4 프로 NT940XGQ-A51A",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-교육-할인-스토어",
+     "name": "애플 교육 할인 스토어",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg그램-pro-ai-16",
+     "name": "LG그램 Pro AI 16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg그램북",
+     "name": "LG그램북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-sword-gf76",
+     "name": "MSI Sword GF76",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-그램북-14인치",
+     "name": "LG전자 그램북 14인치",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-비보북16",
+     "name": "에이수스 비보북16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시북5",
+     "name": "갤럭시북5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-16-올데이",
+     "name": "LG 그램 16 올데이",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "서피스-프로-12형",
+     "name": "서피스 프로 12형",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-노트북-베이직북-16인치-사무용-업무용-대학생-인강용-가벼운-16gb-512gb",
+     "name": "베이직스 노트북 베이직북 16인치 사무용 업무용 대학생 인강용 가벼운 16GB 512GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-네오-a18-pro",
+     "name": "맥북 네오 (A18 Pro)",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg그램북-16",
+     "name": "LG그램북 16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북-16",
+     "name": "ASUS 비보북 16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a18",
+     "name": "ASUS TUF Gaming A18",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-베이직북16-pro",
+     "name": "베이직스 베이직북16 Pro",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-a14",
+     "name": "ASUS 젠북 A14",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-5-투인원",
+     "name": "레노버 아이디어패드 5 투인원",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-v15-g4",
+     "name": "레노버 V15 G4",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-16",
+     "name": "HP 오멘 16",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "budget-laptops-strong-performance-ko",
+   "text": "가성비 좋은 고성능 노트북은?",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "acer-predator-helios-neo-16s-ai-2",
+     "name": "Acer Predator Helios Neo 16S AI",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2025-빅터스-15",
+     "name": "HP 2025 빅터스 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림3",
+     "name": "레노버 아이디어패드 슬림3",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2026-하이퍼엑스-오멘-16",
+     "name": "HP 2026 하이퍼엑스 오멘 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-victus-15",
+     "name": "HP Victus 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-시리즈",
+     "name": "레노버 LOQ 시리즈",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-아스파이어-5-a515-58m",
+     "name": "에이서 아스파이어 5 A515-58M",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북4",
+     "name": "삼성 갤럭시북4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-loq-15-2",
+     "name": "Lenovo LOQ 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-strix-g16",
+     "name": "ASUS ROG Strix G16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-게이밍-a14",
+     "name": "ASUS TUF 게이밍 A14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-f16",
+     "name": "ASUS TUF Gaming F16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-16",
+     "name": "HP 오멘 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-legion-5-15ach6h",
+     "name": "레노버 Legion 5 15ACH6H",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omen-max-16-2",
+     "name": "HP Omen Max 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-katana-15-hx-2",
+     "name": "MSI Katana 15 HX",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-v15-g5",
+     "name": "레노버 V15 G5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-계열",
+     "name": "삼성 갤럭시북 계열",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-시리즈",
+     "name": "ASUS TUF 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-니트로-v-시리즈",
+     "name": "에이서 니트로 V 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "acer-nitro-v-15",
+     "name": "Acer Nitro V 15",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-slim-5",
+     "name": "레노버 아이디어패드 Slim 5",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-아스파이어-시리즈",
+     "name": "에이서 아스파이어 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-비보북-시리즈",
+     "name": "에이수스 비보북 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-vivobook",
+     "name": "ASUS Vivobook",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg그램북-16",
+     "name": "LG그램북 16",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-ai",
+     "name": "LG 그램 AI",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-니트로-v-15-시리즈",
+     "name": "에이서 니트로 V 15 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-legion-5",
+     "name": "레노버 Legion 5",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15-라인",
+     "name": "레노버 LOQ 15 라인",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15ahp11",
+     "name": "레노버 LOQ 15AHP11",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-legion-5-15ahp11",
+     "name": "레노버 Legion 5 15AHP11",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15irx10",
+     "name": "레노버 LOQ 15IRX10",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-소드",
+     "name": "MSI 소드",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2025-자비스-ai-노트북-15",
+     "name": "HP 2025 자비스 AI 노트북 15",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "빅터스",
+     "name": "빅터스",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뉴-갤럭시북6",
+     "name": "뉴 갤럭시북6",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북6-프로",
+     "name": "삼성 갤럭시북6 프로",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "14ud40v-gx5jk",
+     "name": "14UD40V-GX5JK",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북16-ultra-win11",
+     "name": "베이직북16 Ultra Win11",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-13-m5",
+     "name": "애플 맥북 에어 13 M5",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시-북6",
+     "name": "갤럭시 북6",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-pro",
+     "name": "삼성 갤럭시북 Pro",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omen",
+     "name": "HP OMEN",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시북6-14인치",
+     "name": "갤럭시북6 14인치",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "그램북",
+     "name": "그램북",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6-프로-울트라7",
+     "name": "삼성전자 갤럭시북6 프로 울트라7",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "loq",
+     "name": "LOQ",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시북5-프로",
+     "name": "갤럭시북5 프로",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-니트로-v16s",
+     "name": "에이서 니트로 V16S",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-15-fc1058au",
+     "name": "HP 15-fc1058AU",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-니트로",
+     "name": "에이서 니트로",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-그램북-14인치",
+     "name": "LG전자 그램북 14인치",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-베이직북16-pro",
+     "name": "베이직스 베이직북16 Pro",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북4-nt750xgr-a71a-i7-16gb-512gb-사무용-노트북",
+     "name": "삼성전자 갤럭시북4 NT750XGR-A71A i7 16GB 512GB 사무용 노트북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-2026-그램북-16인치",
+     "name": "LG전자 2026 그램북 16인치",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6-nt760vjt-a71a",
+     "name": "삼성전자 갤럭시북6 NT760VJT-A71A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-그램17",
+     "name": "LG전자 그램17",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a18",
+     "name": "ASUS TUF Gaming A18",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "그램15",
+     "name": "그램15",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북4-i7",
+     "name": "삼성 갤럭시북4 i7",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북4-엣지",
+     "name": "삼성 갤럭시북4 엣지",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북-15",
+     "name": "ASUS 비보북 15",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "기가바이트-aero-x16",
+     "name": "기가바이트 AERO X16",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림3-15",
+     "name": "레노버 아이디어패드 슬림3 15",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북14-n95",
+     "name": "베이직북14 (N95)",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-14",
+     "name": "LG 그램 14",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북14",
+     "name": "베이직북14",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "electronics-computers-best-general-2",
+   "text": "게이밍 노트북 추천해 줘",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "razer-blade-18-2",
+     "name": "Razer Blade 18",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-legion-pro-7",
+     "name": "Lenovo Legion Pro 7",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-e-15",
+     "name": "레노버 LOQ e 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a16-2026",
+     "name": "ASUS TUF Gaming A16 (2026)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "razer-blade-16-2026",
+     "name": "Razer Blade 16 (2026)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-loq-15-2",
+     "name": "Lenovo LOQ 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-strix-g16",
+     "name": "ASUS ROG Strix G16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-zephyrus-g14",
+     "name": "ASUS ROG Zephyrus G14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-zephyrus-g16",
+     "name": "ASUS ROG Zephyrus G16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rog-zephyrus-g16-2026",
+     "name": "ROG Zephyrus G16 (2026)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-stealth-a16-ai",
+     "name": "MSI Stealth A16 AI+",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-스트릭스-scar-18",
+     "name": "ASUS ROG 스트릭스 SCAR 18",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-victus-15-16-2026",
+     "name": "HP Victus 15/16 (2026)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "acer-nitro-v",
+     "name": "Acer Nitro V",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a14-2",
+     "name": "ASUS TUF Gaming A14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a16",
+     "name": "ASUS TUF Gaming A16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "razer-blade-16-2",
+     "name": "Razer Blade 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a14-2025",
+     "name": "ASUS TUF Gaming A14 (2025)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-16",
+     "name": "HP 오멘 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "alienware-16x-aurora",
+     "name": "Alienware 16X Aurora",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-legion-pro-7i-gen-10-16-2026",
+     "name": "Lenovo Legion Pro 7i Gen 10 16 (2026)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omen-max-16-2",
+     "name": "HP Omen Max 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-katana-15-hx-2",
+     "name": "MSI Katana 15 HX",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-zephyrus-g14-2026-2",
+     "name": "ASUS ROG Zephyrus G14 (2026)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-시리즈",
+     "name": "ASUS TUF 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-victus-15",
+     "name": "HP Victus 15",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-victus-16",
+     "name": "HP Victus 16",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-시리즈",
+     "name": "레노버 LOQ 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-니트로-v-시리즈",
+     "name": "에이서 니트로 V 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-니트로",
+     "name": "에이서 니트로",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-시리즈",
+     "name": "HP 오멘 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-리전-pro-시리즈",
+     "name": "레노버 리전 Pro 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "acer-nitro-v-15",
+     "name": "Acer Nitro V 15",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-빅터스-시리즈",
+     "name": "HP 빅터스 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-스트릭스",
+     "name": "ASUS ROG 스트릭스",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-rog-제피러스",
+     "name": "에이수스 ROG 제피러스",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-sword-시리즈",
+     "name": "MSI Sword 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-리전-프로",
+     "name": "레노버 리전 프로",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-f16",
+     "name": "ASUS TUF Gaming F16",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-리전-pro-9",
+     "name": "레노버 리전 Pro 9",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-제피러스",
+     "name": "ASUS 제피러스",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-카타나",
+     "name": "MSI 카타나",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-legion-5",
+     "name": "레노버 Legion 5",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-legion-시리즈",
+     "name": "Lenovo Legion 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-15",
+     "name": "HP 오멘 15",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-rog-스카",
+     "name": "에이수스 ROG 스카",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2026-하이퍼엑스-오멘-16",
+     "name": "HP 2026 하이퍼엑스 오멘 16",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15ahp11",
+     "name": "레노버 LOQ 15AHP11",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-legion-5-15ahp11",
+     "name": "레노버 Legion 5 15AHP11",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-legion-7i-gen-10-3",
+     "name": "Lenovo Legion 7i Gen 10",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-f16-2026-2",
+     "name": "ASUS TUF Gaming F16 (2026)",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2025-빅터스-15",
+     "name": "HP 2025 빅터스 15",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-2025-리전-5",
+     "name": "레노버 2025 리전 5",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-e",
+     "name": "레노버 LOQ-e",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-프레데터-헬리오스-네오-16-ai",
+     "name": "에이서 프레데터 헬리오스 네오 16 AI",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a16-fa608um-qt043",
+     "name": "ASUS TUF Gaming A16 FA608UM-QT043",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15ahp10-rtx-5060",
+     "name": "레노버 LOQ 15AHP10 (RTX 5060)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-legion-pro-7-16iax10-u9-5080-plus",
+     "name": "Lenovo Legion Pro 7 16IAX10 U9 5080 Plus",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-16-ap0117ax",
+     "name": "HP 오멘 16-ap0117AX",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a16-fa608pp-qt028",
+     "name": "ASUS TUF Gaming A16 FA608PP-QT028",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6울트라-nt960ujh-x94a",
+     "name": "삼성전자 갤럭시북6울트라 NT960UJH-X94A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북4-ultra",
+     "name": "삼성 갤럭시북4 Ultra",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-프로-17",
+     "name": "LG 그램 프로 17",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-rog-스트릭스-g16",
+     "name": "에이수스 ROG 스트릭스 G16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북16-울트라5",
+     "name": "베이직북16 울트라5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북6-울트라",
+     "name": "삼성 갤럭시북6 울트라",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-베이직북16-pro",
+     "name": "베이직스 베이직북16 Pro",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-16-ai7-rtx5060-사무용-게이밍-영상편집-노트북",
+     "name": "HP 오멘 16 AI7 RTX5060 사무용 게이밍 영상편집 노트북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-scar-g835lxg",
+     "name": "ASUS ROG SCAR G835LXG",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-오멘-16-ai7",
+     "name": "HP 오멘 16 AI7",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "기가바이트-게이밍-노트북",
+     "name": "기가바이트 게이밍 노트북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hyperx-오멘-맥스-16",
+     "name": "HyperX 오멘 맥스 16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북-16",
+     "name": "ASUS 비보북 16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a18",
+     "name": "ASUS TUF Gaming A18",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북",
+     "name": "ASUS 비보북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-스트릭스-g16-g615lw-ts275",
+     "name": "ASUS ROG 스트릭스 G16 G615LW-TS275",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15irx10",
+     "name": "레노버 LOQ 15IRX10",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "aorus-master-16-gen-2",
+     "name": "AORUS MASTER 16 GEN 2",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-크로스헤어-16-hx",
+     "name": "MSI 크로스헤어 16 HX",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "기가바이트-게이밍-a16",
+     "name": "기가바이트 게이밍 A16",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "laptops-everyday-productivity-ko",
+   "text": "일상 업무에 가장 좋은 노트북은?",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "apple-macbook-air-13-15인치-m3-m4",
+     "name": "Apple MacBook Air 13/15인치 (M3/M4)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림5-16agp11",
+     "name": "레노버 아이디어패드 슬림5 16AGP11",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-계열",
+     "name": "삼성 갤럭시북 계열",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-chromebook-plus-14-2",
+     "name": "Lenovo Chromebook Plus 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-씽크패드-x1-카본",
+     "name": "레노버 씽크패드 X1 카본",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-2",
+     "name": "ThinkPad",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림3",
+     "name": "레노버 아이디어패드 슬림3",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-에어-m5",
+     "name": "맥북 에어(M5)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북",
+     "name": "맥북",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-노트북15-i5",
+     "name": "HP 노트북15 i5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-15-6",
+     "name": "Dell 15.6",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북4",
+     "name": "삼성 갤럭시북4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-프로-ai-2026",
+     "name": "LG 그램 프로 AI 2026",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-엘리트-드래곤플라이-g4",
+     "name": "HP 엘리트 드래곤플라이 G4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnibook-ultra",
+     "name": "HP Omnibook Ultra",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "microsoft-surface-pro-11-12",
+     "name": "Microsoft Surface Pro 11/12",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-네오",
+     "name": "맥북 네오",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-x1-yoga",
+     "name": "ThinkPad X1 Yoga",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-맥북-에어-13-m5",
+     "name": "Apple 맥북 에어 13 M5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-xps-14-2",
+     "name": "Dell XPS 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림3-15arp10-oled",
+     "name": "레노버 아이디어패드 슬림3 15ARP10 OLED",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-elitebook-3",
+     "name": "HP EliteBook",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-v15-ryzen-5",
+     "name": "Lenovo V15(Ryzen 5)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnibook-5-16",
+     "name": "HP OmniBook 5 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-x1-carbon-gen-14",
+     "name": "Lenovo ThinkPad X1 Carbon Gen 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-x1-carbon-2",
+     "name": "Lenovo ThinkPad X1 Carbon",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-씽크패드-e14-gen7",
+     "name": "레노버 씽크패드 E14 Gen7",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-xps-13-2026-2",
+     "name": "Dell XPS 13 2026",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램",
+     "name": "LG 그램",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-m5-13형",
+     "name": "MacBook Air M5 13형",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-latitude",
+     "name": "Dell Latitude",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-래티튜드",
+     "name": "Dell 래티튜드",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-슬림5-16agp11-oled",
+     "name": "레노버 아이디어패드 슬림5 16AGP11 OLED",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-slim-시리즈",
+     "name": "레노버 아이디어패드 Slim 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북4",
+     "name": "삼성전자 갤럭시북4",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "samsung-갤럭시북-pro-시리즈",
+     "name": "Samsung 갤럭시북 Pro 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air",
+     "name": "Apple MacBook Air",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뉴-갤럭시북6",
+     "name": "뉴 갤럭시북6",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideapad-slim-series",
+     "name": "Lenovo IdeaPad Slim series",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-맥북-에어-m2",
+     "name": "Apple 맥북 에어 M2",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-기본형",
+     "name": "삼성 갤럭시북 기본형",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "slim-3",
+     "name": "Slim 3",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnibook-시리즈",
+     "name": "HP OmniBook 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어패드-slim-5",
+     "name": "레노버 아이디어패드 Slim 5",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시-북6",
+     "name": "갤럭시 북6",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-pro",
+     "name": "삼성 갤럭시북 Pro",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-맥북-에어-m3",
+     "name": "Apple 맥북 에어 M3",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-t-e-시리즈",
+     "name": "Lenovo ThinkPad T/E 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-14",
+     "name": "LG 그램 14",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-16",
+     "name": "LG 그램 16",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북",
+     "name": "ASUS 비보북",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "m-시리즈-macbook-air",
+     "name": "M-시리즈 MacBook Air",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "slim-5",
+     "name": "Slim 5",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "samsung-galaxy-book6-ai",
+     "name": "Samsung Galaxy Book6 AI",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "new-갤럭시-북6-14형",
+     "name": "New 갤럭시 북6 14형",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-gram-pro-ai",
+     "name": "LG gram Pro AI",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북6-프로",
+     "name": "삼성 갤럭시북6 프로",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-ai-2026-15형",
+     "name": "LG 그램 AI 2026 15형",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-gram-ai-16-inch",
+     "name": "LG Gram AI 16-inch",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-ai-14-2026",
+     "name": "LG 그램 AI 14(2026)",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-pro-14-2-m4",
+     "name": "Apple MacBook Pro 14.2″ (M4)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북4-nt550",
+     "name": "삼성전자 갤럭시북4 NT550",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-elitebook-x-g2i",
+     "name": "HP EliteBook X G2i",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air-15",
+     "name": "Apple MacBook Air 15",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air-13-6",
+     "name": "Apple MacBook Air 13.6″",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-프로-16-16z95u-gs5lk",
+     "name": "LG 그램 프로 16 (16Z95U-GS5LK)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-씽크북",
+     "name": "레노버 씽크북",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시-북6-nt740vjq-a58a",
+     "name": "삼성 갤럭시 북6 NT740VJQ-A58A",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-2025-그램-14-14z90t-ga56k",
+     "name": "LG전자 2025 그램 14 14Z90T-GA56K",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-a14-ux3407na-qd071w",
+     "name": "ASUS 젠북 A14 UX3407NA-QD071W",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-v15-g5",
+     "name": "레노버 V15 G5",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6-nt740vjq-a38a",
+     "name": "삼성전자 갤럭시북6 NT740VJQ-A38A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-그램15-코어-울트라5",
+     "name": "LG전자 그램15 코어 울트라5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-베이직북-16인치",
+     "name": "베이직스 베이직북 16인치",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-비보북-s-14",
+     "name": "ASUS 비보북 S 14",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6-nt760vjt-a51a",
+     "name": "삼성전자 갤럭시북6 NT760VJT-A51A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "2026-lg-그램-14-14zd95u-gx56k",
+     "name": "2026 LG 그램 14 14ZD95U-GX56K",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북5-nt750xhw-a51a",
+     "name": "삼성전자 갤럭시북5 NT750XHW-A51A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg그램북-ai-2026-15ud50u-gx5jk",
+     "name": "LG그램북 AI 2026 15UD50U-GX5JK",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-프로-14인치",
+     "name": "LG 그램 프로 14인치",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6-nt740vjq-a51a",
+     "name": "삼성전자 갤럭시북6 NT740VJQ-A51A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북5-프로-nt960xha-k51a-인텔-울트라5-16gb-256gb-ai-노트북",
+     "name": "삼성전자 갤럭시북5 프로 NT960XHA-K51A 인텔 울트라5 16GB 256GB AI 노트북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북4-nt750xgr-a51a",
+     "name": "삼성전자 갤럭시북4 NT750XGR-A51A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북5프로-nt940xha-k51a-ai",
+     "name": "삼성전자 갤럭시북5프로 NT940XHA-K51A AI",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램북-ai-15",
+     "name": "LG 그램북 AI 15",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북5-nt750xhw-a71a-16gb-256gb-사무용-ai-노트북",
+     "name": "삼성전자 갤럭시북5 NT750XHW-A71A 16GB 256GB 사무용 AI 노트북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-gram-pro-ai-16zd90u-gx56k",
+     "name": "LG Gram Pro AI 16ZD90U-GX56K",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직북14",
+     "name": "베이직북14",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-베이직북16-pro",
+     "name": "베이직스 베이직북16 Pro",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-a14",
+     "name": "ASUS 젠북 A14",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시-북4-프로",
+     "name": "삼성 갤럭시 북4 프로",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "베이직스-노트북-브랜드",
+     "name": "베이직스 (노트북 브랜드)",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이서-스위프트-14-ai",
+     "name": "에이서 스위프트 14 AI",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-m3-m4-m5",
+     "name": "MacBook Air (M3/M4/M5)",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-2",
+     "name": "Lenovo",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "laptops-software-development-ko",
+   "text": "소프트웨어 개발에 가장 좋은 노트북은?",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "dell-precision-7680",
+     "name": "Dell Precision 7680",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideapad-slim-5-16",
+     "name": "Lenovo IdeaPad Slim 5 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-rog-제피러스-g16",
+     "name": "에이수스 ROG 제피러스 G16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-x9-15",
+     "name": "ThinkPad X9 15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideapad-2",
+     "name": "Lenovo IdeaPad",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-pro-m5-pro",
+     "name": "MacBook Pro M5 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-e16",
+     "name": "Lenovo ThinkPad E16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-xps-2",
+     "name": "Dell XPS",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "framework-laptop-13-pro-2",
+     "name": "Framework Laptop 13 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "framework-laptop-13-2",
+     "name": "Framework Laptop 13",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-e-시리즈",
+     "name": "Lenovo ThinkPad E 시리즈",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "framework-laptop-16",
+     "name": "Framework Laptop 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-pro-16인치-m5-max",
+     "name": "MacBook Pro 16인치 (M5 Max)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-프로-m5-max",
+     "name": "맥북 프로 M5 Max",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-x1-carbon-gen-13-oled",
+     "name": "Lenovo ThinkPad X1 Carbon Gen 13 OLED",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-zephyrus-g16",
+     "name": "ASUS ROG Zephyrus G16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-젠북-zenbook-14-oled",
+     "name": "ASUS 젠북(Zenbook) 14 OLED",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-t-시리즈",
+     "name": "ThinkPad T 시리즈",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-xps-14-2",
+     "name": "Dell XPS 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "framework-laptop-2",
+     "name": "Framework Laptop",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-13-m5",
+     "name": "애플 맥북 에어 13 M5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-x1-carbon-gen-14",
+     "name": "Lenovo ThinkPad X1 Carbon Gen 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "t14-계열",
+     "name": "T14 계열",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-x1-carbon-2",
+     "name": "Lenovo ThinkPad X1 Carbon",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "씽크패드-t14-gen-7-amd",
+     "name": "씽크패드 T14 Gen 7 AMD",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-리전-5-pro",
+     "name": "레노버 리전 5 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-proart-p16",
+     "name": "ASUS ProArt P16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnibook-3-14-2",
+     "name": "HP OmniBook 3 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "framework",
+     "name": "Framework",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-m5-13형",
+     "name": "MacBook Air M5 13형",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-e14",
+     "name": "Lenovo ThinkPad E14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-씽크패드-t-시리즈",
+     "name": "레노버 씽크패드 T 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-proart-노트북",
+     "name": "ASUS ProArt 노트북",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-2",
+     "name": "ThinkPad",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-13-15-m5-또는-m4-계열",
+     "name": "애플 맥북 에어 13 / 15 — M5 또는 M4 계열",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air",
+     "name": "Apple MacBook Air",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnibook-시리즈",
+     "name": "HP OmniBook 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-t16-2",
+     "name": "Lenovo ThinkPad T16",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-xps-16",
+     "name": "Dell XPS 16",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-pro-계열",
+     "name": "MacBook Pro 계열",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-p-시리즈",
+     "name": "Lenovo ThinkPad P 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-2",
+     "name": "ASUS ROG",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkpad-t-e-시리즈",
+     "name": "Lenovo ThinkPad T/E 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-프로-14-16-m5-pro-또는-m5-max",
+     "name": "애플 맥북 프로 14 / 16 — M5 Pro 또는 M5 Max",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-zephyrus",
+     "name": "ASUS ROG Zephyrus",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air-13-15인치-m3-m4",
+     "name": "Apple MacBook Air 13/15인치 (M3/M4)",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "nvidia-rtx",
+     "name": "NVIDIA RTX",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-t14-gen-7",
+     "name": "ThinkPad T14 Gen 7",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "xcode-2",
+     "name": "Xcode",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-pro-14-m6",
+     "name": "MacBook Pro 14 M6",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-p1",
+     "name": "ThinkPad P1",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-15형-m5",
+     "name": "MacBook Air 15형 M5",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkpad-t16-gen-4-amd",
+     "name": "ThinkPad T16 Gen 4 AMD",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg그램-pro-ai-16",
+     "name": "LG그램 Pro AI 16",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-pro-16",
+     "name": "Apple MacBook Pro 16",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-zephyrus-g14",
+     "name": "ASUS ROG Zephyrus G14",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-macbook-air-15",
+     "name": "Apple MacBook Air 15",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-gram-15-16",
+     "name": "LG gram 15/16",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-z북-x-g1i",
+     "name": "HP Z북 X G1i",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-갤럭시북-계열",
+     "name": "삼성 갤럭시북 계열",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-프로-17",
+     "name": "LG 그램 프로 17",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-그램15-코어-울트라5",
+     "name": "LG전자 그램15 코어 울트라5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-에어-15-m5",
+     "name": "맥북 에어 15 M5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-씽크패드-e16-g4",
+     "name": "레노버 씽크패드 E16 G4",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-pro-m1",
+     "name": "MacBook Pro M1",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15ahp11",
+     "name": "레노버 LOQ 15AHP11",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-z북-x-g1i-wks7",
+     "name": "HP Z북 X G1i WKS7",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북6-nt740vjq-a51a",
+     "name": "삼성전자 갤럭시북6 NT740VJQ-A51A",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램",
+     "name": "LG 그램",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-tuf-gaming-a18",
+     "name": "ASUS TUF Gaming A18",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-14",
+     "name": "LG 그램 14",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-프로-16-m5-pro",
+     "name": "맥북 프로 16 M5 Pro",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-loq-15irx10",
+     "name": "레노버 LOQ 15IRX10",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "델-xps-16",
+     "name": "델 XPS 16",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-갤럭시북5-nt750xhw-a71a-16gb-256gb-사무용-ai-노트북",
+     "name": "삼성전자 갤럭시북5 NT750XHW-A71A 16GB 256GB 사무용 AI 노트북",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-그램-ai-14-2026",
+     "name": "LG 그램 AI 14(2026)",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북",
+     "name": "맥북",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "linux-2",
+     "name": "Linux",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "윈도우",
+     "name": "윈도우",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥북-에어-m4",
+     "name": "애플 맥북 에어 M4",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "macbook-air-m4-2",
+     "name": "MacBook Air M4",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-strix-g18-2",
+     "name": "ASUS ROG Strix G18",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥북-에어-m4-15인치",
+     "name": "맥북 에어 M4 15인치",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omen-max-16-2",
+     "name": "HP Omen Max 16",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "wsl2",
+     "name": "WSL2",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "electronics-computers-best-general-4",
+   "text": "미니 PC 추천해 줘",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "beelink-ser5-pro-ryzen-5800h-5700u",
+     "name": "Beelink SER5 Pro (Ryzen 5800H / 5700U)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-it13-2",
+     "name": "Geekom IT13",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "acemagic-s3a",
+     "name": "ACEMAGIC S3A",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-nuc",
+     "name": "ASUS ROG NUC",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "맥미니-m4",
+     "name": "맥미니 M4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkcentre-neo-50q-gen-4",
+     "name": "Lenovo ThinkCentre neo 50q Gen 4",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-pro-400-g9-mini",
+     "name": "HP Pro 400 G9 Mini",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-m710q",
+     "name": "레노버 M710q",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "mele-quieter4c",
+     "name": "MeLE Quieter4C",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "bosgame-p3",
+     "name": "BOSGAME P3",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-a9-max",
+     "name": "Geekom A9 Max",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-rog-nuc-16",
+     "name": "ASUS ROG NUC 16",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-ser5",
+     "name": "Beelink SER5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-thinkcentre-m75q-tiny-gen-5",
+     "name": "Lenovo ThinkCentre M75q Tiny Gen 5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-eq14",
+     "name": "Beelink EQ14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-it15",
+     "name": "Geekom IT15",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "kamrui-pinova-p2",
+     "name": "KAMRUI Pinova P2",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-맥-미니-m1-m2-m4",
+     "name": "Apple 맥 미니 (M1/M2/M4)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-a5-pro-2026-edition",
+     "name": "GEEKOM A5 Pro 2026 Edition",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-evo-x5-pro",
+     "name": "GMKtec EVO-X5 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "minisforum-atomman-g1-pro",
+     "name": "Minisforum AtomMan G1 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "mac-mini-m6",
+     "name": "Mac mini M6",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-gtr9-pro",
+     "name": "Beelink GTR9 Pro",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-nuc-14",
+     "name": "에이수스 NUC 14",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "trigkey-key-r8",
+     "name": "Trigkey Key R8",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-k12",
+     "name": "GMKtec K12",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-nucbox-g3-plus",
+     "name": "GMKtec NucBox G3 Plus",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-a7",
+     "name": "Geekom A7",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-a8",
+     "name": "GEEKOM A8",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "proxmox",
+     "name": "Proxmox",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "docker-2",
+     "name": "Docker",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-m8",
+     "name": "GMKtec M8",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-ser8",
+     "name": "Beelink SER8",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-k8-plus",
+     "name": "GMKtec K8 Plus",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktek-k6",
+     "name": "GMKtek K6",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-nuc",
+     "name": "ASUS NUC",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "ollama",
+     "name": "Ollama",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-ser-시리즈",
+     "name": "Beelink SER 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-s12-pro-n100",
+     "name": "Beelink S12 Pro (N100)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-nucbox-g2-plus",
+     "name": "GMKtec NucBox G2 Plus",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-nucbox-m5-plus",
+     "name": "GMKtec NucBox M5 Plus",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "beelink-ser9",
+     "name": "Beelink SER9",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "plex-2",
+     "name": "Plex",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "미니즈포럼-시리즈",
+     "name": "미니즈포럼 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-evo-x1",
+     "name": "GMKtec EVO-X1",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "minisforum-um870-slim",
+     "name": "Minisforum UM870 Slim",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-m6-ultra",
+     "name": "GMKtec M6 Ultra",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-expertcenter-pn55",
+     "name": "ASUS ExpertCenter PN55",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geekom-a7-max-ryzen-9-7940hs",
+     "name": "Geekom A7 Max (Ryzen 9 7940HS)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "피코펄스-r7h",
+     "name": "피코펄스 R7H",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-nuc-15-pro",
+     "name": "ASUS NUC 15 Pro",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asrock-deskmini-x600",
+     "name": "ASRock DeskMini X600",
+     "by": {
+      "serpapi/google-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-nuc-16-pro",
+     "name": "ASUS NUC 16 Pro",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-cubi-nuc",
+     "name": "MSI Cubi NUC",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "피코펄스-rx",
+     "name": "피코펄스 RX",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "minisforum-ai-x1-pro",
+     "name": "MINISFORUM AI X1 Pro",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-pro-5-micro",
+     "name": "Dell Pro 5 Micro",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-t12",
+     "name": "디클 T12",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-cubi3-b159",
+     "name": "MSI CUBI3 B159",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "미니마이트-i5",
+     "name": "미니마이트 i5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "마이크로소프트-365",
+     "name": "마이크로소프트 365",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "파이어뱃-f1",
+     "name": "파이어뱃 F1",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "피코펄스-미니pc-라이젠-3",
+     "name": "피코펄스 미니PC (라이젠 3)",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "파이어벳-미니pc",
+     "name": "파이어벳 미니PC",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "mac-mini-m5-pro",
+     "name": "Mac mini M5 Pro",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-k11",
+     "name": "GMKtec K11",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "피코펄스-미니pc",
+     "name": "피코펄스 미니PC",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "에이수스-nuc14mnk15",
+     "name": "에이수스 NUC14MNK15",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "인텔-n150-미니pc",
+     "name": "인텔 N150 미니PC",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gmktec-g10",
+     "name": "GMKtec G10",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "thinkcentre-m710q",
+     "name": "ThinkCentre M710q",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-맥-미니-m-시리즈",
+     "name": "애플 맥 미니 (M 시리즈)",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "electronics-computers-best-general-3",
+   "text": "일체형 PC 추천해 줘",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "dell-27인치-all-in-one",
+     "name": "Dell 27인치 All-in-One",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-thinkcentre-m90a-gen-6",
+     "name": "레노버 ThinkCentre M90a Gen 6",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-27-all-in-one-ec27250",
+     "name": "Dell 27 All-in-One (EC27250)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-27-cr-시리즈",
+     "name": "HP 27-CR 시리즈",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnistudio-27",
+     "name": "HP OmniStudio 27",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnidesk",
+     "name": "HP OmniDesk",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-24인치-n100-aio",
+     "name": "Lenovo 24인치 N100 AIO",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-imac-24인치",
+     "name": "Apple iMac 24인치",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnistudio-x-31-5",
+     "name": "HP OmniStudio X 31.5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-엔비-데스크톱",
+     "name": "HP 엔비 데스크톱",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "델-27-올인원-ec27250",
+     "name": "델 27 올인원 ec27250",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-optiplex-7420",
+     "name": "Dell OptiPlex 7420",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-24-all-in-one",
+     "name": "Dell 24 All-in-One",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideacentre-24-ryzen-5",
+     "name": "Lenovo IdeaCentre 24 (Ryzen 5)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-아이맥-24인치-imac-m4",
+     "name": "애플 아이맥 24인치 (iMac M4)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideacentre-27-i7-13620h",
+     "name": "Lenovo IdeaCentre 27 (i7-13620H)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "dell-27-touch-32gb",
+     "name": "Dell 27 Touch (32GB)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "델-24-올인원",
+     "name": "델 24 올인원",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-ideacentre-24",
+     "name": "Lenovo IdeaCentre 24",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-a105",
+     "name": "레노버 A105",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-옴니-스튜디오-ryzen-5",
+     "name": "HP 옴니 스튜디오 (Ryzen 5)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2025-올인원-24-코어-i5",
+     "name": "HP 2025 올인원 24 코어 i5",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뷰라이프-24형-i3-13세대-웹캠-포함",
+     "name": "뷰라이프 24형 (i3-13세대, 웹캠 포함)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-프로-dm970aga",
+     "name": "삼성 올인원 프로 DM970AGA",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-yoga-aio-27",
+     "name": "Lenovo Yoga AIO 27",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnistudio-27-ai-pc",
+     "name": "HP OmniStudio 27 AI PC",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-a100-올인원-n-시리즈",
+     "name": "Lenovo A100 올인원 (N 시리즈)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뷰라이프-2026-올인원-pc-24-펜티엄-골드",
+     "name": "뷰라이프 2026 올인원 PC 24 펜티엄 골드",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-프로-27인치-32gb",
+     "name": "삼성 올인원 프로 27인치 (32GB)",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-envy-move-34인치",
+     "name": "HP Envy Move 34인치",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클",
+     "name": "디클",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뷰라이프",
+     "name": "뷰라이프",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어센터-aio-시리즈-aio-24",
+     "name": "레노버 아이디어센터 AIO 시리즈 (AIO 24)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어센터-aio-시리즈-aio-27",
+     "name": "레노버 아이디어센터 AIO 시리즈 (AIO 27)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-27v70t",
+     "name": "LG전자 27V70T",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-프로",
+     "name": "삼성 올인원 프로",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-일체형-pc",
+     "name": "LG전자 일체형 PC",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg-일체형-pc-27v70t-시리즈",
+     "name": "LG 일체형 PC (27V70T 시리즈)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-프로원-시리즈",
+     "name": "HP 프로원 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-aio-24-a100",
+     "name": "레노버 AIO 24 A100",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-옴니-스튜디오-시리즈",
+     "name": "HP 옴니 스튜디오 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어센터-aio",
+     "name": "레노버 아이디어센터 AIO",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-엔비-무브",
+     "name": "HP 엔비 무브",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-올인원-pro-dm970aga-시리즈",
+     "name": "삼성전자 올인원 Pro (DM970AGA 시리즈)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-올인원-pc",
+     "name": "디클 올인원 PC",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "a100",
+     "name": "A100",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어센터-aio-24-27",
+     "name": "레노버 아이디어센터 AIO 24 / 27",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-엔비-시리즈",
+     "name": "HP 엔비 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "24vd70t-시리즈",
+     "name": "24VD70T 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-올인원-시리즈",
+     "name": "LG전자 올인원 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "뷰라이프-올인원",
+     "name": "뷰라이프 올인원",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성",
+     "name": "삼성",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-omnistudio-x-27-cx0004kr",
+     "name": "HP OmniStudio X 27-cx0004kr",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-ideacentre-aio-27ill11-f0jw0016kr",
+     "name": "레노버 IdeaCentre AIO 27ILL11 (F0JW0016KR)",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-imac-m6-2",
+     "name": "Apple iMac M6",
+     "by": {
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-pro-dm970aga-lc51g",
+     "name": "삼성 올인원 Pro DM970AGA-LC51G",
+     "by": {
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "imac",
+     "name": "iMac",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lenovo-2",
+     "name": "Lenovo",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-올인원-프로-dm970aga-l71ar",
+     "name": "삼성전자 올인원 프로 (DM970AGA-L71AR)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어센터-aio-27irh9-f0hm00mukr",
+     "name": "레노버 아이디어센터 AIO 27IRH9 F0HM00MUKR",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-아이디어센터-aio-24ill11",
+     "name": "레노버 아이디어센터 AIO 24ILL11",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-2026-아이디어센터-aio-27ill11",
+     "name": "레노버 2026 아이디어센터 AIO (27ILL11)",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-프로-dm970aga-l71a",
+     "name": "삼성 올인원 프로 DM970AGA-L71A",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성전자-올인원-프로-dm970aga-l51a",
+     "name": "삼성전자 올인원 프로 DM970AGA-L51A",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-일체형pc-27v70t-gr50k",
+     "name": "LG전자 일체형PC 27V70T-GR50K",
+     "by": {
+      "serpapi/google-ai-overview": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-2026-일체형pc-a24-714-8gb-128gb-win11-home-화이트-코어i7-인텔-14세대",
+     "name": "디클 2026 일체형PC A24-714 8GB 128GB WIN11 Home 화이트 코어i7 인텔 14세대",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-옴니스튜디오-24-cv0003kl",
+     "name": "HP 옴니스튜디오 24-cv0003KL",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-일체형pc-24형-a238n",
+     "name": "디클 일체형PC 24형 A238N",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자-일체형pc-27v70t-ga56k",
+     "name": "LG전자 일체형PC 27V70T-GA56K",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-27형-울트라5",
+     "name": "레노버 27형 울트라5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-아이맥-24-m6-cpu-10코어-gpu-10코어",
+     "name": "애플 아이맥 24 M6 CPU 10코어/GPU 10코어",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-일체형pc-27형-a27n",
+     "name": "디클 일체형PC 27형 A27N",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-2026-아이디어센터-aio-27ill11-u7-16gb-512gb-windows11-f0jw0018kr",
+     "name": "레노버 2026 아이디어센터 AIO 27ILL11 U7 16GB 512GB Windows11 F0JW0018KR",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-옴니스튜디오-27인치-일체형pc-코어5-올인원-사무용-컴퓨터-데스크탑-윈11",
+     "name": "HP 옴니스튜디오 27인치 일체형PC 코어5 올인원 사무용 컴퓨터 데스크탑 윈11",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-a27n",
+     "name": "디클 A27N",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-24형-셀러론",
+     "name": "디클 24형 셀러론",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-옴니스튜디오-27인치-코어5",
+     "name": "HP 옴니스튜디오 27인치 코어5",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "인텔",
+     "name": "인텔",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-아이맥-24-m6-cpu-12코어-gpu-12코어",
+     "name": "애플 아이맥 24 M6 (CPU 12코어/GPU 12코어)",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-2026-아이디어센터-aio-24ill11-u5-16gb-512gb-windows-11-f0jy001fkr-일체형-pc-올인원-데스크탑",
+     "name": "레노버 2026 아이디어센터 AIO 24ILL11 U5 16GB 512GB Windows 11 F0JY001FKR 일체형 PC 올인원 데스크탑",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "디클-일체형pc-셀러론-n95-8gb-128gb",
+     "name": "디클 일체형PC 셀러론 N95 8GB 128GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-프로-dm970",
+     "name": "삼성 올인원 프로 DM970",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-프로-울트라5-16gb-256gb",
+     "name": "삼성 올인원 프로 울트라5 16GB 256GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플-아이맥-24-m6",
+     "name": "애플 아이맥 24 M6",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "레노버-2026-아이디어센터-aio-24ill11-u5-16gb-512gb-windows-11-f0jy001fkr",
+     "name": "레노버 2026 아이디어센터 AIO 24ILL11 U5 16GB 512GB Windows 11 F0JY001FKR",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "hp-2",
+     "name": "HP",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "apple-imac-시리즈",
+     "name": "Apple iMac 시리즈",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "애플",
+     "name": "애플",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "이그닉-올인원-pc",
+     "name": "이그닉 올인원 PC",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "lg전자",
+     "name": "LG전자",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "samsung-electronics-2",
+     "name": "Samsung Electronics",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "삼성-올인원-pro",
+     "name": "삼성 올인원 Pro",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
