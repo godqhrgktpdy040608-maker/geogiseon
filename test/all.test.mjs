@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { byId, find, hasYear } from '../src/catalog.mjs';
+import { check, judge, money, readListing, readNeed } from '../src/brain.mjs';
+
+const need = (t) => readNeed(t);
+test('용도와 예산을 읽는다', () => {
+  assert.deepEqual(need('과제랑 롤, 80만 원 가벼운 걸로'), { uses: ['doc', 'lol'], budget: 80, light: true });
+  assert.deepEqual(need('배그 게임용').uses, ['pubg']);
+  assert.deepEqual(need('솔리드웍스 과제').uses, ['doc', 'solidworks']);
+  assert.deepEqual(need('아무거나').uses, []);
+  assert.equal(money('450,000원'), 45); assert.equal(money('전화 없음'), null);
+});
+test('이름이 비슷한 제품을 섞지 않는다', () => {
+  assert.equal(find('New 갤럭시 북6 14형').id, 'galaxybook6-new');
+  assert.equal(find('갤럭시 북6').id, 'galaxybook6');
+  assert.equal(find('삼성 갤럭시북6 프로').id, 'galaxybook6-pro');
+  assert.equal(find('삼성 갤럭시북4 Ultra'), undefined);
+  assert.equal(find('Apple MacBook Air 13/15인치 (M3/M4)'), undefined);
+  assert.equal(find('Lenovo LOQ 15').id, 'loq-15');
+  assert.ok(hasYear('레노버 LOQ 15AHP11')); assert.ok(!hasYear('Lenovo LOQ 15')); assert.ok(!hasYear('ASUS ROG Zephyrus G14'));
+});
+test('안 맞는 제품을 이유와 함께 뺀다', () => {
+  assert.match(check(byId['macbook-air-m5'], need('솔리드웍스')).no[0], /맥/);
+  assert.match(check(byId['galaxybook6-new'], need('코딩')).no[0], /못 늘려/);
+  assert.ok(check(byId['galaxybook4'], need('롤')).ok);
+  assert.ok(check(byId['victus-15'], need('고사양 게임')).ok);
+  assert.ok(!check(byId['loq-15'], need('과제 가벼운')).ok);
+});
+const read = (t) => { const l = readListing(t); return [l.cpu?.name, l.cpu?.year, l.gpu?.name, l.ram, l.ssd, l.won]; };
+test('중고 판매 글을 읽는다', () => {
+  assert.deepEqual(read('갤럭시북4 i5-1335U / 16GB / SSD 256GB 85만원'), ['i5-1335U (13세대)', 2023, undefined, 16, '256GB', 85]);
+  assert.deepEqual(read('LOQ i7-13650HX RTX 4060 8GB 램 32기가 1TB 1,150,000원'), ['i7-13650HX (13세대)', 2023, 'RTX 4060', 32, '1TB', 115]);
+  assert.deepEqual(read('맥북에어 M1 8/256 55만'), ['애플 M1', 2020, undefined, 8, '256GB', 55]);
+  assert.deepEqual(read('그램 i5 8250U 8G 256GB 20만원'), ['i5-8250U (8세대)', 2017, undefined, 8, '256GB', 20]);
+  assert.deepEqual(read('라이젠5 5600H RTX3060 16기가 512'), ['라이젠 5 5600H', 2021, 'RTX 3060', 16, '512GB', null]);
+  assert.equal(readListing('갤럭시북5 울트라5 225U 16GB').cpu.year, 2025);
+  assert.equal(readListing('i7 7700HQ GTX 1050 8GB').cpu.w11, false);
+});
+test('판정', () => {
+  const j = (t, n) => judge(readListing(t), need(n), 2026);
+  assert.equal(j('i5-7200U 8GB 256GB 15만원', '과제').level, 'no');
+  assert.equal(j('맥북에어 M2 16GB 256GB 배터리 사이클 80', '솔리드웍스').level, 'no');
+  assert.equal(j('갤럭시북4 i5-1335U 16GB 256GB 60만원', '과제 80만').level, 'ok');
+  assert.equal(j('노트북 팝니다 상태 좋아요', '과제').level, 'empty');
+  assert.equal(j('i5-1335U 16GB 256GB 액정 깨짐', '과제').level, 'ask');
+  assert.equal(j('N95 16GB 512GB', '배그').level, 'no');
+});

@@ -1,1 +1,1 @@
-{"name":"geogiseon","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"fetch":"node scripts/fetch.mjs"}}
+{"name":"geogiseon","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test","build":"node scripts/build.mjs","fetch":"node scripts/fetch.mjs"}}

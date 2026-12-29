@@ -1,0 +1,59 @@
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { CATALOG, NOT_LAPTOP, find, hasYear } from '../src/catalog.mjs';
+import { USES, readNeed, votes } from '../src/brain.mjs';
+import { answer, esc, finding, modelPage } from '../src/view.mjs';
+
+const SITE = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/$/, '');
+const raw = JSON.parse(await readFile('data/genrank.json', 'utf8'));
+const LAPTOP = new Set(USES.flatMap((u) => u.q));
+
+// 횟수만 남긴 작은 표로 줄인다
+const found = { all: 0, vague: 0, top: [] }, vague = new Map();
+const questions = raw.questions.filter((q) => LAPTOP.has(q.slug)).map((q) => {
+  const t = {};
+  const items = q.items.filter((i) => !NOT_LAPTOP.test(i.name)).map((i) => {
+    const by = Object.fromEntries(Object.entries(i.by).map(([m, [n, tr]]) => { t[m] = Math.max(t[m] ?? 0, tr); return [m, n]; }));
+    const n = Object.values(by).reduce((a, b) => a + b, 0); found.all += n;
+    if (!hasYear(i.name)) { found.vague += n; const v = vague.get(i.name) ?? { name: i.name, slug: i.slug, n: 0, m: new Set() }; v.n += n; Object.keys(by).forEach((m) => v.m.add(m)); vague.set(i.name, v); }
+    return { slug: i.slug, c: find(i.name)?.id ?? null, by };
+  });
+  return { slug: q.slug, text: q.text, trials: Object.values(t).reduce((a, b) => a + b, 0), items: items.filter((i) => i.c) };
+});
+found.top = [...vague.values()].sort((a, b) => b.n - a.n).slice(0, 8).map(({ m, ...v }) => ({ ...v, ais: m.size }));
+const data = { week: raw.week, questions, found };
+if (questions.length < 4) throw new Error('노트북 질문이 줄었습니다. src/brain.mjs의 q를 확인하세요.');
+
+const FONT = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gothic+A1:wght@400;700&display=swap">';
+const head = (title, desc, path, up) => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${SITE}/${path}"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}/${path}"><meta property="og:image" content="${SITE}/og.png"><meta property="og:locale" content="ko_KR"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="${up}icon.svg">${FONT}<link rel="stylesheet" href="${up}style.css"></head><body>`;
+const index = (up) => `<h2>제품별로 보기</h2><p class="idx">${CATALOG.map((c) => `<a href="${up}m/${c.id}/">${esc(c.name)}</a>`).join('')}</p><h2>용도별로 보기</h2><p class="idx">${USES.map((u) => `<a href="${up}u/${u.id}/">${u.name}</a>`).join('')}</p>`;
+const foot = `<footer><div class="in"><p>AI 추천 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${data.week} 주까지 4주. 매주 월요일에 새로 받습니다.</p><p>제품 사양은 제조사 발표와 판매처, 리뷰에서 확인했고 제품마다 출처를 달았습니다. 메모리와 그래픽을 어느 정도로 볼지는 공식 요구 사양에 이 웹의 기준을 더해 정했습니다. 가격은 출시 때 가격이라 지금과 다를 수 있습니다. 붙여 넣은 판매 글은 이 기기 안에서만 읽고 어디에도 보내지 않습니다.</p></div></footer>`;
+
+function app({ need, say, h1, lead, title, desc, path, up }) {
+  return `${head(title, desc, path, up)}<header class="mat"><div class="in"><p class="top"><a href="${up || './'}">형, 이거 사도 돼?</a><a href="https://www.genrank.com/ko-kr">출처: GenRank.com</a></p>
+<h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
+<form id="need"><label for="say">뭐 할 거야? 얼마까지 쓸 수 있어?</label><input id="say" value="${esc(say)}" autocomplete="off" enterkeyhint="search"><button>골라 줘</button></form>
+<p id="miss" role="status"></p><div id="uses" role="group" aria-label="용도">${USES.map((u) => `<button type="button" data-u="${u.id}" aria-pressed="${need.uses.includes(u.id)}">${u.name}</button>`).join('')}</div></div></header>
+<main><section id="out" class="in" aria-live="polite">${answer(need, data, (c) => `${up}m/${c.id}/`)}</section>
+<section class="used"><div class="in"><h2>중고 글 찾았으면 여기 붙여 넣어</h2><div class="duo"><div><label for="ad">판매 글</label><textarea id="ad" placeholder="제목이랑 내용을 통째로 복사해서 붙여 넣으면 돼"></textarea><div class="acts"><button id="look" type="button">이거 사도 돼?</button><button id="sample" type="button" class="plain">예시로 해 보기</button></div></div><div id="seen" aria-live="polite"><p>CPU와 그래픽이 몇 년에 나온 건지, 위에 적은 용도에 맞는지, 판매자한테 뭘 물어봐야 하는지 알려 줄게.</p></div></div></div></section>
+<section class="in">${finding(data)}${index(up)}</section></main>${foot}
+<script id="data" type="application/json">${JSON.stringify({ data, need, root: up || './' }).replace(/</g, '\\u003c')}</script><script type="module" src="${up}app.mjs"></script></body></html>`;
+}
+
+await rm('dist', { recursive: true, force: true });
+await mkdir('dist', { recursive: true });
+for (const f of ['catalog.mjs', 'brain.mjs', 'view.mjs', 'app.mjs', 'style.css']) await cp(`src/${f}`, `dist/${f}`);
+await cp('public', 'dist', { recursive: true });
+const urls = [''];
+const say = '과제랑 롤, 120만 원';
+await writeFile('dist/index.html', app({ need: readNeed(say), say, h1: '형, 이거 사도 돼?', lead: '컴퓨터 잘 아는 형이 없을 때 여는 웹. AI들이 권한 노트북에서 내 용도에 안 맞는 걸 빼고, 중고 판매 글도 봐 줘.', title: '형, 이거 사도 돼? 용도에 맞는 노트북 고르기와 중고 글 확인', desc: '뭐 할 건지 적으면 AI 6곳이 권한 노트북에서 맞는 것만 골라 줍니다. 중고 판매 글을 붙여 넣으면 몇 년 된 부품인지, 뭘 물어볼지 알려 줍니다.', path: '', up: '' }));
+for (const u of USES) {
+  const path = `u/${u.id}/`; urls.push(path); await mkdir(`dist/${path}`, { recursive: true });
+  await writeFile(`dist/${path}index.html`, app({ need: { uses: [u.id], budget: null, light: false }, say: u.name, h1: `${u.name}용 노트북, 뭐 사?`, lead: u.say, title: `${u.name}용 노트북 뭐 살까: 필요한 사양과 AI 추천 | 형, 이거 사도 돼?`, desc: `${u.name}용 노트북에 필요한 메모리와 그래픽, AI 6곳이 권한 제품 중 맞는 것과 빼야 할 것. ${u.say}`, path, up: '../../' }));
+}
+for (const c of CATALOG) {
+  const path = `m/${c.id}/`; urls.push(path); await mkdir(`dist/${path}`, { recursive: true });
+  await writeFile(`dist/${path}index.html`, `${head(`${c.name} 사도 될까? 출시 시기와 용도별 확인 | 형, 이거 사도 돼?`, `${c.name}: ${c.line ?? `${c.out.slice(0, 4)}년에 나온 제품.`} 과제, 롤, 배그, 코딩, 솔리드웍스에 맞는지와 AI 추천 횟수.`, path, '../../')}<main class="in">${modelPage(c, data, votes(c, data))}${index('../../')}</main>${foot}</body></html>`);
+}
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}/${u}</loc></url>`).join('')}</urlset>`);
+await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`페이지 ${urls.length}개, ${data.week}, 연식 모르는 이름 ${found.vague}/${found.all}`);
