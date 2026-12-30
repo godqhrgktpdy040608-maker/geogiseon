@@ -94,7 +94,7 @@ await page('old/', `AI가 말 안 해 준 신형: 구형을 권한 답 ${s.all}�
 // 매주 월요일 한 장씩 쌓인다. week/는 늘 가장 최근 주다.
 for (const [i, w] of hist.weeks.entries()) {
   const t = [`${koWeek(w)} AI가 권한 컴퓨터, 지난주와 달라진 것`, `${w} 주에 AI ${hist.ais[i]}곳이 권한 노트북과 조립 PC 부품 중 늘어난 것과 줄어든 것, 신형 얘기 없이 권한 구형을 정리했습니다.`];
-  if (!i) await page('week/', `이번 주 AI가 권한 컴퓨터, 지난주와 달라진 것 (${koWeek(w)})`, t[1], weekPage(i, data, '../'), '../');
+  if (!i) await page('week/', `이번 주 AI가 권한 컴퓨터, 지난주와 달라진 것 (${koWeek(w)})`, `매주 월요일 바뀌는 쪽이야. ${t[1]}`, weekPage(i, data, '../'), '../');
   await page(`week/${w}/`, t[0], t[1], weekPage(i, data, '../../'), '../../');
 }
 const rfc = (w) => new Date(Date.parse(w) + 864e5).toUTCString();
