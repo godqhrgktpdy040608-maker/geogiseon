@@ -3,7 +3,7 @@ import { BUILDS, CATALOG, byId } from './catalog.mjs';
 const RIOT = 'https://support.riotgames.com/';
 // ram은 최소, comfy는 편하게 쓰는 양(우리 기준). src가 있으면 공식 요구 사양을 확인한 용도.
 export const USES = [
-  { id: 'doc', name: '과제·인강·문서', re: /과제|인강|문서|한글|워드|엑셀|ppt|피피티|레포트|리포트|강의|필기|사무|인터넷|유튜브 ?(시청|보)|넷플/i, ram: 8, comfy: 16, gpu: 0, say: '웬만한 컴퓨터면 다 돼. 무게랑 배터리에 돈을 써.', q: ['electronics-computers-best-general', 'laptops-everyday-productivity-ko'] },
+  { id: 'doc', name: '과제·인강·문서', re: /과제|인강|문서|한글|워드|엑셀|ppt|피피티|레포트|리포트|강의|필기|사무|인터넷|유튜브 ?(시청|보)|넷플/i, ram: 8, comfy: 16, gpu: 0, say: '웬만한 컴퓨터면 다 돼. 노트북으로 살 거면 무게랑 배터리를 봐.', q: ['electronics-computers-best-general', 'laptops-everyday-productivity-ko'] },
   { id: 'lol', name: '롤', re: /롤(?!링|렉)|리그 ?오브|lol\b|전략적 ?팀|롤토/i, ram: 8, comfy: 16, gpu: 0, say: '공식 권장이 내장 그래픽(UHD 630)이라 비싼 게이밍 컴퓨터는 필요 없어.', src: RIOT + 'en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends', q: ['electronics-computers-best-general', 'budget-laptops-strong-performance-ko'] },
   { id: 'valorant', name: '발로란트', re: /발로|valorant/i, ram: 8, comfy: 16, gpu: 0, like: 2, win: true, say: '60프레임은 내장으로도 되지만 144프레임은 공식 기준이 GTX 1050 Ti야. 공식 사양에 맥은 없어.', src: RIOT + 'ko-kr/valorant/support-tools/minimum-recommended-pc-specs', q: ['electronics-computers-best-general-2', 'budget-laptops-strong-performance-ko'] },
   { id: 'pubg', name: '배틀그라운드', re: /배그|배틀 ?그라운드|pubg/i, ram: 16, comfy: 16, gpu: 2, like: 3, win: true, say: '공식 권장이 GTX 1060에 메모리 16GB야. 외장 그래픽이 있어야 해.', src: 'https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/', q: ['electronics-computers-best-general-2', 'budget-laptops-strong-performance-ko'] },
