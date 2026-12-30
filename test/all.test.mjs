@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { byId, find, findPart, hasYear } from '../src/catalog.mjs';
 import { check, formsOf, judge, money, pickBuilds, readListing, readNeed } from '../src/brain.mjs';
+import { teardown } from '../src/rig.mjs';
 
 const need = (t) => readNeed(t);
 test('용도와 예산을 읽는다', () => {
@@ -73,4 +74,17 @@ test('중고 본체 글', () => {
   assert.ok(!judge(l, need('배그'), 2026).ask.some((a) => /배터리/.test(a)));
   assert.equal(readListing('i5-12400F RX 6600 16GB').gpu.lvl, 3);
   assert.equal(readListing('라이젠5 5600H RTX3060 16기가').desk, false);
+});
+test('뒤에 붙은 그래픽카드 이름을 CPU 이름으로 읽지 않는다', () => {
+  assert.equal(readListing('본체 i7-8700 GTX 1060 6GB').cpu.name, 'i7-8700 (8세대)');
+  assert.equal(readListing('본체 라이젠5 5600 RTX 3060 16GB').cpu.name, '라이젠 5 5600');
+  assert.equal(readListing('본체 라이젠7 7800X3D RTX 4070').cpu.name, '라이젠 7 7800X3D');
+  assert.equal(readListing('i7 7700HQ GTX 1050').cpu.name, 'i7-7700HQ (7세대)');
+});
+test('뜯은 그림: 오래된 부품에만 먼지가 쌓이고 모자란 부품을 가린다', () => {
+  const n = (t) => (teardown(readListing(t), {}, 2026).match(/class="d"/g) ?? []).length;
+  assert.ok(n('본체 i7-8700 GTX 1060 6GB 16GB') > n('본체 i5-12400F RTX 4060 8GB 램 16GB'));
+  assert.equal(n('노트북 팝니다'), 0);
+  const j = judge(readListing('본체 i7-8700 GTX 1060 6GB 램 8GB'), need('고사양 게임'), 2026);
+  assert.deepEqual(j.weak, { gpu: true, cpu: false, ram: true });
 });

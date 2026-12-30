@@ -1,6 +1,6 @@
 import { BUILDS, PARTS, PC_SRC, byId, partById } from './catalog.mjs';
 import { FORMS, FORM_Q, GPU, USES, check, formsOf, pick, pickBuilds, spec, useById, votes } from './brain.mjs';
-import { rig } from './rig.mjs';
+import { rig, teardown } from './rig.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const G = 'https://www.genrank.com/ko-kr/';
@@ -22,7 +22,7 @@ export function tag(x, link) {
 <p class="yr">${when(c)}${c.kg ? `, ${c.kg}kg` : ''}</p>
 ${c.won ? won(c.won, '부터 <small>출시 때 가격</small>') : ''}
 <ul>${nx ? `<li>신형은 ${esc(nx.name)}, ${when(nx)}. 싸게 살 때만 골라.</li>` : ''}${c.line ? `<li>${esc(c.line)}</li>` : ''}${x.r.but.map((b) => `<li>${esc(b)}.</li>`).join('')}${c.tip ? `<li>${esc(c.tip)}</li>` : ''}</ul>
-${shops(c)}</li>`;
+${shops(c)}<button type="button" class="plain" data-save="${c.id}">찜하기</button></li>`;
 }
 function rowPart(k, id, plain, data) {
   if (!id) return `<div><dt>${k}</dt><dd>${esc(plain)}</dd></div>`;
@@ -61,23 +61,46 @@ ${cut.length ? `<section><h2>AI는 추천했는데 내가 뺀 것</h2><ul class=
 }
 
 export function finding(data) {
-  const f = data.found, pct = Math.round((f.vague / f.all) * 100);
+  const f = data.found, pct = Math.round((f.old / f.known) * 100), vague = Math.round((f.vague / f.all) * 100);
   const parts = (k) => PARTS.filter((p) => p.kind === k).map((p) => ({ p, v: votes(p, data, FORM_Q.part) })).filter((x) => x.v.n).sort((a, b) => b.v.n - a.v.n).slice(0, 5);
   const list = (k, h) => `<div><h3>${h}</h3><ol class="rank">${parts(k).map((x) => `<li><a href="${gen(x.v.slug)}">${esc(x.p.name)}</a><span>AI ${x.v.ais}곳</span></li>`).join('')}</ol></div>`;
-  return `<section class="found"><h2>AI한테 물으면 이름만 알려 줘</h2>
-<div class="stat"><p class="num">${pct}%</p><p>AI가 추천한 노트북 이름 ${f.all.toLocaleString()}번 중 ${f.vague.toLocaleString()}번은 이름만으로 몇 년식인지 알 수 없었어. 그대로 중고나라에 검색하면 몇 년 치가 섞여 나와.</p></div>
-<div class="bar" role="img" aria-label="연식을 알 수 없는 이름 ${pct}%"><i style="width:${pct}%"></i></div>
+  return `<section class="found" id="old"><h2>AI도 구형을 추천해</h2>
+<div class="stat"><p class="num">${pct}%</p><p>연식을 알 수 있는 노트북 추천 ${f.known}번 중 ${f.old}번은 이미 신형이 나온 제품이었어. 구형이라고 나쁜 건 아니야. 값이 내려갔을 때만 사면 돼.</p></div>
+<ul class="who">${f.by.map((m) => `<li><b>${esc(m.name)}</b><span class="track"><i style="width:${(m.old / m.known) * 100}%"></i></span><span>${m.known}번 중 ${m.old}번</span></li>`).join('')}</ul>
+<p class="note">나머지 추천은 이름만으로 연식을 알 수 없거나 아직 사양을 정리하지 못한 제품이야. 노트북 이름 ${f.all.toLocaleString()}번 중 ${f.vague.toLocaleString()}번(${vague}%)은 이름에 연식이 없었어. 그대로 중고나라에 검색하면 몇 년 치가 섞여 나와.</p>
 <div class="trio"><div><h3>연식이 안 보이는 노트북</h3><ol class="rank">${f.top.slice(0, 5).map((t) => `<li><a href="${gen(t.slug)}">${esc(t.name)}</a><span>AI ${t.ais}곳</span></li>`).join('')}</ol></div>${list('gpu', '많이 추천한 그래픽카드')}${list('cpu', '많이 추천한 게임용 CPU')}</div>
-<p class="src">GenRank.com 컴퓨터 질문 ${data.questions.length}개, ${data.week} 주까지 4주. GenRank가 정리한 제품 이름을 기준으로 셌고, AI가 답 본문에 연식을 따로 적었을 수는 있어.</p></section>`;
+<p class="src">출처: GenRank.com, ${data.week} 주까지 4주. GenRank가 정리한 제품 이름을 기준으로 셌고, AI가 답 본문에 연식을 따로 적었을 수는 있어.</p></section>`;
+}
+
+// 찜한 제품에 달라진 것. s: { id: { ais, next } }
+export function saved(s, data, link) {
+  const rows = Object.entries(s).filter(([id]) => byId[id]).map(([id, was]) => {
+    const c = byId[id], v = votes(c, data), nx = c.next && byId[c.next], news = [];
+    if (nx) news.push(was.next === c.next ? `신형 ${esc(nx.name)}이 나와 있어` : `<b>신형이 나왔어: ${esc(nx.name)}</b>`);
+    news.push(v.ais === was.ais ? `AI ${v.ais}곳이 추천해` : `<b>추천한 AI가 ${was.ais}곳에서 ${v.ais}곳으로 바뀌었어</b>`);
+    return `<li><a href="${link(c)}">${esc(c.name)}</a><span>${news.join('. ')}.</span><button type="button" class="plain" data-save="${id}">찜 빼기</button></li>`;
+  });
+  return rows.length ? `<section><h2>찜한 컴퓨터</h2><ul class="cut keep">${rows.join('')}</ul><p class="note">이 기기에만 저장돼. AI 추천은 매주 월요일에 새로 받으니 사기 전에 다시 와서 봐.</p></section>` : '';
+}
+
+// GenRank 질문 하나의 페이지 본문
+export function questionPage(q, data) {
+  const part = FORM_Q.part.includes(q.slug), ids = [...new Set(q.items.map((i) => i.c))];
+  const rows = ids.map((id) => ({ c: part ? partById[id] : byId[id], v: votes({ id }, data, [q.slug]) })).sort((a, b) => b.v.ais - a.v.ais || b.v.n - a.v.n);
+  const old = rows.filter((r) => r.c.next);
+  return `<article><h1>${esc(q.text)}</h1><p class="big">AI 6곳에 이렇게 물었을 때 나온 제품 중 ${rows.length}개를 확인했어.</p>${old.length ? `<p>이미 신형이 나온 제품: ${esc(old.map((r) => r.c.name).join(', '))}</p>` : ''}
+<ul class="fits">${rows.map(({ c, v }) => `<li>${part ? `<b>${esc(c.name)}</b>` : `<a href="../../m/${c.id}/">${esc(c.name)}</a>`}<span>${part ? '' : c.line ? `${esc(c.line)} ` : `${when(c)}. ${c.next ? `신형은 ${esc(byId[c.next].name)}. ` : ''}`}<a href="${gen(v.slug)}">AI ${v.ais}곳이 추천</a></span></li>`).join('')}</ul>
+<p class="go"><a href="../../">내 용도로 골라 보기</a><a href="../../#used">중고 글 뜯어보기</a></p>
+<p class="src">출처: GenRank.com, <a href="${ask(q.slug)}">“${esc(q.text)}”</a>, ${data.week} 주까지 4주. 사양을 확인한 제품만 실었어.</p></article>`;
 }
 
 const HEAD = { ok: '이 정도면 괜찮아', ask: '물어보고 결정해', no: '이건 하지 마', empty: '사양이 안 보여' };
+export const torn = (l, j) => `${teardown(l, j.weak)}<p>먼지는 부품이 나온 지 오래될수록 쌓여. 문질러서 털어 봐.${Object.values(j.weak).some(Boolean) ? ' 주황색은 모자란 부품이야.' : ''}</p>`;
 export function verdict(l, j) {
-  if (j.level === 'empty') return `<p class="verdict ask">${HEAD.empty}</p><p>글에 CPU나 메모리가 없어. 판매자한테 이것부터 물어봐.</p>${asks(j)}`;
-  const row = (k, v) => `<div><dt>${k}</dt><dd>${v ? esc(v) : '<em>글에 없음</em>'}</dd></div>`;
-  return `<p class="verdict ${j.level}">${HEAD[j.level]}</p>
-<dl class="read">${row('CPU', l.cpu?.name)}${row('그래픽', l.gpu?.name ?? (l.cpu?.mac ? '애플 내장' : ''))}${row('메모리', l.ram && l.ram + 'GB')}${row('저장 공간', l.ssd)}${l.desk ? row('파워', l.watt && l.watt + 'W') : ''}${row('가격', l.won && l.won + '만 원')}</dl>
-${j.bad.length ? `<h3>걸리는 점</h3><ul class="bad">${j.bad.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}${j.good.length ? `<h3>참고할 점</h3><ul>${j.good.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}${asks(j)}`;
+  if (j.level === 'empty') return `<p class="verdict wait">${HEAD.empty}</p><p>글에 CPU나 메모리가 없어. 판매자한테 이것부터 물어봐.</p>${asks(j)}`;
+  const more = [l.won && `가격 ${l.won}만 원`, l.desk && (l.watt ? `파워 ${l.watt}W` : '파워는 글에 없음')].filter(Boolean).join(', ');
+  return `<p class="verdict ${j.level === 'ask' ? 'wait' : j.level}">${HEAD[j.level]}</p>${more ? `<p class="yr">${more}</p>` : ''}
+<div class="why"><div>${j.bad.length ? `<h3>걸리는 점</h3><ul class="bad">${j.bad.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}${j.good.length ? `<h3>참고할 점</h3><ul>${j.good.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div><div>${asks(j)}</div></div>`;
 }
 const asks = (j) => `<h3>판매자한테 이렇게 보내</h3><pre id="msg">안녕하세요, 글 보고 연락드려요.\n${j.ask.map((a) => '- ' + esc(a)).join('\n')}</pre><button id="copy" type="button">질문 복사</button>`;
 

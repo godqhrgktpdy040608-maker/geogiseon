@@ -25,10 +25,38 @@ function ram(gb, hot) {
 }
 const ssd = () => box(-62, -15, 0, 124, 30, 5, B) + box(-48, -11, 5, 34, 22, 5, M) + box(-6, -11, 5, 34, 22, 5, M);
 
+// 먼지: 나온 지 오래된 부품일수록 많이 쌓인다. 같은 글이면 늘 같은 모양이다.
+function dust(w, d, z, age, seed) {
+  let r = seed; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  return top(z, Array.from({ length: Math.min(Math.max(age, 0), 10) * 13 }, () => `<circle class="d" cx="${((rnd() - 0.5) * w).toFixed(1)}" cy="${((rnd() - 0.5) * d).toFixed(1)}" r="${(1 + rnd() * (1.4 + Math.min(age, 10) * 0.22)).toFixed(1)}" opacity="${(0.55 + rnd() * 0.4).toFixed(2)}"/>`).join(''));
+}
+const ghost = (w, d) => `<polygon points="${[pt(-w, -d, 0), pt(w, -d, 0), pt(w, d, 0), pt(-w, d, 0)].join(' ')}" fill="none" stroke="#8b9098" stroke-width="2" stroke-dasharray="6 6"/>`;
+
+const Y = [92, 214, 330, 432], X = [246, 232, 246, 232];
+// rows: { n 이름, v 값, a 나이 설명, g 그림, hot 강조 }
+function stack(rows) {
+  return `<svg class="rig" viewBox="0 0 470 500" role="img" aria-label="${rows.map((r) => `${r.n} ${r.v}${r.a ? `, ${r.a}` : ''}`).join('. ')}"><path d="M150 40V470" stroke="#6b7078" stroke-width="1.5" stroke-dasharray="3 7"/>
+${rows.map((r, i) => `<g class="part" style="--i:${i}"><g transform="translate(150 ${Y[i]})">${r.g}</g><path d="M${X[i]} ${Y[i]}H276" stroke="${r.hot ? '#ff7a45' : '#8b9098'}" stroke-width="1.5"/><text x="286" y="${Y[i] - (r.a ? 16 : 6)}" class="k">${r.n}</text><text x="286" y="${Y[i] + (r.a ? 6 : 17)}" class="v${r.hot ? ' hot' : ''}">${r.v}</text>${r.a ? `<text x="286" y="${Y[i] + 27}" class="k">${r.a}</text>` : ''}</g>`).join('')}</svg>`;
+}
+
 const GN = ['내장이면 충분', '요즘 내장이면 돼', 'RTX 3050급부터', 'RTX 4050급부터', 'RTX 5050급부터', 'RTX 5060부터', 'RTX 5070부터', 'RTX 5070 Ti부터'];
 export function rig(s) {
-  const hot = s.gpu >= 2 ? 'gpu' : 'ram';
-  const rows = [['gpu', '그래픽', GN[s.gpu], gpu(s.gpu, hot === 'gpu'), 92], ['cpu', 'CPU', s.win ? '윈도우용 x86' : '최근 3년 안에 나온 것', cpu(false), 214], ['ram', '메모리', `${s.ram}GB${s.comfy > s.ram ? `, 넉넉히 ${s.comfy}GB` : ''}`, ram(s.ram, hot === 'ram'), 330], ['ssd', '저장 공간', s.gpu >= 4 ? '1TB부터' : '512GB부터', ssd(), 432]];
-  return `<svg class="rig" viewBox="0 0 470 500" role="img" aria-label="${rows.map((r) => `${r[1]} ${r[2]}`).join(', ')}"><path d="M150 40V470" stroke="#6b7078" stroke-width="1.5" stroke-dasharray="3 7"/>
-${rows.map(([k, n, v, g, y], i) => `<g class="part" style="--i:${i}"><g transform="translate(150 ${y})">${g}</g><path d="M${k === 'cpu' || k === 'ssd' ? 232 : 246} ${y}H276" stroke="${k === hot ? '#ff7a45' : '#8b9098'}" stroke-width="1.5"/><text x="286" y="${y - 6}" class="k">${n}</text><text x="286" y="${y + 17}" class="v${k === hot ? ' hot' : ''}">${v}</text></g>`).join('')}</svg>`;
+  const g = s.gpu >= 2;
+  return stack([
+    { n: '그래픽', v: GN[s.gpu], g: gpu(s.gpu, g), hot: g },
+    { n: 'CPU', v: s.win ? '윈도우용 x86' : '최근 3년 안에 나온 것', g: cpu(false) },
+    { n: '메모리', v: `${s.ram}GB${s.comfy > s.ram ? `, 넉넉히 ${s.comfy}GB` : ''}`, g: ram(s.ram, !g), hot: !g },
+    { n: '저장 공간', v: s.gpu >= 4 ? '1TB부터' : '512GB부터', g: ssd() },
+  ]);
+}
+// 판매 글에 적힌 컴퓨터를 뜯은 그림. weak는 용도에 모자란 부품.
+export function teardown(l, weak, now = new Date().getFullYear()) {
+  const old = (y) => (y ? (now - y > 0 ? `${y}년 부품, ${now - y}년 됨` : `${y}년 부품, 최신`) : '');
+  const lvl = l.gpu?.lvl ?? 0, w = 50 * (lvl >= 6 ? 3 : lvl >= 3 ? 2 : 1) + 26, dg = l.gpu && lvl >= 2;
+  return stack([
+    { n: '그래픽', v: l.gpu?.name ?? (l.cpu?.mac ? '애플 내장' : l.desk || !l.cpu ? '글에 없음' : '글에 없음, 내장인 듯'), a: old(l.gpu?.year), g: gpu(lvl, weak.gpu) + (dg ? dust(w, 72, 22, now - (l.gpu.year ?? now), 77) : ''), hot: weak.gpu },
+    { n: 'CPU', v: l.cpu?.name ?? '글에 없음', a: old(l.cpu?.year), g: l.cpu ? cpu(weak.cpu) + dust(64, 64, 15, now - (l.cpu.year ?? now), 41) : ghost(44, 44), hot: weak.cpu },
+    { n: '메모리', v: l.ram ? `${l.ram}GB` : '글에 없음', g: l.ram ? ram(l.ram, weak.ram) : ghost(66, 14), hot: weak.ram },
+    { n: '저장 공간', v: l.ssd ?? '글에 없음', g: l.ssd ? ssd() : ghost(62, 15) },
+  ]);
 }

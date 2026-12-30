@@ -109,13 +109,13 @@ const MAC = { 1: 2020, 2: 2022, 3: 2023, 4: 2024, 5: 2025, 6: 2026 };
 function cpu(t) {
   let m;
   if ((m = t.match(/(?:울트라|ultra)\s*[- ]?([579])\s*(?:프로세서\s*)?[- ]?(\d)(\d{2})/i))) return { name: `코어 울트라 ${m[1]} ${m[2]}${m[3]}`, year: { 1: 2024, 2: 2025, 3: 2026 }[m[2]] ?? null, w11: true, lvl: 1 };
-  if ((m = t.match(/\bi([3579])\s*[- ]?\s*(\d{4,5})\s*([a-z]{0,2}\d?)/i))) {
+  if ((m = t.match(/\bi([3579])\s*[- ]?\s*(\d{4,5})(?:\s?(kf|ks|k|f|t|u|p|hq|hk|hs|hx|h|g\d|y|s)\b)?/i))) {
     const d = m[2], g = d.length === 5 ? +d.slice(0, 2) : d[0] === '1' ? +d.slice(0, 2) : +d[0];
-    return { name: `i${m[1]}-${d}${m[3].toUpperCase()} (${g}세대)`, year: INTEL[g] ?? null, w11: g >= 8, lvl: g >= 11 ? 1 : 0 };
+    return { name: `i${m[1]}-${d}${(m[3] ?? '').toUpperCase()} (${g}세대)`, year: INTEL[g] ?? null, w11: g >= 8, lvl: g >= 11 ? 1 : 0 };
   }
   if ((m = t.match(/\bi([3579])\D{0,8}(\d{1,2})\s*세대|(\d{1,2})\s*세대\D{0,8}\bi([3579])/i))) { const g = +(m[2] ?? m[3]); return { name: `i${m[1] ?? m[4]} ${g}세대`, year: INTEL[g] ?? null, w11: g >= 8, lvl: g >= 11 ? 1 : 0 }; }
   if ((m = t.match(/(?:라이젠|ryzen)\s*ai\s*(?:max\+?\s*)?[3579]\s*(?:hx\s*)?(\d)\d{2}/i))) return { name: '라이젠 AI ' + m[1] + '00 시리즈', year: m[1] === '4' ? 2026 : 2024, w11: true, lvl: 1 };
-  if ((m = t.match(/(?:라이젠|ryzen|\br)\s*-?\s*([3579])\s*[- ]?\s*(?:pro\s*)?(\d{4})\s*([a-z]{0,2})/i))) return { name: `라이젠 ${m[1]} ${m[2]}${m[3].toUpperCase()}`, year: RYZEN[m[2][0]] ?? null, w11: +m[2][0] >= 3, lvl: +m[2][0] >= 6 ? 1 : 0 };
+  if ((m = t.match(/(?:라이젠|ryzen|\br)\s*-?\s*([3579])\s*[- ]?\s*(?:pro\s*)?(\d{4})(?:\s?(x3d|xt|x|ge|gt|g|f|hs|hx|h|u|e)\b)?/i))) return { name: `라이젠 ${m[1]} ${m[2]}${(m[3] ?? '').toUpperCase()}`, year: RYZEN[m[2][0]] ?? null, w11: +m[2][0] >= 3, lvl: +m[2][0] >= 6 ? 1 : 0 };
   if ((m = t.match(/(?:라이젠|ryzen)\s*([3579])\s*(2\d{2})\b/i))) return { name: `라이젠 ${m[1]} ${m[2]}`, year: 2025, w11: true, lvl: 1 };
   if ((m = t.match(/(?:코어|core)\s*([3579])\s*[- ]?\s*([123])(\d{2})\s*[uh]?/i))) return { name: `코어 ${m[1]} ${m[2]}${m[3]}`, year: { 1: 2024, 2: 2025, 3: 2026 }[m[2]], w11: true, lvl: 0 };
   if ((m = t.match(/(?:맥북|macbook|애플|apple)[\s\S]*?\bm([1-6])\b\s*(pro|max|프로|맥스)?/i)) || (m = t.match(/\bm([1-6])\b\s*(pro|max|프로|맥스)?[\s\S]*?(?:맥북|macbook)/i))) return { name: `애플 M${m[1]}${m[2] ? ' ' + m[2] : ''}`, year: MAC[m[1]], w11: true, lvl: m[2] ? 3 : 1, mac: true };
@@ -185,5 +185,6 @@ export function judge(l, need, now = new Date().getFullYear()) {
   ask.push(mac ? '만났을 때 Apple 계정에서 로그아웃하고 초기화해 주실 수 있나요?' : l.desk ? '켜서 게임이나 영상을 10분쯤 돌려 봐도 될까요?' : '만나서 전원, 화면, 키보드, 충전을 확인해도 될까요?');
   const read = !!(l.cpu || l.gpu || l.ram);
   const level = !read ? 'empty' : hard ? 'no' : !l.cpu || !l.ram || bad.length ? 'ask' : 'ok';
-  return { level, year, good, bad, ask: [...new Set(ask)] };
+  const weak = { gpu: need.uses.length > 0 && !!(l.gpu || l.cpu) && lvl < s.gpu, cpu: l.cpu?.w11 === false || !!l.cpu?.weak, ram: !!l.ram && l.ram < want };
+  return { level, year, good, bad, weak, ask: [...new Set(ask)] };
 }
