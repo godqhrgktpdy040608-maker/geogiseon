@@ -1,12 +1,15 @@
-// 컴퓨터 분야 질문의 답에서 제품 이름과 횟수만 모은다. 답 원문은 저장하지 않는다.
+// 컴퓨터 분야 질문과 그래픽카드, 게임용 CPU 질문의 답에서 제품 이름과 횟수만 모은다. 답 원문은 저장하지 않는다.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { client } from './genrank.mjs';
 
-const CATEGORY = 'products-electronics-computers';
+const CATEGORIES = { 'products-electronics-computers': () => true, 'products-electronics-gaming': (q) => /그래픽카드|CPU/i.test(q.text) };
 const get = client();
 const { models } = await get('/models', { language: 'ko' });
-const { questions } = await get(`/categories/${CATEGORY}/questions`, { language: 'ko' });
-const live = questions.filter((q) => q.status === 'active' && !q.region_id);
+const live = [];
+for (const [key, want] of Object.entries(CATEGORIES)) {
+  const { questions } = await get(`/categories/${key}/questions`, { language: 'ko' });
+  live.push(...questions.filter((q) => q.status === 'active' && !q.region_id && want(q)));
+}
 const { results } = await get('/questions/results', { language: 'ko', slugs: live.map((q) => q.slug).join(',') });
 
 const out = { fetchedAt: new Date().toISOString(), week: null, models: models.map((m) => ({ id: m.model_id, name: m.name })), questions: [] };
