@@ -1,5 +1,5 @@
 import { BUILDS, CATALOG, byId, partById } from './catalog.mjs';
-import { FORMS, FORM_Q, GPU, USES, age, agree, brandOf, can, cheaperBetter, check, formsOf, meet, nextStep, pick, pickBuilds, spec, useById, usedSpec, votes } from './brain.mjs';
+import { FORMS, FORM_Q, GPU, USES, age, agree, brandOf, can, cheaperBetter, cheaperSame, check, formsOf, meet, nextStep, pick, pickBuilds, spec, useById, usedSpec, votes } from './brain.mjs';
 import { rig, rigBuild, teardown } from './rig.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -72,13 +72,13 @@ ${cut.length ? `<details class="more"><summary>AI는 추천했는데 내가 뺀 
 // 가격 막대를 옮기면 부품과 되는 일이 바뀐다
 const partName = (id, plain) => (id ? partById[id].name : plain);
 export function ladder(i, data) {
-  const b = BUILDS[i], low = BUILDS[i - 1], names = (x) => ({ gpu: partName(x.gpuId, x.gpu), cpu: partName(x.cpuId, x.cpu) }), nx = nextStep(i), less = cheaperBetter(i);
+  const b = BUILDS[i], low = BUILDS[i - 1], names = (x) => ({ gpu: partName(x.gpuId, x.gpu), cpu: partName(x.cpuId, x.cpu) }), nx = nextStep(i), less = cheaperBetter(i), same = cheaperSame(i);
   const hot = { gpu: !!low && b.tier > low.tier, cpu: !!low && names(b).cpu !== names(low).cpu, ram: !!low && b.ram > low.ram };
   const said2 = [b.gpuId, b.cpuId].filter(Boolean).map((id) => ({ p: partById[id], v: votes({ id }, data, FORM_Q.part) })).filter((x) => x.v.n);
   const word = ['모자라', '돼', '편하게 돼'];
   return `<div class="stair"><div class="tear">${rigBuild(b, names(b), hot)}<p>${low ? (hot.gpu || hot.cpu || hot.ram ? `주황색은 ${low.won}만 원짜리와 달라진 부품이야.` : `${low.won}만 원짜리와 부품 등급이 같아.`) : '제일 싼 구성이야.'}</p></div><div><p class="won"><b>${b.won}</b>만 원 정도 <small>${esc(b.name)}, 다나와 최저가, 2026년 10월 초</small></p>
 <ul class="do">${USES.map((u) => { const c = can(b, u); return `<li class="c${c}"><b>${u.name}</b><span>${word[c]}</span></li>`; }).join('')}</ul>
-<p class="step">${less ? `<b>${b.won - less.won}만 원 덜 써도 돼.</b> ${less.won}만 원짜리가 메모리 ${less.ram}GB라 할 수 있는 일은 오히려 많아.` : nx ? `<b>${nx.b.won - b.won}만 원 더 쓰면</b> ${[2, 1].map((c) => [c, nx.up.filter((u) => can(nx.b, u) === c)]).filter(([, l]) => l.length).map(([c, l]) => `${l.map((u) => u.name).join(', ')}${c === 2 ? '까지 편하게 돼' : '도 돼'}`).join('. ')}.` : '<b>더 써도 되는 일은 안 늘어.</b> 게임 화면이 더 좋아질 뿐이야.'}</p>
+<p class="step">${less ? `<b>${b.won - less.won}만 원 덜 써도 돼.</b> ${less.won}만 원짜리가 메모리 ${less.ram}GB라 할 수 있는 일은 오히려 많아.` : nx ? `<b>${nx.b.won - b.won}만 원 더 쓰면</b> ${[2, 1].map((c) => [c, nx.up.filter((u) => can(nx.b, u) === c)]).filter(([, l]) => l.length).map(([c, l]) => `${l.map((u) => u.name).join(', ')}${c === 2 ? '까지 편하게 돼' : '도 돼'}`).join('. ')}.` : same ? `<b>${same.won}만 원짜리로도 할 수 있는 일은 똑같아.</b> 더 쓰면 게임 화면이 좋아질 뿐이야.` : '<b>돈을 더 써도 할 수 있는 일은 안 늘어.</b> 게임 화면이 좋아질 뿐이야.'}</p>
 ${said2.length ? `<p class="yr">${said2.map((x) => `${esc(x.p.name)} ${said(x.v)}`).join(', ')} <span>${data.week} 주</span></p>` : ''}</div></div>`;
 }
 export const startAt = (need) => { const ok = BUILDS.map((b, i) => i).filter((i) => !need.budget || BUILDS[i].won <= need.budget); return ok.length ? (need.budget ? ok.at(-1) : 2) : 0; };

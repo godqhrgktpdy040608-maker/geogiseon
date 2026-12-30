@@ -123,6 +123,8 @@ export function nextStep(i) {
 }
 // 더 싼데 되는 일이 더 많거나 편한 구성. 비싸다고 늘 더 되는 것은 아니다.
 export const cheaperBetter = (i) => BUILDS.slice(0, i).find((b) => USES.every((u) => can(b, u) >= can(BUILDS[i], u)) && USES.some((u) => can(b, u) > can(BUILDS[i], u))) ?? null;
+// 할 수 있는 일이 똑같은 더 싼 구성
+export const cheaperSame = (i) => BUILDS.slice(0, i).find((b) => USES.every((u) => can(b, u) === can(BUILDS[i], u))) ?? null;
 // 같은 용도를 중고 본체로 살 때 찾을 부품. 그래픽 이름은 gpu()의 등급과 같다.
 const USED_GPU = { 2: ['GTX 1660', 'RTX 3050'], 3: ['RTX 2060', 'RTX 3060', 'RX 6600'], 4: ['RTX 3070', 'RTX 4060', 'RX 6700 XT'], 5: ['RTX 4070', 'RTX 5060'] };
 export function usedSpec(need) {

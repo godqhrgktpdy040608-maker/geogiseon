@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDS, byId, find, findPart, hasYear } from '../src/catalog.mjs';
-import { USES, age, agree, can, cheaperBetter, meet, nextStep, check, formsOf, judge, money, pickBuilds, readListing, readNeed, usedSpec } from '../src/brain.mjs';
+import { USES, age, agree, can, cheaperBetter, cheaperSame, meet, nextStep, check, formsOf, judge, money, pickBuilds, readListing, readNeed, usedSpec } from '../src/brain.mjs';
 import { teardown } from '../src/rig.mjs';
 
 const need = (t) => readNeed(t);
@@ -111,6 +111,7 @@ test('돈을 더 쓰면 되는 일이 줄지 않는지, 다음 단계가 맞는�
   BUILDS.forEach((b, i) => { const n = nextStep(i); if (n) { assert.ok(n.b.won > b.won); assert.ok(n.up.length); } });
   assert.equal(nextStep(BUILDS.length - 1), null);
   BUILDS.forEach((b, i) => { const c = cheaperBetter(i); if (c) { assert.ok(c.won < b.won); assert.ok(c.ram > b.ram); } });
+  assert.equal(cheaperSame(BUILDS.findIndex((b) => b.id === 'work')).id, 'value');
 });
 test('여러 AI가 같이 권한 제품을 센다', () => {
   const q = (slug, items) => ({ slug, text: slug, trials: 24, items });
