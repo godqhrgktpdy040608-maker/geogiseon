@@ -1,9 +1,11 @@
 import { byId } from './catalog.mjs';
-import { FORMS, USES, judge, readListing, readNeed, votes } from './brain.mjs';
-import { answer, saved, torn, verdict } from './view.mjs';
+import { NAME } from './name.mjs';
+import { FORMS, USES, age, judge, readListing, readNeed, votes } from './brain.mjs';
+import { STEPS, answer, finding, fresh, ladder, meetList, saved, startAt, torn, verdict } from './view.mjs';
 
 const $ = (s) => document.querySelector(s);
-const boot = JSON.parse($('#data').textContent), { data, root } = boot;
+const boot = JSON.parse($('#data').textContent), { root } = boot;
+let data = boot.data, cur = boot.ad;
 const link = (c) => `${root}m/${c.id}/`;
 let need = boot.need;
 const words = () => [...FORMS.filter((f) => need.forms.includes(f.id)).map((f) => f.name), ...USES.filter((x) => need.uses.includes(x.id)).map((x) => x.name), ...(need.avoid ?? []).map((b) => `${b === 'mac' ? '맥북' : b} 말고`), need.budget && `${need.budget}만 원`, need.light && '가벼운 걸로'].filter(Boolean).join(', ');
@@ -17,6 +19,13 @@ function hearts() {
   const k = kept();
   document.querySelectorAll('.card [data-save]').forEach((b) => { b.textContent = k[b.dataset.save] ? '찜했어' : '찜하기'; b.setAttribute('aria-pressed', !!k[b.dataset.save]); });
 }
+const MEET = 'meet';
+const meeting = () => { try { return JSON.parse(localStorage.getItem(MEET)); } catch { return null; } };
+function store(key, v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); return true; } catch { return false; } }
+function shelf() {
+  const m = meeting();
+  $('#saved').innerHTML = (m?.ad ? `<section>${meetList(readListing(m.ad), m.done ?? [])}</section>` : '') + saved(kept(), data, link);
+}
 const smooth = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
 function draw(scroll) {
   chips();
@@ -25,11 +34,14 @@ function draw(scroll) {
   put('u', need.uses); put('f', need.forms); put('x', need.avoid); if (need.budget) p.set('b', need.budget); if (need.light) p.set('l', 1);
   try { history.replaceState(null, '', p.size ? `?${p}` : location.pathname); } catch { /* 주소를 못 바꾸는 곳에서도 동작한다 */ }
   if ($('#ad').value.trim()) look();
+  $('#won').value = startAt(need); climb();
   if (scroll) $('#out').scrollIntoView({ behavior: smooth(), block: 'start' });
 }
+function climb() { const i = +$('#won').value; $('#won').setAttribute('aria-valuetext', `${STEPS[i]}만 원`); $('#stair').innerHTML = ladder(i, data); }
 function look() {
   const t = $('#ad').value.trim();
   if (!t) { $('#seen').innerHTML = '<p class="err">판매 글을 먼저 붙여 넣어 줘.</p>'; return; }
+  cur = t;
   const l = readListing(t);
   const j = judge(l, need);
   $('#tear').innerHTML = torn(l, j); $('#seen').innerHTML = verdict(l, j);
@@ -48,6 +60,7 @@ $('.pick').addEventListener('click', (e) => {
   need = u ? { ...need, uses: flip(need.uses, u) } : { ...need, forms: flip(need.forms, f) };
   $('#say').value = words(); $('#miss').textContent = ''; draw(false);
 });
+$('#won').addEventListener('input', climb);
 $('#look').addEventListener('click', look);
 $('#sample').addEventListener('click', () => { $('#ad').value = boot.ad; look(); });
 async function copy(btn, text, done) {
@@ -64,15 +77,62 @@ document.addEventListener('click', (e) => {
   if (id) {
     const k = kept(); if (k[id]) delete k[id]; else k[id] = { ais: votes(byId[id], data).ais, next: byId[id].next ?? null };
     try { localStorage.setItem(KEY, JSON.stringify(k)); hearts(); } catch { e.target.textContent = '이 브라우저는 저장을 막아 뒀어'; }
-    if (!e.target.closest('.card')) $('#saved').innerHTML = saved(k, data, link);
+    if (!e.target.closest('.card')) shelf();
   }
+  if (e.target.id === 'meet') {
+    if (store(MEET, { ad: cur, done: [] })) { shelf(); $('#saved').scrollIntoView({ behavior: smooth(), block: 'start' }); } else e.target.textContent = '이 브라우저는 저장을 막아 뒀어';
+  }
+  if (e.target.id === 'unmeet') { store(MEET, null); shelf(); }
+  if (e.target.id === 'pic') picture(e.target);
+  if (e.target.id === 'again') refresh();
   if (e.target.id === 'copy') copy(e.target, $('#msg').textContent, '복사했어');
   if (e.target.id === 'share') copy(e.target, location.href, '링크를 복사했어');
 });
+document.addEventListener('change', (e) => {
+  const i = e.target.dataset?.done, m = meeting(); if (i === undefined || !m) return;
+  m.done = e.target.checked ? [...new Set([...m.done, +i])] : m.done.filter((x) => x !== +i);
+  store(MEET, m); shelf(); document.querySelector(`[data-done="${i}"]`)?.focus();
+});
+
+// 분해 그림을 사진 한 장으로 만든다. 털어 낸 먼지도 그대로 반영된다.
+async function picture(btn) {
+  const svg = $('#tear svg'), l = readListing(cur), a = age(l), was = btn.textContent;
+  const inner = new XMLSerializer().serializeToString(svg).replace('<svg ', '<svg x="40" y="250" width="1000" height="1000" ');
+  const T = (x, y, size, fill, w, t) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${w}">${t}</text>`;
+  const all = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"><style>.k{font-size:15px;fill:#b4b8bf}.v{font-size:18px;font-weight:600;fill:#f2f2f4}.hot{fill:#ff9a6e}.d{fill:#d3c8ae}.gone{display:none}</style><rect width="1080" height="1350" fill="#26282c"/>${T(70, 130, 40, '#c9ccd2', 500, '이 컴퓨터를 뜯어보니')}${T(66, 215, 76, '#fff', 700, a === null ? '연식을 알 수 없어' : `제일 오래된 부품이 ${a}살`)}${inner}${T(70, 1295, 34, '#fff', 700, NAME)}${T(1010, 1295, 26, '#c9ccd2', 400, '중고 글을 붙여 넣으면 뜯어봐 줘').replace('<text ', '<text text-anchor="end" ')}</svg>`;
+  const url = URL.createObjectURL(new Blob([all], { type: 'image/svg+xml' }));
+  try {
+    const img = new Image(); img.src = url; await img.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1350 }); c.getContext('2d').drawImage(img, 0, 0);
+    const blob = await new Promise((ok) => c.toBlob(ok, 'image/png')), file = new File([blob], 'computer.png', { type: 'image/png' });
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], text: `${NAME} ${location.origin}${location.pathname}` }); return; }
+    const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'computer.png' }); link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000); btn.textContent = '그림을 저장했어';
+  } catch (e) { btn.textContent = e.name === 'AbortError' ? was : '그림을 못 만들었어. 화면을 캡처해 줘'; } finally { URL.revokeObjectURL(url); }
+}
+
+// 저장해 둔 GenRank 자료를 다시 받아 본다. 느리거나 실패하면 화면에 알리고 이미 있는 자료로 계속 보여 준다.
+async function refresh() {
+  const say = (state) => { $('#fresh').innerHTML = fresh(data, state); }, slow = setTimeout(() => say('slow'), 1500);
+  try {
+    const res = await fetch(`${root}data.json`, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+    if (!res.ok) throw new Error(res.status);
+    const next = await res.json(); if (!next.week || !next.questions?.length) throw new Error('empty');
+    const newer = next.week > data.week; data = next; clearTimeout(slow); say('ok');
+    if (newer) { draw(false); shelf(); $('#old').outerHTML = finding(data); }
+  } catch { clearTimeout(slow); say('fail'); }
+}
 const p = new URLSearchParams(location.search), list = (k, ok) => (p.get(k) ?? '').split(',').filter((x) => ok.includes(x));
 if (p.get('u')) {
   const b = +p.get('b');
   need = { uses: list('u', USES.map((u) => u.id)), forms: list('f', FORMS.map((f) => f.id)), avoid: list('x', ['mac', '삼성', 'LG', '레노버', 'HP']), budget: b > 0 && b < 1000 ? b : null, light: p.has('l') };
   $('#say').value = words(); draw(false);
 } else chips();
-hearts(); $('#saved').innerHTML = saved(kept(), data, link);
+hearts(); shelf(); refresh();
+
+// 휴대폰 아래 메뉴에서 지금 보는 곳을 표시한다
+const tabs = [...document.querySelectorAll('.tabs a')];
+if (tabs.length) addEventListener('scroll', () => {
+  const at = tabs.map((a) => $(a.hash)).filter((x) => x && x.getBoundingClientRect().top < innerHeight / 2).pop();
+  tabs.forEach((a) => a.classList.toggle('on', a.hash === `#${at?.id}`));
+}, { passive: true });

@@ -49,6 +49,15 @@ export function rig(s) {
     { n: '저장 공간', v: s.gpu >= 4 ? '1TB부터' : '512GB부터', g: ssd() },
   ]);
 }
+// 조립 PC 구성 하나를 그린다. hot은 바로 아래 가격보다 좋아진 부품.
+export function rigBuild(b, names, hot) {
+  return stack([
+    { n: '그래픽', v: names.gpu, g: gpu(b.tier, hot.gpu), hot: hot.gpu },
+    { n: 'CPU', v: names.cpu, g: cpu(hot.cpu), hot: hot.cpu },
+    { n: '메모리', v: `${b.ram}GB`, g: ram(b.ram, hot.ram), hot: hot.ram },
+    { n: '저장 공간', v: b.ssd, g: ssd() },
+  ]);
+}
 // 판매 글에 적힌 컴퓨터를 뜯은 그림. weak는 용도에 모자란 부품.
 export function teardown(l, weak, now = new Date().getFullYear()) {
   const old = (y) => (y ? (now - y > 0 ? `${y}년 부품, ${now - y}년 됨` : `${y}년 부품, 최신`) : '');

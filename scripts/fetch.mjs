@@ -4,6 +4,7 @@ import { client } from './genrank.mjs';
 
 const CATEGORIES = { 'products-electronics-computers': () => true, 'products-electronics-gaming': (q) => /그래픽카드|CPU/i.test(q.text) };
 const get = client();
+async function run() {
 const { models } = await get('/models', { language: 'ko' });
 const live = [];
 for (const [key, want] of Object.entries(CATEGORIES)) {
@@ -30,4 +31,12 @@ for (const r of results) {
 if (!out.questions.some((q) => q.items.length)) throw new Error('제품이 하나도 없습니다. 응답 모양을 확인하세요.');
 await mkdir('data', { recursive: true });
 await writeFile('data/genrank.json', JSON.stringify(out, null, 1));
+await writeFile('data/status.json', JSON.stringify({ ok: true, at: out.fetchedAt }));
 console.log(out.week, out.questions.map((q) => `${q.text} ${q.items.length}`).join(' / '));
+}
+// 받지 못하면 지난 자료를 그대로 두고 실패한 날만 적는다. 화면은 이 기록을 읽어 방문자에게 알린다.
+try { await run(); } catch (e) {
+  console.log(`::warning::GenRank 자료를 받지 못했습니다. ${e.message}`);
+  await mkdir('data', { recursive: true });
+  await writeFile('data/status.json', JSON.stringify({ ok: false, at: new Date().toISOString() }));
+}

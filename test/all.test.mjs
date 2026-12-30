@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDS, byId, find, findPart, hasYear } from '../src/catalog.mjs';
-import { check, formsOf, judge, money, pickBuilds, readListing, readNeed, usedSpec } from '../src/brain.mjs';
+import { USES, age, agree, can, cheaperBetter, meet, nextStep, check, formsOf, judge, money, pickBuilds, readListing, readNeed, usedSpec } from '../src/brain.mjs';
 import { teardown } from '../src/rig.mjs';
 
 const need = (t) => readNeed(t);
@@ -93,4 +93,27 @@ test('뜯은 그림: 오래된 부품에만 먼지가 쌓이고 모자란 부품
 });
 test('중고로 찾으라고 한 그래픽카드는 그 용도에 충분하다고 판정된다', () => {
   for (const u of ['배그', '고사양 게임', '솔리드웍스', '영상 편집', '오토캐드']) for (const g of usedSpec(need(u)).gpu) assert.equal(judge(readListing(`본체 i5-10400 ${g} 램 16GB SSD 512GB`), need(u), 2026).weak.gpu, false, `${u} ${g}`);
+});
+
+test('만나서 볼 것은 글에 적힌 값을 넣는다', () => {
+  const l = readListing('본체 i7-8700 GTX 1060 6GB 램 16GB 파워 600W 35만원');
+  assert.match(meet(l)[0], /i7-8700.*GTX 1060.*16GB/); assert.ok(meet(l).some((t) => /600W/.test(t)));
+  assert.ok(meet(readListing('맥북에어 M2 16GB')).some((t) => /Apple 계정/.test(t)));
+  assert.equal(age(l, 2026), 10); assert.equal(age(readListing('노트북 팔아요')), null);
+});
+test('윈도우 정보에서 복사한 글도 읽는다', () => {
+  const l = readListing('장치 이름 DESKTOP-1\n프로세서 Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz   2.90 GHz\n설치된 RAM 16.0GB(15.9GB 사용 가능)\n시스템 종류 64비트 운영 체제, x64 기반 프로세서');
+  assert.equal(l.cpu.year, 2019); assert.equal(l.ram, 16);
+});
+test('돈을 더 쓰면 되는 일이 줄지 않는지, 다음 단계가 맞는지', () => {
+  const pubg = USES.find((u) => u.id === 'pubg');
+  assert.equal(can(BUILDS[0], pubg), 0);
+  BUILDS.forEach((b, i) => { const n = nextStep(i); if (n) { assert.ok(n.b.won > b.won); assert.ok(n.up.length); } });
+  assert.equal(nextStep(BUILDS.length - 1), null);
+  BUILDS.forEach((b, i) => { const c = cheaperBetter(i); if (c) { assert.ok(c.won < b.won); assert.ok(c.ram > b.ram); } });
+});
+test('여러 AI가 같이 권한 제품을 센다', () => {
+  const q = (slug, items) => ({ slug, text: slug, trials: 24, items });
+  const a = agree({ questions: [q('electronics-computers-best-general', [{ slug: 'x', c: 'gram', by: { a: 1, b: 2 } }]), q('graphics-cards-offer-value-gamers-ko', [{ slug: 'y', c: 'rtx5060', by: { a: 1, b: 1, c: 1 } }])] });
+  assert.equal(a.lap[0].v.ais, 2); assert.equal(a.part[0].v.ais, 3);
 });

@@ -22,7 +22,7 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/genrank.json
+          git add data
           git diff --cached --quiet || (git commit -m "GenRank 데이터 갱신" && git push)
       - id: site
         uses: actions/configure-pages@v5

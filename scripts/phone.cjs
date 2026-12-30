@@ -13,10 +13,10 @@ srv.listen(0, async () => {
   await Promise.all([320, 344, 360, 375, 393, 412, 430].map(async (w) => {
     const p = await b.newPage({ viewport: { width: w, height: 800 } });
     p.on('pageerror', (e) => bad.push(`${w}: ${e.message}`));
-    for (const u of ['?u=pubg,solidworks&f=build,mini&b=200', 'u/lol/', 'm/galaxybook4/']) {
+    for (const u of ['?u=pubg,solidworks&f=build,mini&b=200', 'u/lol/', 'm/galaxybook4/', 'b/samsung/', 'q/']) {
       await p.goto(at + u, { waitUntil: 'domcontentloaded' });
-      if (await p.$('#sample')) await p.click('#sample');
-      const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, .go a')].filter((e) => e.getBoundingClientRect().height < 44).map((e) => e.textContent) }));
+      if (await p.$('#sample')) { await p.click('#sample'); await p.click('#meet'); }
+      const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, .go a, .tabs a, summary, .meet label, input[type=range]')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent || e.id) }));
       if (r.over > 0) bad.push(`${w} ${u}: 가로로 ${r.over}px 넘침`);
       if (r.small.length) bad.push(`${w} ${u}: 작은 버튼 ${r.small.join(', ')}`);
     }

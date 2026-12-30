@@ -1,4 +1,4 @@
-import { BUILDS, CATALOG, byId } from './catalog.mjs';
+import { BUILDS, CATALOG, PARTS, byId } from './catalog.mjs';
 
 const RIOT = 'https://support.riotgames.com/';
 // ram은 최소, comfy는 편하게 쓰는 양(우리 기준). src가 있으면 공식 요구 사양을 확인한 용도.
@@ -28,6 +28,7 @@ export const FORMS = [
   { id: 'aio', name: '일체형', re: /일체형|올인원|아이맥/i },
 ];
 const BRANDS = [['mac', /맥북|애플|아이맥|맥(?!북)|apple|mac/i], ['삼성', /삼성|갤럭시 ?북/], ['LG', /lg|엘지|그램/i], ['레노버', /레노버|lenovo|씽크패드/i], ['HP', /hp|오멘|빅터스/i]];
+export const BRAND_PAGES = [['samsung', '삼성', '삼성'], ['apple', 'mac', '애플'], ['lg', 'LG', 'LG'], ['lenovo', '레노버', '레노버'], ['hp', 'HP', 'HP']]; // 주소, brandOf 값, 이름
 export const brandOf = (c) => c.mac ? 'mac' : /갤럭시북|삼성/.test(c.name) ? '삼성' : /LG/.test(c.name) ? 'LG' : /레노버|씽크패드/.test(c.name) ? '레노버' : /^HP/.test(c.name) ? 'HP' : null;
 // "노트북 말고", "게임은 안 해"처럼 싫다고 한 말을 떼어 낸다
 const NOT = /([^\s,.]+(?:\s?(?:pc|피씨|컴퓨터))?)\s*(?:은|는|이|가|을|를|도)?\s*(?:말고|빼고|제외|아닌|아니고|아니라|싫\S*|필요\s*없\S*|안\s*(?:해|하|함|할|살|사|돼|되|쓰|써|쓸|봐|볼)\S*)/gi;
@@ -110,6 +111,18 @@ export function pickBuilds(need, data) {
   }
   return out.slice(0, 3).sort((a, b) => a.b.won - b.b.won);
 }
+// 이 구성으로 되는 일: 2 편하게, 1 되긴 함, 0 모자람
+export const can = (b, u) => (b.tier < u.gpu || b.ram < u.ram ? 0 : b.tier >= Math.max(u.like ?? 0, u.gpu) && b.ram >= u.comfy ? 2 : 1);
+// 돈을 더 쓰면 되는 일이 늘거나 편해지는 다음 구성. 없으면 null
+export function nextStep(i) {
+  for (let k = i + 1; k < BUILDS.length; k++) {
+    const up = USES.filter((u) => can(BUILDS[k], u) > can(BUILDS[i], u));
+    if (up.length) return { b: BUILDS[k], up };
+  }
+  return null;
+}
+// 더 싼데 되는 일이 더 많거나 편한 구성. 비싸다고 늘 더 되는 것은 아니다.
+export const cheaperBetter = (i) => BUILDS.slice(0, i).find((b) => USES.every((u) => can(b, u) >= can(BUILDS[i], u)) && USES.some((u) => can(b, u) > can(BUILDS[i], u))) ?? null;
 // 같은 용도를 중고 본체로 살 때 찾을 부품. 그래픽 이름은 gpu()의 등급과 같다.
 const USED_GPU = { 2: ['GTX 1660', 'RTX 3050'], 3: ['RTX 2060', 'RTX 3060', 'RX 6600'], 4: ['RTX 3070', 'RTX 4060', 'RX 6700 XT'], 5: ['RTX 4070', 'RTX 5060'] };
 export function usedSpec(need) {
@@ -201,4 +214,20 @@ export function judge(l, need, now = new Date().getFullYear()) {
   const level = !read ? 'empty' : hard ? 'no' : !l.cpu || !l.ram || bad.length ? 'ask' : 'ok';
   const weak = { gpu: need.uses.length > 0 && !!(l.gpu || l.cpu) && lvl < s.gpu, cpu: l.cpu?.w11 === false || !!l.cpu?.weak, ram: !!l.ram && l.ram < want };
   return { level, year, good, bad, weak, ask: [...new Set(ask)] };
+}
+
+// 직거래하는 날 그 자리에서 볼 것. 글에 적힌 값을 넣어서 견줄 수 있게 한다.
+export function meet(l) {
+  const mac = l.cpu?.mac, said = [l.cpu?.name, l.gpu?.name, l.ram && `메모리 ${l.ram}GB`].filter(Boolean).join(', ');
+  const same = said ? `글에 적힌 ${said}, 이대로인지 보기` : 'CPU와 메모리 이름 적어 두기';
+  if (mac) return [`애플 메뉴의 이 Mac에 관하여: ${same}`, '시스템 설정의 배터리에서 성능 상태 보기', 'Apple 계정에서 로그아웃하고 나의 Mac 찾기를 껐는지 보기', '흰 화면을 띄워 줄이나 멍이 있는지 보기', '메모장을 열고 키를 하나씩 다 눌러 보기', '충전기를 꽂아 충전되는지 보기'];
+  if (l.desk) return [`작업 관리자(Ctrl+Shift+Esc)의 성능 탭: ${same}`, '게임이나 영상을 10분 돌려서 꺼지지 않는지 보기', '그래픽카드와 케이스 팬이 다 도는지 보기', l.watt ? `파워 스티커에 정격 ${l.watt}W라고 적혀 있는지 보기` : '파워 스티커에서 정격 몇 W인지 보기', '설정의 정품 인증에서 윈도우 상태 보기', 'USB와 랜선 단자에 하나씩 꽂아 보기'];
+  return [`작업 관리자(Ctrl+Shift+Esc)의 성능 탭: ${same}`, '흰 화면을 띄워 줄이나 멍이 있는지 보기', '메모장을 열고 키를 하나씩 다 눌러 보기', '충전기를 꽂아 충전되는지 보기', '와이파이, 카메라, 소리 켜 보기', '설정의 정품 인증에서 윈도우 상태 보기'];
+}
+// 가장 오래된 부품의 나이
+export const age = (l, now = new Date().getFullYear()) => { const y = [l.cpu?.year, l.gpu?.year].filter(Boolean); return y.length ? Math.max(0, now - Math.min(...y)) : null; };
+// AI 여러 곳이 같이 권했는지 센다. 노트북은 노트북 질문 전부, 부품은 부품 질문에서 센다.
+export function agree(data) {
+  const lap = [...new Set(USES.flatMap((u) => u.q))], count = (list, slugs) => list.map((c) => ({ c, v: votes(c, data, slugs) })).filter((x) => x.v.n).sort((a, b) => b.v.ais - a.v.ais || b.v.n - a.v.n);
+  return { lap: count(CATALOG.filter((c) => !c.form), lap), part: count(PARTS, FORM_Q.part), lapQ: lap };
 }
