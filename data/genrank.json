@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-29T17:42:50.518Z",
+ "fetchedAt": "2026-12-30T01:24:40.972Z",
  "week": "2026-12-27",
  "models": [
   {
@@ -6450,6 +6450,1368 @@
     {
      "slug": "삼성-올인원-pro",
      "name": "삼성 올인원 Pro",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "graphics-cards-offer-value-gamers-ko",
+   "text": "게이머에게 가성비가 가장 좋은 그래픽카드는?",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "gigabyte-radeon-rx-9060-xt-gaming-oc-16g",
+     "name": "GIGABYTE Radeon RX 9060 XT Gaming OC 16G",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gigabyte-geforce-rtx-5050-windforce-oc-8g",
+     "name": "GIGABYTE GeForce RTX 5050 WINDFORCE OC 8G",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rx-9070",
+     "name": "RX 9070",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-dual-rtx-5060-8gb",
+     "name": "ASUS Dual RTX 5060 8GB",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-radeon-rx-6700-xt",
+     "name": "AMD Radeon RX 6700 XT",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5070-ti-2",
+     "name": "RTX 5070 Ti",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5050",
+     "name": "RTX 5050",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rx-9060-xt-8gb",
+     "name": "RX 9060 XT 8GB",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-rx-9070-xt",
+     "name": "AMD RX 9070 XT",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "intel-arc-b580-2",
+     "name": "Intel Arc B580",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5070",
+     "name": "RTX 5070",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "nvidia-geforce-rtx-5060-ti-16gb",
+     "name": "NVIDIA GeForce RTX 5060 Ti 16GB",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rx-6800-xt",
+     "name": "RX 6800 XT",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5060",
+     "name": "RTX 5060",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-radeon-rx-9060-xt-16gb-2",
+     "name": "AMD Radeon RX 9060 XT 16GB",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-radeon-rx-9070-xt-2",
+     "name": "AMD Radeon RX 9070 XT",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-3080-2",
+     "name": "RTX 3080",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5060-ti-이상",
+     "name": "RTX 5060 Ti 이상",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-radeon-rx-7600",
+     "name": "AMD Radeon RX 7600",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rx-9070-gre",
+     "name": "RX 9070 GRE",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "nvidia-geforce-rtx-4060",
+     "name": "NVIDIA GeForce RTX 4060",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-3050-2",
+     "name": "RTX 3050",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5060-ti-2",
+     "name": "RTX 5060 Ti",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-rtx-5060-ti-8gb-16gb",
+     "name": "지포스 RTX 5060 Ti (8GB / 16GB)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-라데온-rx-9060-xt-8gb-16gb",
+     "name": "AMD 라데온 RX 9060 XT (8GB / 16GB)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "nvidia-지포스-rtx-5060-ti-이상",
+     "name": "NVIDIA 지포스(RTX 5060 Ti 이상)",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rx-9060-xt",
+     "name": "RX 9060 XT",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "radeon-rx-9060-xt-16gb-2",
+     "name": "Radeon RX 9060 XT 16GB",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rtx-5060-ti-8gb",
+     "name": "RTX 5060 Ti 8GB",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "sapphire-라데온-rx-9060-xt-pulse-oc-d6-8gb",
+     "name": "SAPPHIRE 라데온 RX 9060 XT PULSE OC D6 8GB",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-radeon-rx-9070-2",
+     "name": "AMD Radeon RX 9070",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asrock-라데온-rx-9060-xt-challenger-oc-d6-16gb",
+     "name": "ASRock 라데온 RX 9060 XT CHALLENGER OC D6 16GB",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-radeon-rx-9060-xt",
+     "name": "AMD Radeon RX 9060 XT",
+     "by": {
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-dual-라데온-rx-9060-xt-d6-16gb",
+     "name": "ASUS DUAL 라데온 RX 9060 XT D6 16GB",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-gtx-1660-super-miracle-ii-d6-6gb",
+     "name": "지포스 GTX 1660 SUPER MIRACLE II D6 6GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "nvidia-geforce-rtx-3060-12gb",
+     "name": "NVIDIA GeForce RTX 3060 12GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "axle-라데온-rx-580-2048sp-d5-8gb-r2-에즈윈",
+     "name": "AXLE 라데온 RX 580 2048SP D5 8GB R2 에즈윈",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라데온-rx-580-8gb",
+     "name": "라데온 RX 580 8GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-지포스-rtx-5060-ti-벤투스-2x-oc-플러스",
+     "name": "MSI 지포스 RTX 5060 Ti 벤투스 2X OC 플러스",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-gtx-1650-4gb",
+     "name": "지포스 GTX 1650 4GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-지포스-rtx-5070-게이밍-트리오-oc-d7-12gb-트라이프로져4",
+     "name": "MSI 지포스 RTX 5070 게이밍 트리오 OC D7 12GB 트라이프로져4",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-gtx-1060-3gb",
+     "name": "지포스 GTX 1060 3GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "afox-지포스-gt1030-l5-d5-2gb-lp-디앤디컴",
+     "name": "[AFOX] 지포스 GT1030 L5 D5 2GB LP 디앤디컴",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-gtx1060-6gb-게이밍-그래픽카드-랜덤발송",
+     "name": "지포스 GTX1060 6GB 게이밍 그래픽카드 랜덤발송",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "갤럭시-geforce-지포스-rtx3070-ex-white-d6-8gb-게이밍그래픽카드",
+     "name": "갤럭시 GEFORCE 지포스 RTX3070 EX WHITE D6 8GB 게이밍그래픽카드",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-rtx-2060-6gb",
+     "name": "지포스 RTX 2060 6GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-지포스-rtx-3060-벤투스-2x-oc-d6-12gb",
+     "name": "MSI 지포스 RTX 3060 벤투스 2X OC D6 12GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-지포스-rtx-5060-ti-벤투스-2x-oc-플러스-d7-8gb",
+     "name": "MSI 지포스 RTX 5060 Ti 벤투스 2X OC 플러스 D7 8GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asrock-라데온-rx-6600-challenger-d-d6-8gb-대원씨티에스-풀박스-리퍼비시-as-28년-4월",
+     "name": "ASRock 라데온 RX 6600 CHALLENGER D D6 8GB 대원씨티에스 풀박스 리퍼비시 (AS 28년 4월)",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "geforce-gtx1650-4gb-gddr5-비디오카드",
+     "name": "Geforce GTX1650 4GB GDDR5 비디오카드",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-gtx-1050-ti-miracle-ii-d5-4gb",
+     "name": "지포스 GTX 1050 Ti MIRACLE II D5 4GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "xfx-라데온-rx-9060-xt-swift-dual-oc-d6-16gb",
+     "name": "XFX 라데온 RX 9060 XT SWIFT DUAL OC D6 16GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "이엠텍-지포스-gtx-1660-super-storm-x-dual-basic-oc-d6-6gb",
+     "name": "이엠텍 지포스 GTX 1660 SUPER STORM X Dual BASIC OC D6 6GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "지포스-gtx-1660-super-6gb",
+     "name": "지포스 GTX 1660 SUPER 6GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "기가바이트-지포스-rtx-5060-eagle-max-oc-d7-8gb",
+     "name": "기가바이트 지포스 RTX 5060 EAGLE MAX OC D7 8GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "gtx-1060-6gb",
+     "name": "GTX 1060 6GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "asus-prime-라데온-rx-9070-evo-oc-d6-16gb-대원씨티에스",
+     "name": "ASUS PRIME 라데온 RX 9070 EVO OC D6 16GB 대원씨티에스",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "msi-지포스-rtx-5060-벤투스-2x-oc-d7-8gb-그래픽카드-vga",
+     "name": "MSI 지포스 RTX 5060 벤투스 2X OC D7 8GB 그래픽카드 VGA",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라데온-rx-6600",
+     "name": "라데온 RX 6600",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "nvidia-geforce-rtx-5060-ti-8gb",
+     "name": "NVIDIA GeForce RTX 5060 Ti 8GB",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "rx-9060",
+     "name": "RX 9060",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "electronics-gaming-best-general-3",
+   "text": "게임용 CPU 추천해 줘",
+   "answers": 6,
+   "items": [
+    {
+     "slug": "ryzen-5-7500x3d",
+     "name": "Ryzen 5 7500X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠-5-5500",
+     "name": "라이젠 5 5500",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-ryzen-7-9850x3d",
+     "name": "AMD Ryzen 7 9850X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "ryzen-5-8600g",
+     "name": "Ryzen 5 8600G",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "코어-ultra-7-270k-plus",
+     "name": "코어 Ultra 7 270K Plus",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "core-ultra-5-250k-plus",
+     "name": "Core Ultra 5 250K Plus",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "ryzen-7-5800x3d",
+     "name": "Ryzen 7 5800X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-라이젠-7-7800x3d",
+     "name": "AMD 라이젠 7 7800X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠5-9600x",
+     "name": "라이젠5 9600X",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       3,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       3,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-ryzen-7-9800x3d-2",
+     "name": "AMD Ryzen 7 9800X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       4,
+       4
+      ],
+      "openai/gpt-6-luna": [
+       4,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       4,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠-5-7500f",
+     "name": "라이젠 5 7500F",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       3,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "5700x3d",
+     "name": "5700X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠7-5800x3d",
+     "name": "라이젠7 5800X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "ryzen-5-7600",
+     "name": "Ryzen 5 7600",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "ryzen-5-7600x3d",
+     "name": "Ryzen 5 7600X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "ryzen-9-9950x3d-2",
+     "name": "Ryzen 9 9950X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       4,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-overview": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠-5-7500x3d",
+     "name": "라이젠 5 7500X3D",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠5-5600",
+     "name": "라이젠5-5600",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       2,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "core-i5-14600kf",
+     "name": "Core i5-14600KF",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-라이젠-5-7500f",
+     "name": "AMD 라이젠 5 7500F",
+     "by": {
+      "anthropic/claude-haiku-5.5": [
+       1,
+       4
+      ],
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ],
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "인텔-코어-울트라-7-시리즈",
+     "name": "인텔 코어 울트라 7 시리즈",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "intel-core-ultra-7-265k-2",
+     "name": "Intel Core Ultra 7 265K",
+     "by": {
+      "google/gemini-3.5-flash-lite": [
+       2,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       4,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠7-9700x",
+     "name": "라이젠7-9700X",
+     "by": {
+      "openai/gpt-6-luna": [
+       1,
+       4
+      ],
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "amd-라이젠-x3d-시리즈",
+     "name": "AMD 라이젠 X3D 시리즈",
+     "by": {
+      "serpapi/google-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "조립pc-게이밍컴퓨터-배그-32gb-1tb-rtx5060ti-5070ti-5080-게이밍20",
+     "name": "조립PC 게이밍컴퓨터 배그 32GB 1TB RTX5060Ti 5070Ti 5080 게이밍20",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "피코펄스-미니pc-고사양-게이밍-컴퓨터-게임용-pc-미니-본체-사무용-r7h-16gb-256gb",
+     "name": "피코펄스 미니PC 고사양 게이밍 컴퓨터 게임용 pc 미니 본체 사무용 R7H 16GB/256GB",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠-7800x3d-그래픽없는-반본체-배그-붉은사막-아이온2-게이밍컴퓨터-그래픽선택-조립pc-데스크탑",
+     "name": "라이젠 7800X3D 그래픽없는 반본체 배그 붉은사막 아이온2 게이밍컴퓨터 그래픽선택 조립PC 데스크탑",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "고사양-게임용-9600x-5060-ti-컴퓨터-데스크탑-pc-hg03",
+     "name": "고사양 게임용 9600X 5060 Ti 컴퓨터 데스크탑 PC HG03",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "게이밍-컴퓨터-롤-발로란트-아이온2-조립pc-오버워치-배그-게임용데스크탑-세트-본체00",
+     "name": "게이밍 컴퓨터 롤 발로란트 아이온2 조립PC 오버워치 배그 게임용데스크탑 세트 본체00",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "게이밍-컴퓨터-게임용-조립pc-데스크탑-조립식-본체-고사양-피씨-배그-견적-ex3",
+     "name": "게이밍 컴퓨터 게임용 조립PC 데스크탑 조립식 본체 고사양 피씨 배그 견적 EX3",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "인텔-코어-i5-12400f",
+     "name": "인텔 코어 i5-12400F",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠-7-7800m",
+     "name": "라이젠 7 7800M",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "라이젠5-8400f",
+     "name": "라이젠5-8400F",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "게이밍-컴퓨터-게임용-조립pc-데스크탑-조립식-본체-고사양-피씨-아이온2-견적-ex2",
+     "name": "게이밍 컴퓨터 게임용 조립PC 데스크탑 조립식 본체 고사양 피씨 아이온2 견적 EX2",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "조립pc-게이밍컴퓨터-고사양-조립식-게임용견적-아이온2-오버워치-배그-롤-조립컴-본체01",
+     "name": "조립PC 게이밍컴퓨터 고사양 조립식 게임용견적 아이온2 오버워치 배그 롤 조립컴 본체01",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "core-i5-14400f",
+     "name": "Core i5-14400F",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "조립pc-게이밍-컴퓨터-게임용-고사양-피씨-rtx5060-아이온2-견적-조립컴-본체-00",
+     "name": "조립PC 게이밍 컴퓨터 게임용 고사양 피씨 RTX5060 아이온2 견적 조립컴 본체 00",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "조립pc-고사양-게이밍-컴퓨터-조립식-본체-게임용-피씨-아이온2-ul1",
+     "name": "조립PC 고사양 게이밍 컴퓨터 조립식 본체 게임용 피씨 아이온2 UL1",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "조립pc-게이밍-컴퓨터-고사양-본체-게임용-피씨-데스크탑-견적-롤-배그-아이온2-ex1",
+     "name": "조립PC 게이밍 컴퓨터 고사양 본체 게임용 피씨 데스크탑 견적 롤 배그 아이온2 EX1",
+     "by": {
+      "serpapi/naver-ai-mode": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "인텔-코어-울트라-9-285k",
+     "name": "인텔 코어 울트라 9 285K",
+     "by": {
+      "serpapi/naver-ai-overview": [
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "slug": "인텔-코어-ultra-5-245k",
+     "name": "인텔 코어 Ultra 5 245K",
      "by": {
       "serpapi/naver-ai-overview": [
        1,
