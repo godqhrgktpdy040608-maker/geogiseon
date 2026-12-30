@@ -163,3 +163,13 @@ test('주간 기록의 합이 맞고, 물어본 AI가 다른 주끼리는 견주
   h.panel.forEach((ok, i) => { if (!ok) assert.deepEqual(moves(h, i), []); });
   for (const v of Object.values(h.part)) v.forEach((n, i) => assert.ok(n <= h.ais[i]));
 });
+test('네 가지 바탕색 모두 글자가 또렷하다', () => {
+  const css = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
+  const tones = css.split('\n').filter((l) => l.startsWith(':root')).map((l) => Object.fromEntries([...l.matchAll(/--(\w+):(#[0-9a-f]{6})/g)].map((m) => [m[1], m[2]])));
+  const light = (h) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  assert.equal(tones.length, 4);
+  for (const t of tones) for (const on of ['bg', 'card']) for (const c of ['ink', 'soft', 'hot', 'good', 'bad', 'warn']) assert.ok(ratio(t[c], t[on]) >= 4.5, `${c} ${t[c]} / ${on} ${t[on]}: ${ratio(t[c], t[on]).toFixed(2)}`);
+  for (const t of tones) assert.ok(ratio(t.ink, t.fill) >= 4.5 && ratio(t.soft, t.fill) >= 4.5, `fill ${t.fill}`);
+  assert.ok(ratio('#ffffff', tones[0].fire) >= 4.5);
+});

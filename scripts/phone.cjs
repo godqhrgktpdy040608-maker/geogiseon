@@ -1,7 +1,7 @@
 // 휴대폰 7개 크기에서 가로 넘침, 작은 버튼, 오류를 찾는다. 먼저 npm run build를 실행한다.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
-const T = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const T = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const SIZES = [[320, '아이폰 SE 1세대'], [344, '갤럭시 Z 폴드 접었을 때'], [360, '갤럭시 S 시리즈'], [375, '아이폰 SE 3세대'], [393, '아이폰 15·16'], [412, '갤럭시 울트라'], [430, '아이폰 프로 맥스']];
 const PAGES = ['?u=pubg,solidworks&f=build,mini&b=200', '?c=i5-6500&g=GTX+1060&r=8', 'u/lol/', 'p/gtx-1060/', 'week/', 'old/', 'm/galaxybook4/', 'b/samsung/', 'q/'];
 const root = path.join(__dirname, '../dist');
@@ -17,6 +17,7 @@ srv.listen(0, async () => {
     p.on('pageerror', (e) => bad.push(`${w}: ${e.message}`));
     for (const u of PAGES) {
       await p.goto(at + u, { waitUntil: 'domcontentloaded' });
+      await p.click('.tone summary');
       if (await p.$('#sample')) { await p.click('#sample'); await p.click('#meet'); await p.click('[data-swap=gpu]').catch(() => {}); await p.click('#mypc'); }
       const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, select, .go a, .tabs a, summary, .meet label, input[type=range]')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent || e.id) }));
       if (r.over > 0) bad.push(`${w} ${u}: 가로로 ${r.over}px 넘침`);
