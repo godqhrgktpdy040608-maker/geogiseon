@@ -6,6 +6,9 @@ import { USES, age, agree, can, cheaperBetter, cheaperSame, meet, nextStep, chec
 import { teardown } from '../src/rig.mjs';
 import { MY_CPU, MY_GPU, MY_RAM, after, enough, plan, readMine, sayFor } from '../src/fix.mjs';
 import { moves, shrink } from '../src/weekly.mjs';
+import { askAgain, excerpt, mark, spot } from '../src/pen.mjs';
+import { sheet } from '../src/penview.mjs';
+import { STATES, fresh, load } from '../src/states.mjs';
 import { isOld, told } from '../scripts/history.mjs';
 
 const need = (t) => readNeed(t);
@@ -172,4 +175,33 @@ test('네 가지 바탕색 모두 글자가 또렷하다', () => {
   for (const t of tones) for (const on of ['bg', 'card']) for (const c of ['ink', 'soft', 'hot', 'good', 'bad', 'warn']) assert.ok(ratio(t[c], t[on]) >= 4.5, `${c} ${t[c]} / ${on} ${t[on]}: ${ratio(t[c], t[on]).toFixed(2)}`);
   for (const t of tones) assert.ok(ratio(t.ink, t.fill) >= 4.5 && ratio(t.soft, t.fill) >= 4.5, `fill ${t.fill}`);
   assert.ok(ratio('#ffffff', tones[0].fire) >= 4.5);
+});
+
+test('빨간펜: 이름을 섞지 않고, 구형과 용도에 안 맞는 것을 가린다', () => {
+  const ids = (t) => spot(t).map((x) => x.id);
+  assert.deepEqual(ids('삼성 갤럭시북4와 갤럭시 북6 프로, 맥북 에어 13 M5'), ['galaxybook4', 'galaxybook6-pro', 'macbook-air-m5']);
+  assert.deepEqual(ids('갤럭시북4 프로, 갤럭시북5 프로 360, 맥북 에어(M3/M4), 무게는 990그램, LG 그램 프로 16'), []);
+  const r = mark('**갤럭시북4**가 좋습니다.\n맥북 에어 M3 (8GB 램)', need('배그'));
+  assert.deepEqual(r.first.map((m) => m.kind), ['no', 'no', 'no']); assert.ok(r.silent);
+  assert.equal(mark('갤럭시북4, 신형은 갤럭시북6', need('과제')).silent, false);
+  assert.equal(mark('갤럭시북4', need('과제')).first[0].kind, 'old'); assert.equal(mark('맥북 에어 M5', need('과제')).first[0].kind, 'ok');
+  assert.match(askAgain(r, need('배그')), /16GB 이상[\s\S]*갤럭시북4/);
+  assert.ok(!sheet(mark('<img onerror=1> 갤럭시북4', need('과제'))).includes('<img'));
+});
+test('근거로 남기는 대목은 짧고, 그 제품 이름이 들어 있다', () => {
+  const s = excerpt(`${'앞말입니다. '.repeat(40)}가성비로는 [갤럭시북4](https://a.b)를 추천합니다. ${'뒷말입니다. '.repeat(40)}`, 'galaxybook4');
+  assert.ok(s.length <= 170 && s.startsWith('가성비로는 갤럭시북4'), s);
+  for (const w of HIST.weeks) for (const o of w.old) if (o.s) assert.ok(o.s.length <= 170);
+});
+test('자료가 늦거나, 실패하거나, 비면 화면에 알린다', async () => {
+  const was = globalThis.fetch, run = async (f) => { const seen = []; globalThis.fetch = f; const r = await load('x', (s) => seen.push(s)); return [r, seen]; };
+  try {
+    assert.deepEqual(await run(async () => { throw new Error('offline'); }), [null, ['fail']]);
+    assert.deepEqual(await run(async () => ({ ok: false, status: 500 })), [null, ['fail']]);
+    assert.deepEqual(await run(async () => ({ ok: true, json: async () => ({ week: 'x', questions: [] }) })), [null, ['fail']]);
+    const good = { week: '2026-12-27', questions: [1] };
+    assert.deepEqual(await run(() => new Promise((ok) => setTimeout(() => ok({ ok: true, json: async () => good }), 1600))), [good, ['slow']]);
+  } finally { globalThis.fetch = was; }
+  const d = { ais: 6, week: '2026-12-27', failed: null };
+  for (const k of Object.keys(STATES)) assert.match(fresh(d, k), /GenRank/); assert.match(fresh(d, 'fail'), /다시 받기/); assert.match(fresh({ ...d, failed: '1월 4일' }), /1월 4일에/);
 });

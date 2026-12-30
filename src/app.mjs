@@ -4,7 +4,10 @@ import { FORMS, USES, age, judge, readListing, readNeed, votes } from './brain.m
 import { MY_CPU, MY_GPU, MY_RAM, SAMPLE, after, plan, sayFor, enough } from './fix.mjs';
 import { fixView, mineForm, mineNews } from './fixview.mjs';
 import { news } from './weekview.mjs';
-import { STEPS, answer, finding, fresh, ladder, meetList, saved, startAt, torn, verdict } from './view.mjs';
+import { mark, spot } from './pen.mjs';
+import { penResult, penSvg, real, samples, sheet } from './penview.mjs';
+import { EMPTY, fresh, load } from './states.mjs';
+import { STEPS, answer, finding, ladder, meetList, saved, startAt, torn, verdict } from './view.mjs';
 
 const $ = (s) => document.querySelector(s);
 const boot = JSON.parse($('#data').textContent), { root } = boot;
@@ -43,25 +46,39 @@ function draw(scroll) {
   if (own) { p.set('c', pc.cpu); p.set('g', pc.gpu); p.set('r', pc.ram); if (pc.form === 'lap') p.set('k', 'lap'); }
   try { history.replaceState(null, '', (p.size ? `?${p}` : location.pathname) + (scroll ? '' : location.hash)); } catch { /* 주소를 못 바꾸는 곳에서도 동작한다 */ }
   if ($('#ad').value.trim()) look();
+  if ($('#ai').value.trim()) red();
   $('#won').value = startAt(need); climb(); swaps = null; fix();
   if (scroll) $('#out').scrollIntoView({ behavior: smooth(), block: 'start' });
 }
 function climb() { const i = +$('#won').value; $('#won').setAttribute('aria-valuetext', `${STEPS[i]}만 원`); $('#stair').innerHTML = ladder(i, data); }
 function look() {
   const t = $('#ad').value.trim();
-  if (!t) { $('#seen').innerHTML = '<p class="err">판매 글을 먼저 붙여 넣어 줘.</p>'; return; }
+  if (!t) { $('#seen').innerHTML = EMPTY.ad; return; }
   cur = t;
   const l = readListing(t);
   const j = judge(l, need);
   $('#tear').innerHTML = torn(l, j); $('#seen').innerHTML = verdict(l, j);
 }
+// AI가 해 준 답을 빨간펜으로 고친다
+let pen = null;
+function red(scroll) {
+  const t = $('#ai').value.trim(); $('#penmiss').textContent = '';
+  if (!t) { $('#penmiss').textContent = EMPTY.ai; return; }
+  pen = mark(t, need);
+  if (!pen.first.length) { $('#penmiss').textContent = EMPTY.names; return; }
+  $('#sheet').innerHTML = sheet(pen, '<p class="who-said">네가 붙여 넣은 답</p>'); $('#fixed').innerHTML = penResult(pen, need, data, link);
+  if (scroll) $('#sheet').scrollIntoView({ behavior: smooth(), block: 'start' });
+}
+$('#red').addEventListener('click', () => red(true));
 $('#need').addEventListener('submit', (e) => {
   e.preventDefault();
   // 용도 대신 판매 글을 붙여 넣었으면 바로 뜯어본다
   const t = $('#say').value, l = readListing(t);
   if (l.cpu || (l.gpu && l.ram)) { $('#ad').value = t; $('#say').value = words(); look(); $('#used').scrollIntoView({ behavior: smooth(), block: 'start' }); return; }
+  // AI가 해 준 답을 넣었으면 빨간펜으로
+  if (t.length > 60 && spot(t).length > 1) { $('#ai').value = t; $('#say').value = words(); red(true); return; }
   const r = readNeed($('#say').value);
-  need = r; $('#miss').textContent = r.uses.length ? '' : '뭐 할 건지 못 알아들었어. 아래에서 골라 줘.'; draw(r.uses.length > 0);
+  need = r; $('#miss').textContent = r.uses.length ? '' : EMPTY.use; draw(r.uses.length > 0);
 });
 $('.pick').addEventListener('click', (e) => {
   const { u, f } = e.target.dataset ?? {}; if (!u && !f) return;
@@ -104,6 +121,9 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'fixpic') { const p = plan(pc, need, data), s = swaps ?? p.swaps; picture(e.target, '#fix svg', `내 컴퓨터 ${[p.l.cpu?.name.replace(/ \(.*/, ''), pc.gpu || '내장 그래픽', `${pc.ram}GB`].join(', ')}`, sayFor(p, s, enough(after(p, s), need)), '너도 사기 전에 물어봐'); }
   if (e.target.id === 'pic') { const a = age(readListing(cur)); picture(e.target, '#tear svg', '이 컴퓨터를 뜯어보니', a === null ? '연식을 알 수 없어' : `제일 오래된 부품이 ${a}살`, '중고 글을 붙여 넣으면 뜯어봐 줘'); }
   if (e.target.id === 'again') refresh();
+  if (e.target.id === 'nextai') { const l = samples(data), i = (+e.target.dataset.i + 1) % l.length; $('#sheet .sheet').outerHTML = real(l[i], data, root === './' ? '' : root); e.target.dataset.i = i; }
+  if (e.target.id === 'recopy') copy(e.target, $('#re').textContent, '복사했어');
+  if (e.target.id === 'penpic') picture(e.target, penSvg(pen), 'AI가 골라 준 컴퓨터를 형이 봤더니', pen.wrong.length ? `고칠 데가 ${pen.wrong.length}곳` : '고칠 데가 없어', '너도 AI 답을 붙여 넣어 봐');
   if (e.target.id === 'copy') copy(e.target, $('#msg').textContent, '복사했어');
   if (e.target.id === 'share') copy(e.target, location.href, '링크를 복사했어');
 });
@@ -116,8 +136,8 @@ document.addEventListener('change', (e) => {
 
 // 분해 그림을 사진 한 장으로 만든다. 털어 낸 먼지도 그대로 반영된다.
 async function picture(btn, from, small, big, foot) {
-  const svg = $(from), was = btn.textContent;
-  const inner = new XMLSerializer().serializeToString(svg).replace('<svg ', '<svg x="40" y="250" width="1000" height="1000" ');
+  const was = btn.textContent;
+  const inner = (from.startsWith('<svg') ? from : new XMLSerializer().serializeToString($(from))).replace('<svg ', '<svg x="40" y="250" width="1000" height="1000" ');
   const T = (x, y, size, fill, w, t) => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${w}">${t}</text>`;
   const all = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"><style>.k{font-size:15px;fill:#b4b8bf}.v{font-size:18px;font-weight:600;fill:#f2f2f4}.hot{fill:#ff9a6e}.d{fill:#d3c8ae}.gone,.out{display:none}</style><rect width="1080" height="1350" fill="#26282c"/>${T(70, 130, 40, '#c9ccd2', 500, small)}${T(66, 215, big.length > 15 ? 58 : 76, '#fff', 700, big)}${inner}${T(70, 1295, 34, '#fff', 700, NAME)}${T(1010, 1295, 26, '#c9ccd2', 400, foot).replace('<text ', '<text text-anchor="end" ')}</svg>`;
   const url = URL.createObjectURL(new Blob([all], { type: 'image/svg+xml' }));
@@ -131,16 +151,11 @@ async function picture(btn, from, small, big, foot) {
   } catch (e) { btn.textContent = e.name === 'AbortError' ? was : '그림을 못 만들었어. 화면을 캡처해 줘'; } finally { URL.revokeObjectURL(url); }
 }
 
-// 저장해 둔 GenRank 자료를 다시 받아 본다. 느리거나 실패하면 화면에 알리고 이미 있는 자료로 계속 보여 준다.
+// 저장해 둔 GenRank 자료를 다시 받아 본다. 늦거나 실패했을 때의 말은 states.mjs에 있다.
 async function refresh() {
-  const say = (state) => { $('#fresh').innerHTML = fresh(data, state); }, slow = setTimeout(() => say('slow'), 1500);
-  try {
-    const res = await fetch(`${root}data.json`, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
-    if (!res.ok) throw new Error(res.status);
-    const next = await res.json(); if (!next.week || !next.questions?.length) throw new Error('empty');
-    const newer = next.week > data.week; data = next; clearTimeout(slow); say('ok');
-    if (newer) { draw(false); shelf(); $('#agree').outerHTML = finding(data); $('#news').innerHTML = news(data, root === './' ? '' : root); }
-  } catch { clearTimeout(slow); say('fail'); }
+  const say = (state) => { $('#fresh').innerHTML = fresh(data, state); }, next = await load(`${root}data.json`, say); if (!next) return;
+  const newer = next.week > data.week; data = next; say('ok');
+  if (newer) { draw(false); shelf(); $('#agree').outerHTML = finding(data); $('#news').innerHTML = news(data, root === './' ? '' : root); }
 }
 const p = new URLSearchParams(location.search), list = (k, ok) => (p.get(k) ?? '').split(',').filter((x) => ok.includes(x));
 if (p.get('c') || p.get('g')) {

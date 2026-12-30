@@ -18,7 +18,7 @@ srv.listen(0, async () => {
     for (const u of PAGES) {
       await p.goto(at + u, { waitUntil: 'domcontentloaded' });
       await p.click('.tone summary');
-      if (await p.$('#sample')) { await p.click('#sample'); await p.click('#meet'); await p.click('[data-swap=gpu]').catch(() => {}); await p.click('#mypc'); }
+      if (await p.$('#sample')) { await p.fill('#ai', '1. 삼성 갤럭시북4: 가성비가 좋아요. 2. 레노버 LOQ 15 (RTX 4050) 3. 맥북 에어 M3 8GB 램'); await p.click('#red'); if (!(await p.$('#re'))) bad.push(`${w} ${u}: 빨간펜이 안 됨`); await p.click('#sample'); await p.click('#meet'); await p.click('[data-swap=gpu]').catch(() => {}); await p.click('#mypc'); }
       const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, select, .go a, .tabs a, summary, .meet label, input[type=range]')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent || e.id) }));
       if (r.over > 0) bad.push(`${w} ${u}: 가로로 ${r.over}px 넘침`);
       if (r.small.length) bad.push(`${w} ${u}: 작은 버튼 ${r.small.join(', ')}`);

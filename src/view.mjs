@@ -1,5 +1,6 @@
 import { BUILDS, CATALOG, byId, partById } from './catalog.mjs';
 import { FORMS, FORM_Q, GPU, USES, age, agree, brandOf, can, cheaperBetter, cheaperSame, check, formsOf, meet, nextStep, pick, pickBuilds, spec, useById, usedSpec, votes } from './brain.mjs';
+import { EMPTY } from './states.mjs';
 import { rig, rigBuild, teardown } from './rig.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -42,20 +43,20 @@ const usedCard = (need) => { const u = usedSpec(need); return `<div class="usedp
 
 // 자료를 보여 주는 자리마다 붙이는 출처: GenRank 질문 페이지와 측정 주
 export const from = (slugs, data) => `<p class="src">AI 추천 출처: GenRank.com ${[...slugs].map((g) => data.questions.find((x) => x.slug === g)).filter(Boolean).map((t) => `<a href="${ask(t.slug)}">“${esc(t.text)}”</a>`).join(' ')} <span>${data.week} 주까지 4주</span></p>`;
-// 자료 상태 한 줄: 정상, 늦음, 실패, 이번 주 GenRank 연결 실패
-export function fresh(data, state = 'ok') {
-  const src = `<a href="${G}">GenRank.com</a> <span class="nb">${data.week}</span> 주`;
-  if (state === 'slow') return `AI 추천 자료가 늦게 오고 있어. 그동안 저장해 둔 ${src} 자료로 보여 줄게.`;
-  if (state === 'fail') return `새 자료를 못 받았어. 인터넷 연결을 봐 줘. 지금은 저장해 둔 ${src} 자료야. <button type="button" class="plain" id="again">다시 받기</button>`;
-  if (data.failed) return `${data.failed}에 GenRank에서 새 자료를 못 받았어. 그래서 마지막으로 받은 ${src} 자료로 보여 주고 있어.`;
-  return `AI 6곳의 추천은 ${src} 자료야. 월요일마다 새로 받아.`.replace('6곳', `${data.ais}곳`);
-}
 const FORM_H = { laptop: '노트북으로 사면', build: '조립 PC로 맞추면', mini: '미니 PC로 사면', aio: '일체형으로 사면' };
+// AI가 권한 부품에서 용도에 되는 것만 남긴다. 순서와 숫자는 모두 GenRank API 응답에서 온다.
+export function aiParts(need, data) {
+  const s = spec(need), want = Math.max(s.gpu, s.like), all = agree(data).part, cards = all.filter((x) => x.c.kind === 'gpu'), cpus = all.filter((x) => x.c.kind === 'cpu').slice(0, 4);
+  if (want < 2) return `<div class="aip none"><p class="big">AI가 권한 그래픽카드 ${cards.length}개, 너는 <b>하나도 안 사도 돼.</b></p><p>내장 그래픽으로 되니까 그 돈은 메모리에 써.</p>${from(FORM_Q.part, data)}</div>`;
+  const ok = cards.filter((x) => x.c.tier >= want && x.c.tier <= Math.max(5, s.gpu)), over = cards.length - ok.length;
+  const list = (h, rows) => `<div><h3>${h}</h3><ol class="rank">${rows.map((x) => `<li><a href="${gen(x.v.slug)}">${esc(x.c.name)}</a>${pips(x.v.ais, data.ais)}</li>`).join('')}</ol></div>`;
+  return `<div class="aip"><p class="big">AI ${data.ais}곳이 권한 그래픽카드 ${cards.length}개 중 너한테 맞는 건 <b>${ok.length}개</b>야.${over ? ` 나머지 ${over}개는 네 용도엔 넘쳐.` : ''}</p><div class="two">${list('그래픽카드', ok.slice(0, 4))}${list('게임용 CPU', cpus)}</div><p class="note">주황 칸 하나가 AI 한 곳이야.</p>${from(FORM_Q.part, data)}</div>`;
+}
 export function answer(need, data, link) {
-  if (!need.uses.length) return '<div class="empty"><h2>뭐 할 건지부터 알려 줘</h2><p>위에서 용도를 고르거나 “과제랑 롤, 100만 원”처럼 적으면 돼.</p></div>';
+  if (!need.uses.length) return EMPTY.need;
   const s = spec(need), us = need.uses.map((u) => useById[u]), forms = formsOf(need), cut = [], none = [];
   const body = forms.map((f) => {
-    if (f === 'build') return `<section><h2>${FORM_H[f]}</h2><ol class="cards">${pickBuilds(need, data).map((x) => buildCard(x, need, data)).join('')}</ol><p class="note">윈도우, 모니터, 키보드는 이 가격에 없어. 메모리 값이 자주 바뀌니 지금 가격은 다나와에서 다시 봐.</p>${from(FORM_Q.part, data)}${usedCard(need)}</section>`;
+    if (f === 'build') return `<section><h2>${FORM_H[f]}</h2>${aiParts(need, data)}<h3 class="alt">다 맞춰진 걸로 사면</h3><ol class="cards">${pickBuilds(need, data).map((x) => buildCard(x, need, data)).join('')}</ol><p class="note">윈도우, 모니터, 키보드는 이 가격에 없어. 메모리 값이 자주 바뀌니 지금 가격은 다나와에서 다시 봐.</p>${usedCard(need)}</section>`;
     const p = pick(need, data, f); cut.push(...p.no);
     const loose = !p.yes.length && need.light ? pick({ ...need, light: false }, data, f).yes : [];
     if (!p.yes.length && !loose.length) { none.push(FORMS.find((x) => x.id === f).name); return ''; }

@@ -21,10 +21,10 @@ export function silent(h, name = (x) => x) {
   const by = {}, prod = {}, rows = [];
   for (const w of h.weeks) {
     const ans = {};
-    for (const o of w.old) { const a = (ans[`${o.q} ${o.m}`] ??= { week: w.week, q: o.q, m: o.m, ids: [], told: false }); a.ids.push(o.id); a.told ||= o.told; }
+    for (const o of w.old) { const a = (ans[`${o.q} ${o.m}`] ??= { week: w.week, q: o.q, m: o.m, ids: [], told: false, s: null }); a.ids.push(o.id); a.s ??= o.s ?? null; a.told ||= o.told; }
     for (const a of Object.values(ans)) { rows.push(a); (by[a.m] ??= [0, 0])[0]++; if (!a.told) by[a.m][1]++; for (const id of a.ids) { (prod[id] ??= [0, 0])[0]++; if (!a.told) prod[id][1]++; } }
   }
-  return { all: rows.length, none: rows.filter((r) => !r.told).length, by: Object.entries(by).map(([id, [all, none]]) => ({ name: name(id), all, none })).sort((a, b) => b.none - a.none || b.none / b.all - a.none / a.all), prod: Object.entries(prod).map(([id, [all, none]]) => ({ id, all, none })).sort((a, b) => b.none - a.none), rows: rows.filter((r) => !r.told).map((r) => ({ week: r.week, q: r.q, ai: name(r.m), ids: r.ids })) };
+  return { all: rows.length, none: rows.filter((r) => !r.told).length, by: Object.entries(by).map(([id, [all, none]]) => ({ name: name(id), all, none })).sort((a, b) => b.none - a.none || b.none / b.all - a.none / a.all), prod: Object.entries(prod).map(([id, [all, none]]) => ({ id, all, none })).sort((a, b) => b.none - a.none), rows: rows.filter((r) => !r.told).map((r) => ({ week: r.week, q: r.q, ai: name(r.m), ids: r.ids, s: r.s })), weeks: h.weeks.map((w) => { const l = rows.filter((r) => r.week === w.week); return { week: w.week, all: l.length, none: l.filter((r) => !r.told).length }; }) };
 }
 // i번째 주와 그 앞 주를 견줘 권한 AI 수가 달라진 것. 물어본 AI가 같은 주끼리만 견준다.
 export function moves(hist, i = 0) {
