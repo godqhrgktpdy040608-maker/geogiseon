@@ -135,7 +135,7 @@ const INTEL = { 3: 2012, 4: 2013, 5: 2015, 6: 2015, 7: 2016, 8: 2017, 9: 2019, 1
 const RYZEN = { 2: 2018, 3: 2019, 4: 2020, 5: 2021, 6: 2022, 7: 2023, 8: 2024 };
 const DESK = { 1: 2017, 2: 2018, 3: 2019, 4: 2022, 5: 2020, 7: 2022, 8: 2024, 9: 2024 }; // 라이젠 데스크톱
 const MAC = { 1: 2020, 2: 2022, 3: 2023, 4: 2024, 5: 2025, 6: 2026 };
-function cpu(t) {
+export function cpu(t) {
   let m;
   if ((m = t.match(/(?:울트라|ultra)\s*[- ]?([579])\s*(?:프로세서\s*)?[- ]?(\d)(\d{2})/i))) return { name: `코어 울트라 ${m[1]} ${m[2]}${m[3]}`, year: { 1: 2024, 2: 2025, 3: 2026 }[m[2]] ?? null, w11: true, lvl: 1 };
   if ((m = t.match(/\bi([3579])\s*[- ]?\s*(\d{4,5})(?:\s?(kf|ks|k|f|t|u|p|hq|hk|hs|hx|h|g\d|y|s)\b)?/i))) {
@@ -152,7 +152,7 @@ function cpu(t) {
   if ((m = t.match(/\b(n(?:95|97|100|150|200|4\d{3}|5\d{3}|6000))\b|셀러론|celeron|펜티엄|pentium/i))) return { name: m[1]?.toUpperCase() ?? '셀러론·펜티엄급', year: null, w11: null, lvl: 0, weak: true };
   return null;
 }
-function gpu(t) {
+export function gpu(t) {
   const a = t.match(/\brx\s*-?\s*(\d{3,4})\s*(xt)?/i);
   if (a) { const n = +a[1]; return { name: `RX ${n}${a[2] ? ' XT' : ''}`, lvl: n >= 9000 ? 5 : n >= 7700 ? 5 : n >= 7600 || n >= 6700 && n < 7000 ? 4 : n >= 6600 && n < 6700 ? 3 : 2, year: n >= 9000 ? 2025 : n >= 7000 ? 2023 : n >= 6000 ? 2021 : n >= 5000 ? 2019 : 2017 }; }
   const m = t.match(/\b(rtx|gtx|mx)\s*-?\s*(\d{3,4})\s*(ti)?/i); if (!m) return null;
