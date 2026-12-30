@@ -64,7 +64,7 @@ function app({ need, say, h1, lead, title, desc, path, up }) {
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-for (const f of ['name.mjs', 'catalog.mjs', 'brain.mjs', 'rig.mjs', 'view.mjs', 'fix.mjs', 'fixview.mjs', 'weekly.mjs', 'weekview.mjs', 'app.mjs', 'tone.js', 'style.css', 'phone.css']) await cp(`src/${f}`, `dist/${f}`);
+for (const f of ['name.mjs', 'catalog.mjs', 'brain.mjs', 'rig.mjs', 'view.mjs', 'pen.mjs', 'fix.mjs', 'fixview.mjs', 'weekly.mjs', 'weekview.mjs', 'app.mjs', 'tone.js', 'style.css', 'phone.css']) await cp(`src/${f}`, `dist/${f}`);
 await cp('public', 'dist', { recursive: true });
 const urls = [''];
 const say = '롤이랑 배그, 200만 원';
