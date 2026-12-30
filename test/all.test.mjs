@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { byId, find, hasYear } from '../src/catalog.mjs';
-import { check, judge, money, readListing, readNeed } from '../src/brain.mjs';
+import { byId, find, findPart, hasYear } from '../src/catalog.mjs';
+import { check, formsOf, judge, money, pickBuilds, readListing, readNeed } from '../src/brain.mjs';
 
 const need = (t) => readNeed(t);
 test('용도와 예산을 읽는다', () => {
-  assert.deepEqual(need('과제랑 롤, 80만 원 가벼운 걸로'), { uses: ['doc', 'lol'], budget: 80, light: true });
+  assert.deepEqual(need('과제랑 롤, 80만 원 가벼운 걸로'), { uses: ['doc', 'lol'], forms: ['laptop'], budget: 80, light: true, avoid: [] });
   assert.deepEqual(need('배그 게임용').uses, ['pubg']);
   assert.deepEqual(need('솔리드웍스 과제').uses, ['doc', 'solidworks']);
   assert.deepEqual(need('아무거나').uses, []);
@@ -45,4 +45,32 @@ test('판정', () => {
   assert.equal(j('노트북 팝니다 상태 좋아요', '과제').level, 'empty');
   assert.equal(j('i5-1335U 16GB 256GB 액정 깨짐', '과제').level, 'ask');
   assert.equal(j('N95 16GB 512GB', '배그').level, 'no');
+});
+
+test('싫다고 한 것은 뺀다', () => {
+  const f = (t) => formsOf(need(t));
+  assert.deepEqual(f('노트북 말고 과제용'), ['build', 'mini', 'aio']);
+  assert.deepEqual(f('노트북말고 조립 PC로 롤'), ['build']);
+  assert.deepEqual(f('노트북은 싫고 데스크탑으로 배그'), ['build', 'mini']);
+  assert.deepEqual(f('조립 말고 노트북'), ['laptop']);
+  assert.deepEqual(f('롤 100만'), ['laptop', 'build']);
+  assert.deepEqual(f('노트북 과제'), ['laptop']);
+  assert.deepEqual(need('게임은 안 해 과제만').uses, ['doc']);
+  assert.deepEqual(need('맥북 말고 코딩').avoid, ['mac']);
+  assert.deepEqual(need('노트북은 안 무거운 걸로 과제').forms, ['laptop']);
+});
+test('조립 PC 구성', () => {
+  const b = (t) => pickBuilds(need(t)).map((x) => x.id);
+  assert.deepEqual(b('과제'), ['office']); assert.deepEqual(b('배그'), ['fhd']);
+  assert.deepEqual(b('고사양 게임 300만'), ['qhd', 'fhd']); assert.deepEqual(b('고사양 게임 100만'), ['fhd']);
+  assert.equal(findPart('RTX 5060 Ti'), undefined); assert.equal(findPart('RTX 5060').id, 'rtx5060');
+  assert.equal(findPart('AMD Radeon RX 9060 XT 16GB').id, 'rx9060xt-16'); assert.equal(findPart('AMD 라데온 RX 9060 XT (8GB / 16GB)'), undefined);
+  assert.equal(findPart('AMD RX 9070 XT').id, 'rx9070xt');
+});
+test('중고 본체 글', () => {
+  const l = readListing('조립 본체 팝니다 7500F RTX4060 8GB 램 32기가 SSD 1TB 600W 95만원');
+  assert.deepEqual([l.desk, l.cpu.name, l.cpu.year, l.gpu.name, l.ram, l.watt, l.won], [true, '라이젠 7500F', 2022, 'RTX 4060', 32, 600, 95]);
+  assert.ok(!judge(l, need('배그'), 2026).ask.some((a) => /배터리/.test(a)));
+  assert.equal(readListing('i5-12400F RX 6600 16GB').gpu.lvl, 3);
+  assert.equal(readListing('라이젠5 5600H RTX3060 16기가').desk, false);
 });

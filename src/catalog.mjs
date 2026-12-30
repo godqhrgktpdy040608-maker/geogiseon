@@ -29,6 +29,15 @@ export const CATALOG = [
   { id: 'slim3', name: '레노버 아이디어패드 슬림3', m: /아이디어패드 슬림 ?3( 15)?$|^Slim 3$/i, line: '모델명 끝 숫자가 세대야. 15ARP10처럼 10으로 끝나면 2025년에 나온 세대야.', out: null, won: null, ram: 8, gpu: 0, kg: 1.6, src: P + 'IdeaPad/IdeaPad_Slim_3_15ARP10/IdeaPad_Slim_3_15ARP10_Spec.html', tip: '15ARP10은 메모리 슬롯이 하나 있어서 24GB까지 늘릴 수 있어.' },
   { id: 'gram', name: 'LG 그램', m: /^LG ?(전자 )?그램( ?1[4-7])?( 올데이)?$|^그램1\d$/i, line: '모델명 끝 글자를 봐. 14Z90U처럼 U로 끝나면 2026년형, T면 2025년형이야.', out: null, won: null, ram: null, gpu: 1, kg: 1.12, src: 'https://www.lge.co.kr/product/notebook/14z90u-gs5hk' },
   { id: 'x1-carbon', name: '씽크패드 X1 카본', m: /^Lenovo ThinkPad X1 Carbon$|씽크패드 X1 카본$/i, line: '이름 뒤의 Gen 숫자가 세대야. 2026년형은 Gen 14야.', out: null, won: null, ram: null, fixed: true, gpu: 1, kg: 1.1, src: 'https://www.notebookcheck.net/Now-available-to-order-in-many-countries-Panther-Lake-powered-Lenovo-ThinkPad-X1-Carbon-Gen-14-releases.1245998.0.html' },
+  // 미니 PC와 일체형
+  { id: 'mac-mini-m6', form: 'mini', name: '맥미니 M6', m: /(맥 ?미니|mac mini).*M6/i, out: '2026-09', won: 150, ram: 16, fixed: true, gpu: 1, mac: true, src: 'https://byline.network/2026/08/mac-mini-2/' },
+  { id: 'mac-mini-m4', form: 'mini', name: '맥미니 M4', m: /^(Apple |애플 )?(맥 ?미니|mac mini) \(?M4\)?$/i, out: '2024-11', won: null, ram: 16, fixed: true, gpu: 1, mac: true, next: 'mac-mini-m6', src: 'https://www.apple.com/newsroom/2024/10/apples-all-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/' },
+  { id: 'beelink-eq14', form: 'mini', name: '비링크 EQ14', m: /Beelink EQ14/i, out: '2025-01', won: null, ram: 16, gpu: 0, weak: true, src: 'https://www.notebookcheck.net/Beelink-EQ14-mini-PC-review-Ready-to-go-HTPC-for-under-200.939127.0.html', tip: 'CPU가 N150이야. 문서랑 영상 보는 용도로만 사.' },
+  { id: 'beelink-ser8', form: 'mini', name: '비링크 SER8', m: /Beelink SER8/i, out: null, line: 'CPU가 8745HS인 모델도 있고 8845HS인 모델도 있어. 글에 적힌 CPU를 확인해.', won: null, ram: null, gpu: 1, src: 'https://www.bee-link.com/products/beelink-ser8-8745hs' },
+  { id: 'imac-m6', form: 'aio', name: '아이맥 M6', m: /(아이맥|iMac).*M6/i, out: '2026-11', won: 249, ram: null, fixed: true, gpu: 1, mac: true, src: 'https://braindetox.kr/posts/apple_m6_imac_macbook_pro_2026.html' },
+  { id: 'imac-m4', form: 'aio', name: '아이맥 M4', m: /(아이맥|iMac).*M4/i, out: '2024-11', won: null, ram: 16, fixed: true, gpu: 1, mac: true, next: 'imac-m6', src: 'https://www.apple.com/kr/newsroom/2024/10/apple-introduces-new-imac-supercharged-by-m4-and-apple-intelligence' },
+  { id: 'lg-27v70t', form: 'aio', name: 'LG 일체형 27V70T', m: /27V70T/i, out: '2025-01', won: null, ram: 8, gpu: 0, src: 'https://www.lge.co.kr/all-in-one-pc-and-desktop/27v70t-gr50k', tip: 'GR50K 모델은 메모리 슬롯이 있어서 늘릴 수 있어.' },
+  { id: 'samsung-aio-pro', form: 'aio', name: '삼성 올인원 프로 DM970AGA', m: /DM970AGA/i, out: '2024', won: null, ram: null, gpu: 1, src: 'https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1253932', tip: '코어 울트라 1세대가 들어가. 뒤에 붙은 글자마다 메모리가 달라.' },
 ];
 export const byId = Object.fromEntries(CATALOG.map((c) => [c.id, c]));
 export const find = (name) => CATALOG.find((c) => c.m.test(name) && !(c.not && c.not.test(name)));
@@ -37,3 +46,33 @@ export const NOT_LAPTOP = /^(Xcode|WSL2?|애플스토어|Quick Share|LG전자 �
 // 이름 하나로 세대나 연식을 가릴 수 있는가
 export const hasYear = (n) => !/M\d.*(\/|또는|,).*M?\d.*(모델|\))/.test(n)
   && /20(2\d)|\bM[1-9]\b|Gen ?\d|북 ?[3-6](?!\d)|Book ?[3-6]|네오|\b(V15|E1\d) G\d|\d{2}[A-Z]{1,4}\d{1,3}|A\d{3}-\d{2}|[A-Z]{1,2}\d{3,4}[A-Z]|\d{2}-[a-z]{2}\d{4}|N95|RTX ?\d{4}|GEN 2/.test(n);
+
+// 조립 PC 부품. tier는 GPU 등급(catalog의 gpu와 같은 눈금에서 6, 7을 더 쓴다). psu는 MSI와 Corsair 안내를 본 값.
+export const PARTS = [
+  { id: 'rtx5050', kind: 'gpu', name: 'RTX 5050', m: /RTX ?5050/i, tier: 4 },
+  { id: 'rtx5060', kind: 'gpu', name: 'RTX 5060', m: /RTX ?5060(?! ?Ti)/i, tier: 5 },
+  { id: 'rx9060xt-16', kind: 'gpu', name: 'RX 9060 XT 16GB', m: /9060 ?XT.*(?<!\/ )16 ?G/i, not: /8GB/, tier: 5 },
+  { id: 'rx9060xt-8', kind: 'gpu', name: 'RX 9060 XT 8GB', m: /9060 ?XT.*8GB/i, not: /16GB/, tier: 5 },
+  { id: 'rtx5060ti-16', kind: 'gpu', name: 'RTX 5060 Ti 16GB', m: /5060 ?Ti.*16GB/i, not: /8GB/, tier: 5 },
+  { id: 'rtx5070', kind: 'gpu', name: 'RTX 5070', m: /RTX ?5070(?! ?Ti)/i, tier: 6 },
+  { id: 'rx9070', kind: 'gpu', name: 'RX 9070', m: /RX ?9070(?! ?(XT|GRE))/i, tier: 6 },
+  { id: 'rx9070xt', kind: 'gpu', name: 'RX 9070 XT', m: /9070 ?XT/i, tier: 7 },
+  { id: 'rtx5070ti', kind: 'gpu', name: 'RTX 5070 Ti', m: /5070 ?Ti/i, tier: 7 },
+  { id: 'r5-7500f', kind: 'cpu', name: '라이젠 5 7500F', m: /7500F/i },
+  { id: 'r5-9600x', kind: 'cpu', name: '라이젠 5 9600X', m: /9600X(?! 5060)/i },
+  { id: 'r7-7800x3d', kind: 'cpu', name: '라이젠 7 7800X3D', m: /7800X3D/i },
+  { id: 'r7-9800x3d', kind: 'cpu', name: '라이젠 7 9800X3D', m: /9800X3D/i },
+  { id: 'r7-9850x3d', kind: 'cpu', name: '라이젠 7 9850X3D', m: /9850X3D/i },
+  { id: 'u5-250k', kind: 'cpu', name: '코어 울트라 5 250K Plus', m: /250K/i },
+  { id: 'u7-270k', kind: 'cpu', name: '코어 울트라 7 270K Plus', m: /270K/i },
+];
+export const partById = Object.fromEntries(PARTS.map((p) => [p.id, p]));
+export const findPart = (n) => (/컴퓨터|조립PC|본체/.test(n) ? undefined : PARTS.find((p) => p.m.test(n) && !(p.not && p.not.test(n))));
+export const PC_SRC = 'https://prod.danawa.com/list/?cate=11352728';
+// 다나와 표준PC 목록에 있던 구성과 가격(2026년 10월 초). 메모리는 목록 그대로 적었다.
+export const BUILDS = [
+  { id: 'office', name: '문서용 조립 PC', cpu: '코어 i3-14100', gpu: '내장 UHD 730', ram: 16, ssd: '512GB', won: 92, tier: 0, psu: '정격 500W면 넉넉', say: '그래픽카드를 빼서 싸. 나중에 꽂을 수도 있어.' },
+  { id: 'fhd', name: '가성비 게임용 조립 PC', cpuId: 'r5-7500f', gpuId: 'rtx5060', swap: ['rx9060xt-16'], ram: 16, ssd: '512GB', won: 179, tier: 5, psu: '정격 550W 이상', say: 'FHD 화면이면 이 구성부터 봐.' },
+  { id: 'qhd', name: '고사양 게임용 조립 PC', cpuId: 'r5-9600x', gpuId: 'rtx5070', swap: ['rx9070'], ram: 16, ssd: '1TB', won: 284, tier: 6, psu: '정격 650W 이상', say: 'QHD 화면으로 최신 게임을 할 때 봐.' },
+  { id: 'top', name: '오래 쓸 게임용 조립 PC', cpuId: 'r7-7800x3d', gpuId: 'rx9070xt', swap: ['r7-9800x3d', 'rtx5070ti'], ram: 16, ssd: '1TB', won: 314, tier: 7, psu: '정격 750W 이상', say: '4K나 높은 프레임을 노릴 때만 봐.' },
+];

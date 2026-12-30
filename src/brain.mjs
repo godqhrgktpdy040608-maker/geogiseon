@@ -1,4 +1,4 @@
-import { CATALOG, byId } from './catalog.mjs';
+import { BUILDS, CATALOG, byId } from './catalog.mjs';
 
 const RIOT = 'https://support.riotgames.com/';
 // ram은 최소, comfy는 편하게 쓰는 양(우리 기준). src가 있으면 공식 요구 사양을 확인한 용도.
@@ -21,13 +21,31 @@ export function money(t) {
   m = t.match(/(\d{1,3}(?:,\d{3})+|\d{6,7})\s*원?/); if (m) { const v = +m[1].replace(/,/g, '') / 1e4; if (v >= 5 && v <= 900) return Math.round(v); }
   return null;
 }
+export const FORMS = [
+  { id: 'laptop', name: '노트북', re: /노트북|랩탑|laptop/i },
+  { id: 'build', name: '조립 PC', re: /조립|데스크 ?(탑|톱)|본체|desktop/i },
+  { id: 'mini', name: '미니 PC', re: /미니 ?(pc|피씨|컴퓨터)|맥 ?미니|데스크 ?(탑|톱)/i },
+  { id: 'aio', name: '일체형', re: /일체형|올인원|아이맥/i },
+];
+const BRANDS = [['mac', /맥북|애플|아이맥|맥(?!북)|apple|mac/i], ['삼성', /삼성|갤럭시 ?북/], ['LG', /lg|엘지|그램/i], ['레노버', /레노버|lenovo|씽크패드/i], ['HP', /hp|오멘|빅터스/i]];
+export const brandOf = (c) => c.mac ? 'mac' : /갤럭시북|삼성/.test(c.name) ? '삼성' : /LG/.test(c.name) ? 'LG' : /레노버|씽크패드/.test(c.name) ? '레노버' : /^HP/.test(c.name) ? 'HP' : null;
+// "노트북 말고", "게임은 안 해"처럼 싫다고 한 말을 떼어 낸다
+const NOT = /([^\s,.]+(?:\s?(?:pc|피씨|컴퓨터))?)\s*(?:은|는|이|가|을|를|도)?\s*(?:말고|빼고|제외|아닌|아니고|아니라|싫\S*|필요\s*없\S*|안\s*(?:해|하|함|할|살|사|돼|되|쓰|써|쓸|봐|볼)\S*)/gi;
 export function readNeed(t) {
-  const uses = USES.filter((u) => u.re.test(t)).map((u) => u.id);
+  const off = []; const yes = t.replace(NOT, (_, w) => { off.push(w); return ' '; }); const no = off.join(' ');
+  let uses = USES.filter((u) => u.re.test(yes)).map((u) => u.id);
   // "배그 게임"처럼 이름을 말한 게임이 있으면 뭉뚱그린 '게임'은 뺀다
   const named = uses.some((u) => ['lol', 'valorant', 'pubg'].includes(u));
-  return { uses: named && !/고사양|스팀|steam|사이버|몬헌|몬스터|엘든|gta/i.test(t) ? uses.filter((u) => u !== 'aaa') : uses,
-    budget: money(t), light: /가벼|가볍|무게|들고 ?다|휴대/.test(t) };
+  if (named && !/고사양|스팀|steam|사이버|몬헌|몬스터|엘든|gta/i.test(yes)) uses = uses.filter((u) => u !== 'aaa');
+  const light = /가벼|가볍|무게|들고 ?다|휴대/.test(yes);
+  let forms = FORMS.filter((f) => f.re.test(yes)).map((f) => f.id);
+  const notForms = FORMS.filter((f) => f.re.test(no)).map((f) => f.id);
+  if (!forms.length && notForms.length) forms = FORMS.map((f) => f.id).filter((f) => !notForms.includes(f));
+  if (!forms.length && light) forms = ['laptop'];
+  return { uses, forms, budget: money(t), light, avoid: BRANDS.filter(([, re]) => re.test(no)).map(([b]) => b) };
 }
+// 아무 말이 없으면 노트북과 조립 PC를 같이 보여 준다
+export const formsOf = (need) => (need.forms?.length ? need.forms : ['laptop', 'build']);
 export function spec(need) {
   const us = need.uses.map((u) => useById[u]);
   const max = (k) => Math.max(0, ...us.map((u) => u[k] ?? 0));
@@ -37,6 +55,7 @@ export const GPU = ['내장 그래픽이면 충분', '요즘 내장 그래픽', 
 
 export function check(c, need) {
   const s = spec(need), no = [], but = [];
+  if (c.weak && need.uses.some((u) => u !== 'doc')) no.push('CPU가 문서랑 영상 보는 용도야');
   if (s.win && c.mac) no.push('맥에서는 안 돼');
   else if (s.noArm && c.mac) but.push('윈도우용이랑 달라서 학교 프로그램이 맞는지 확인해야 해');
   if (c.gpu < s.gpu && c.gpuMax >= s.gpu) but.push(`연식마다 그래픽이 달라. ${GPU[s.gpu]}인지 꼭 확인해`);
@@ -45,7 +64,7 @@ export function check(c, need) {
   if (c.ram && c.ram < s.ram) (c.fixed ? no : but).push(c.fixed ? `메모리가 ${c.ram}GB인데 나중에 못 늘려` : `${c.ram}GB로도 팔아. ${s.ram}GB인지 확인해`);
   else if (c.ram && c.ram < s.comfy && c.ram === 8) but.push(c.fixed ? '메모리 8GB에 못 늘려서 창을 많이 띄우면 답답해' : '기본이 8GB야. 16GB로 골라');
   else if (!c.ram) but.push(`메모리가 ${Math.max(16, s.ram)}GB인지 확인해`);
-  if (need.light && c.kg > 1.5) no.push(`${c.kg}kg이라 들고 다니기엔 무거워`);
+  if (need.light && !c.form && c.kg > 1.5) no.push(`${c.kg}kg이라 들고 다니기엔 무거워`);
   if (need.budget && c.won) {
     if (c.won > need.budget * 1.6) no.push(`새 제품이 ${c.won}만 원부터라 예산이랑 너무 멀어`);
     else if (c.won > need.budget) but.push(`새 제품은 ${c.won}만 원부터라 예산을 넘어. 중고로 봐`);
@@ -53,6 +72,7 @@ export function check(c, need) {
   return { ok: !no.length, no, but };
 }
 // GenRank 집계에서 이 제품을 권한 횟수. 한 답에 별칭이 같이 나올 수 있어 가장 많이 나온 이름 하나로 세고 "적어도"로 말한다.
+export const FORM_Q = { mini: ['electronics-computers-best-general-4'], aio: ['electronics-computers-best-general-3'], part: ['graphics-cards-offer-value-gamers-ko', 'electronics-gaming-best-general-3'] };
 export function votes(c, data, slugs) {
   const by = {}; let trials = 0, slug = null, top = 0;
   for (const q of data?.questions ?? []) {
@@ -68,15 +88,23 @@ export function votes(c, data, slugs) {
   const per = Object.fromEntries(Object.entries(by).map(([m, o]) => [m, Object.values(o).reduce((a, b) => a + b, 0)]));
   return { per, ais: Object.keys(per).length, n: Object.values(per).reduce((a, b) => a + b, 0), trials, slug };
 }
-export function pick(need, data) {
-  const slugs = [...new Set(need.uses.flatMap((u) => useById[u].q))];
-  const all = CATALOG.map((c) => ({ c, v: votes(c, data, slugs), r: check(c, need) })).filter((x) => x.v.n);
+export function pick(need, data, form = 'laptop') {
+  const slugs = FORM_Q[form] ?? [...new Set(need.uses.flatMap((u) => useById[u].q))];
+  const all = CATALOG.filter((c) => (c.form ?? 'laptop') === form && !need.avoid?.includes(brandOf(c))).map((c) => ({ c, v: votes(c, data, slugs), r: check(c, need) })).filter((x) => x.v.n);
   const score = (x) => x.v.n + x.v.ais * 2 - x.r.but.length * 3 - (x.c.next ? 4 : 0) - (x.c.mac && need.uses.some((u) => useById[u].noArm) ? 8 : 0) - (x.c.line ? 12 : 0);
   return { slugs, yes: all.filter((x) => x.r.ok).sort((a, b) => score(b) - score(a)), no: all.filter((x) => !x.r.ok).sort((a, b) => b.v.n - a.v.n) };
 }
-
+// 용도에 필요한 그래픽을 넘는 가장 싼 구성과, 예산이 되면 한 단계 위까지
+export function pickBuilds(need) {
+  const s = spec(need), i = BUILDS.findIndex((b) => b.tier >= s.gpu && (b.tier > 0 || !need.uses.includes('valorant')));
+  const list = [BUILDS[i]], up = BUILDS[i + 1];
+  if (up && (need.budget ? up.won <= need.budget : s.like > BUILDS[i].tier || need.uses.includes('aaa'))) list.push(up);
+  if (need.budget && need.uses.includes('aaa')) { const best = BUILDS.filter((b) => b.tier >= s.gpu && b.won <= need.budget).slice(-2); if (best.length) return best.reverse(); }
+  return list;
+}
 const INTEL = { 3: 2012, 4: 2013, 5: 2015, 6: 2015, 7: 2016, 8: 2017, 9: 2019, 10: 2019, 11: 2020, 12: 2022, 13: 2023, 14: 2024 };
 const RYZEN = { 2: 2018, 3: 2019, 4: 2020, 5: 2021, 6: 2022, 7: 2023, 8: 2024 };
+const DESK = { 1: 2017, 2: 2018, 3: 2019, 4: 2022, 5: 2020, 7: 2022, 8: 2024, 9: 2024 }; // 라이젠 데스크톱
 const MAC = { 1: 2020, 2: 2022, 3: 2023, 4: 2024, 5: 2025, 6: 2026 };
 function cpu(t) {
   let m;
@@ -91,10 +119,13 @@ function cpu(t) {
   if ((m = t.match(/(?:라이젠|ryzen)\s*([3579])\s*(2\d{2})\b/i))) return { name: `라이젠 ${m[1]} ${m[2]}`, year: 2025, w11: true, lvl: 1 };
   if ((m = t.match(/(?:코어|core)\s*([3579])\s*[- ]?\s*([123])(\d{2})\s*[uh]?/i))) return { name: `코어 ${m[1]} ${m[2]}${m[3]}`, year: { 1: 2024, 2: 2025, 3: 2026 }[m[2]], w11: true, lvl: 0 };
   if ((m = t.match(/(?:맥북|macbook|애플|apple)[\s\S]*?\bm([1-6])\b\s*(pro|max|프로|맥스)?/i)) || (m = t.match(/\bm([1-6])\b\s*(pro|max|프로|맥스)?[\s\S]*?(?:맥북|macbook)/i))) return { name: `애플 M${m[1]}${m[2] ? ' ' + m[2] : ''}`, year: MAC[m[1]], w11: true, lvl: m[2] ? 3 : 1, mac: true };
+  if ((m = t.match(/(?:라이젠\s*\d?\s*[- ]?\s*)?(?<!\d)([1-57-9])([4-9]\d0)\s?(x3d|xt|x|gt|g|f)(?![a-z])/i))) return { name: `라이젠 ${m[1]}${m[2]}${m[3].toUpperCase()}`, year: DESK[m[1]] ?? null, w11: +m[1] >= 3, lvl: 0, desk: true };
   if ((m = t.match(/\b(n(?:95|97|100|150|200|4\d{3}|5\d{3}|6000))\b|셀러론|celeron|펜티엄|pentium/i))) return { name: m[1]?.toUpperCase() ?? '셀러론·펜티엄급', year: null, w11: null, lvl: 0, weak: true };
   return null;
 }
 function gpu(t) {
+  const a = t.match(/\brx\s*-?\s*(\d{3,4})\s*(xt)?/i);
+  if (a) { const n = +a[1]; return { name: `RX ${n}${a[2] ? ' XT' : ''}`, lvl: n >= 9000 ? 5 : n >= 7700 ? 5 : n >= 7600 || n >= 6700 && n < 7000 ? 4 : n >= 6600 && n < 6700 ? 3 : 2, year: n >= 9000 ? 2025 : n >= 7000 ? 2023 : n >= 6000 ? 2021 : n >= 5000 ? 2019 : 2017 }; }
   const m = t.match(/\b(rtx|gtx|mx)\s*-?\s*(\d{3,4})\s*(ti)?/i); if (!m) return null;
   const k = m[1].toUpperCase(), n = +m[2], x = n % 100;
   const lvl = k === 'MX' ? 1 : k === 'GTX' ? (n >= 1650 || n === 1060 || n >= 1070 && n < 1100 ? 2 : n >= 1050 ? 2 : 1)
@@ -104,16 +135,18 @@ function gpu(t) {
 }
 export function readListing(raw) {
   const t = raw.replace(/[·|]/g, ' ');
-  const g = gpu(t), noV = t.replace(/(rtx|gtx|mx)\s*-?\s*\d{3,4}\s*(ti)?[\s(]*(2|4|6|8|12)\s*(gb|g|기가)\)?/gi, ' ');
+  const g = gpu(t), noV = t.replace(/(rtx|gtx|mx|rx)\s*-?\s*\d{3,4}\s*(ti|xt)?[\s(]*(2|4|6|8|12)\s*(gb|g|기가)\)?/gi, ' ');
   const R = '(4|6|8|12|16|18|20|24|32|36|40|48|64)';
   const m = noV.match(new RegExp(`(?:램|ram|메모리)\\s*(?:용량)?\\s*[:：]?\\s*${R}(?!\\d)`, 'i')) || noV.match(new RegExp(`(?<!\\d)${R}\\s*(?:gb|g|기가)?\\s*(?:램|ram|메모리|ddr|lpddr)`, 'i'))
     || noV.match(new RegExp(`(?<!\\d)${R}\\s*(?:gb|g|기가)?\\s*[/+]\\s*(?:ssd\\s*)?(?:128|256|500|512|1\\s*tb|1\\s*테라)`, 'i')) || noV.match(new RegExp(`(?<!\\d)${R}\\s*(?:gb|기가|g(?![a-z]))`, "i"));
   const d = noV.match(/(?<!\d)(128|240|256|500|512)\s*(?:gb|g|기가)?|(\d)\s*(?:tb|테라)/i);
   const model = CATALOG.find((c) => !c.line && listingName(c).test(t)) ?? null;
-  return { cpu: cpu(t), gpu: g, ram: m ? +m[1] : null, ssd: d ? (d[1] ? `${d[1]}GB` : `${d[2]}TB`) : null, won: money(t), model,
+  const c = cpu(t);
+  const desk = !!c?.desk || /본체|조립|데스크|케이스|파워|메인보드|미들 ?타워/.test(t) || /\bi[3579]\s*-?\s*\d{4,5}\s*(kf|k|f|ks)\b/i.test(t);
+  return { desk, watt: +(t.match(/(\d{3,4})\s*w\b/i)?.[1] ?? 0) || null, cpu: c, gpu: g, ram: m ? +m[1] : null, ssd: d ? (d[1] ? `${d[1]}GB` : `${d[2]}TB`) : null, won: money(t), model,
     kg: +(t.match(/(\d\.\d{1,2})\s*kg/i)?.[1] ?? 0) || null,
     battery: /배터리|사이클|성능 ?상태/.test(t), bought: +(t.match(/(20[12]\d)년?\s*\S{0,6}\s*(?:구매|구입|개봉|산)/)?.[1] ?? 0) || null,
-    flags: [[/부품용|고장|전원.{0,6}안|부팅.{0,6}안/, '고장 난 물건 같아. 고칠 생각이 아니면 넘겨.'], [/액정.{0,10}(깨|파손|줄|멍)|화면.{0,8}줄/, '화면에 문제가 있어. 수리비부터 알아봐.'], [/침수|물.{0,4}쏟/, '물이 들어갔던 물건은 나중에 고장 날 수 있어.'], [/선입금|택배만|직거래 ?(불가|x|안)/i, '직접 만나서 켜 볼 수 없는 거래야. 할 거면 안전결제로만 해.'], [/배터리.{0,12}(교체 ?(필요|요망)|수명|광탈|부풀|안 ?좋)/, '배터리 교체비를 가격에서 빼 달라고 해.']].filter(([r]) => r.test(t)).map((x) => x[1]) };
+    flags: [[/채굴/, '채굴에 쓴 그래픽카드면 오래 혹사당한 거야. 많이 싸지 않으면 넘겨.'], [/부품용|고장|전원.{0,6}안|부팅.{0,6}안/, '고장 난 물건 같아. 고칠 생각이 아니면 넘겨.'], [/액정.{0,10}(깨|파손|줄|멍)|화면.{0,8}줄/, '화면에 문제가 있어. 수리비부터 알아봐.'], [/침수|물.{0,4}쏟/, '물이 들어갔던 물건은 나중에 고장 날 수 있어.'], [/선입금|택배만|직거래 ?(불가|x|안)/i, '직접 만나서 켜 볼 수 없는 거래야. 할 거면 안전결제로만 해.'], [/배터리.{0,12}(교체 ?(필요|요망)|수명|광탈|부풀|안 ?좋)/, '배터리 교체비를 가격에서 빼 달라고 해.']].filter(([r]) => r.test(t)).map((x) => x[1]) };
 }
 const NAMES = { 'macbook-air-m5': /(맥북|macbook)\s*(에어|air)[\s\S]*\bm5\b/i, 'macbook-air-m4': /(맥북|macbook)\s*(에어|air)[\s\S]*\bm4\b/i, 'macbook-air-m3': /(맥북|macbook)\s*(에어|air)[\s\S]*\bm3\b/i, 'macbook-neo': /맥북 ?네오|macbook neo/i, 'gram-14-2026': /14zd?9[05]u/i, 'gram-pro-2026': /16zd?9[05]u/i, 'galaxybook6': /갤럭시 ?북 ?6/, 'galaxybook5': /갤럭시 ?북 ?5/, 'galaxybook4': /갤럭시 ?북 ?4(?! ?(울트라|ultra|엣지|프로))/i };
 const listingName = (c) => NAMES[c.id] ?? c.m;
@@ -124,6 +157,7 @@ export function judge(l, need, now = new Date().getFullYear()) {
   const lvl = Math.max(l.gpu?.lvl ?? 0, l.cpu?.lvl ?? 0), mac = l.cpu?.mac || l.model?.mac;
   if (year) { const a = now - year; (a >= 6 ? bad : good).push(a <= 0 ? `부품이 ${year}년에 나온 거라 최신이야.` : `부품이 ${year}년에 나온 거야. ${a}년 된 셈이야.`); }
   if (l.cpu && l.cpu.w11 === false) { bad.push('윈도우 11 공식 지원 목록에 없는 CPU야. 윈도우 10은 2025년 10월에 지원이 끝났어.'); hard = true; }
+  if (l.desk && l.watt && l.gpu?.lvl >= 4 && l.watt < 550) bad.push(`파워가 ${l.watt}W라 ${l.gpu.name}에는 모자랄 수 있어.`);
   if (l.cpu?.weak) { bad.push('문서랑 영상 시청용 CPU야. 그 이상은 기대하지 마.'); if (need.uses.some((u) => u !== 'doc')) hard = true; }
   if (need.uses.length) {
     const names = need.uses.map((u) => useById[u].name).join(', ');
@@ -137,7 +171,7 @@ export function judge(l, need, now = new Date().getFullYear()) {
   const want = Math.max(s.ram, 8);
   if (l.ram) { if (l.ram < want) { bad.push(`메모리가 ${l.ram}GB야. ${want}GB는 있어야 해.`); if (l.model?.fixed || mac) hard = true; else ask.push('메모리를 추가할 수 있는 모델인가요?'); } else if (l.ram < s.comfy && l.ram === 8) bad.push('메모리 8GB는 돌아가긴 하는데 빠듯해.'); else good.push(`메모리 ${l.ram}GB면 충분해.`); }
   else ask.push('메모리(램)가 몇 GB인가요?');
-  if (need.light && l.kg > 1.5) bad.push(`${l.kg}kg이라 들고 다니기엔 무거워.`);
+  if (need.light && !l.desk && l.kg > 1.5) bad.push(`${l.kg}kg이라 들고 다니기엔 무거워.`);
   if (l.won && need.budget) (l.won > need.budget ? bad : good).push(l.won > need.budget ? `예산보다 ${l.won - need.budget}만 원 비싸.` : '예산 안에 들어와.');
   const m = l.model, nx = m?.next && byId[m.next];
   if (nx) good.push(`신형이 있어: ${nx.name}${nx.won ? `, 출시 때 ${nx.won}만 원부터` : ''}.`);
@@ -145,9 +179,10 @@ export function judge(l, need, now = new Date().getFullYear()) {
   if (m?.tip) good.push(m.tip);
   if (!l.cpu) ask.unshift('CPU 정확한 모델명이 뭔가요? (예: i5-1335U)');
   if (!l.ssd) ask.push('저장 공간(SSD)이 몇 GB인가요?');
-  if (!l.battery) ask.push(mac ? '배터리 사이클 수와 성능 최대치가 얼마인가요?' : '배터리 상태가 어떤가요? powercfg /batteryreport 결과를 보여 주실 수 있나요?');
+  if (l.desk) { if (!l.watt) ask.push('파워가 정격 몇 W이고 제조사가 어디인가요?'); ask.push('윈도우 정품과 모니터가 포함인가요?'); }
+  else if (!l.battery) ask.push(mac ? '배터리 사이클 수와 성능 최대치가 얼마인가요?' : '배터리 상태가 어떤가요? powercfg /batteryreport 결과를 보여 주실 수 있나요?');
   if (!l.bought) ask.push('언제 구매하셨고 보증 기간이 남았나요?');
-  ask.push(mac ? '만났을 때 Apple 계정에서 로그아웃하고 초기화해 주실 수 있나요?' : '만나서 전원, 화면, 키보드, 충전을 확인해도 될까요?');
+  ask.push(mac ? '만났을 때 Apple 계정에서 로그아웃하고 초기화해 주실 수 있나요?' : l.desk ? '켜서 게임이나 영상을 10분쯤 돌려 봐도 될까요?' : '만나서 전원, 화면, 키보드, 충전을 확인해도 될까요?');
   const read = !!(l.cpu || l.gpu || l.ram);
   const level = !read ? 'empty' : hard ? 'no' : !l.cpu || !l.ram || bad.length ? 'ask' : 'ok';
   return { level, year, good, bad, ask: [...new Set(ask)] };
