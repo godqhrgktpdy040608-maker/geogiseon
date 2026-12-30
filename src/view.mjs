@@ -1,5 +1,5 @@
-import { BUILDS, PARTS, PC_SRC, byId, partById } from './catalog.mjs';
-import { FORMS, FORM_Q, GPU, USES, check, formsOf, pick, pickBuilds, spec, useById, votes } from './brain.mjs';
+import { PARTS, byId, partById } from './catalog.mjs';
+import { FORMS, FORM_Q, GPU, USES, check, formsOf, pick, pickBuilds, spec, useById, usedSpec, votes } from './brain.mjs';
 import { rig, teardown } from './rig.mjs';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -29,29 +29,30 @@ function rowPart(k, id, plain, data) {
   const v = votes({ id }, data, FORM_Q.part);
   return `<div><dt>${k}</dt><dd>${esc(partById[id].name)}${said(v)}</dd></div>`;
 }
-export function buildCard(b, need, data) {
+export function buildCard({ b, why }, need, data) {
   const s = spec(need), over = need.budget && b.won > need.budget;
   const swap = (b.swap ?? []).map((id) => ({ p: partById[id], v: votes({ id }, data, FORM_Q.part) })).filter((x) => x.v.n);
-  return `<li class="card build"><h3>${b.name}</h3>${won(b.won, ' 정도 <small>다나와 표준PC, 2026년 10월 초</small>')}
-<p>${esc(b.say)}${over ? ` <strong>예산보다 ${b.won - need.budget}만 원 비싸. 중고 본체도 같이 봐.</strong>` : ''}</p>
+  return `<li class="card build"><p class="tagline">${why}</p><h3>${b.name}</h3>${won(b.won, ' 정도 <small>다나와 최저가, 2026년 10월 초. 윈도우 별도</small>')}
+<p>${esc(b.say)}${over ? ` <strong>예산보다 ${b.won - need.budget}만 원 비싸. 아래 중고도 같이 봐.</strong>` : ''}</p>
 <dl>${rowPart('CPU', b.cpuId, b.cpu, data)}${rowPart('그래픽', b.gpuId, b.gpu, data)}<div><dt>메모리</dt><dd>${s.comfy > b.ram ? `${b.ram}GB <small>넉넉히 쓰려면 ${s.comfy}GB로</small>` : `${b.ram}GB`}</dd></div><div><dt>저장 공간</dt><dd>${b.ssd}</dd></div><div><dt>파워</dt><dd>${b.psu}</dd></div></dl>
-${swap.length ? `<p class="yr">이걸로 바꿔도 돼: ${swap.map((x) => `<a href="${gen(x.v.slug)}">${esc(x.p.name)}</a>(AI ${x.v.ais}곳)`).join(', ')}</p>` : ''}
-<p class="go"><a href="${PC_SRC}" target="_blank" rel="noopener">다나와 표준PC</a><a href="https://web.joongna.com/search/${q(b.gpuId ? partById[b.gpuId].name + ' 본체' : '사무용 본체')}" target="_blank" rel="noopener">중고 본체</a></p></li>`;
+${swap.length ? `<p class="yr">바꿔도 되는 부품: ${swap.map((x) => `<a href="${gen(x.v.slug)}">${esc(x.p.name)}</a>(AI ${x.v.ais}곳)`).join(', ')}</p>` : ''}
+<p class="go"><a href="https://search.danawa.com/dsearch.php?query=${q(b.find)}" target="_blank" rel="noopener">다나와에서 보기</a></p></li>`;
 }
+const usedCard = (need) => { const u = usedSpec(need); return `<div class="usedpc"><div><h3>중고 본체로 사면 이걸 찾아</h3><dl class="read"><div><dt>CPU</dt><dd>${u.cpu}</dd></div><div><dt>그래픽</dt><dd>${u.gpu.length ? `${u.gpu.join(', ')} 이상` : '없어도 돼'}</dd></div><div><dt>메모리</dt><dd>${u.ram}GB 이상</dd></div></dl></div><div><p>검색해서 마음에 드는 글이 있으면 아래에 붙여 넣어. 충분한지 봐 줄게.</p><p class="go">${u.search.map((x) => `<a href="https://web.joongna.com/search/${q(x)}" target="_blank" rel="noopener">중고나라 ${x}</a>`).join('')}<a href="#used">글 붙여 넣기</a></p></div></div>`; };
 
 const FORM_H = { laptop: '노트북으로 사면', build: '조립 PC로 맞추면', mini: '미니 PC로 사면', aio: '일체형으로 사면' };
 export function answer(need, data, link) {
   if (!need.uses.length) return '<div class="empty"><h2>뭐 할 건지부터 알려 줘</h2><p>위에서 용도를 고르거나 “과제랑 롤, 100만 원”처럼 적으면 돼.</p></div>';
   const s = spec(need), us = need.uses.map((u) => useById[u]), forms = formsOf(need), cut = [], none = [], src = new Set();
   const body = forms.map((f) => {
-    if (f === 'build') { FORM_Q.part.forEach((x) => src.add(x)); return `<section><h2>${FORM_H[f]}</h2><ol class="cards two">${pickBuilds(need).map((b) => buildCard(b, need, data)).join('')}</ol><p class="note">윈도우, 모니터, 키보드 값은 따로 들 수 있어. 주문하기 전에 포함인지 물어봐.</p></section>`; }
+    if (f === 'build') { FORM_Q.part.forEach((x) => src.add(x)); return `<section><h2>${FORM_H[f]}</h2><ol class="cards">${pickBuilds(need, data).map((x) => buildCard(x, need, data)).join('')}</ol><p class="note">윈도우, 모니터, 키보드는 이 가격에 없어. 메모리 값이 자주 바뀌니 지금 가격은 다나와에서 다시 봐.</p>${usedCard(need)}</section>`; }
     const p = pick(need, data, f); p.slugs.forEach((x) => src.add(x)); cut.push(...p.no);
     const loose = !p.yes.length && need.light ? pick({ ...need, light: false }, data, f).yes : [];
     if (!p.yes.length && !loose.length) { none.push(FORMS.find((x) => x.id === f).name); return ''; }
     return `<section><h2>${FORM_H[f]}</h2>${p.yes.length ? `<ol class="cards">${p.yes.slice(0, 3).map((x) => tag(x, link)).join('')}</ol>` : `<p class="big">AI가 추천한 ${FORMS.find((x) => x.id === f).name} 중에는 조건에 다 맞는 게 없어.</p>`}${loose.length ? `<h3 class="alt">무게를 포기하면 이건 돼</h3><ol class="cards">${loose.slice(0, 3).map((x) => tag(x, link)).join('')}</ol>` : ''}</section>`;
   }).join('');
   const qs = [...src].map((g) => data.questions.find((x) => x.slug === g)).filter(Boolean);
-  return `<div class="panel"><div>${rig(s)}</div><div class="say"><h2>이 정도면 돼</h2>${need.budget ? `<p class="bud">예산 <b>${need.budget}만 원</b>${need.light ? ', 1.5kg 이하' : ''}</p>` : need.light ? '<p class="bud">1.5kg 이하</p>' : ''}
+  return `<div class="panel"><div>${rig(s)}</div><div class="say"><h2>이 정도 컴퓨터면 돼</h2>${need.budget ? `<p class="bud">예산 <b>${need.budget}만 원</b>${need.light ? ', 1.5kg 이하' : ''}</p>` : need.light ? '<p class="bud">1.5kg 이하</p>' : ''}
 <ul>${us.map((u) => `<li><b>${u.name}</b><span>${esc(u.say)}${u.src ? ` <a href="${u.src}">${u.src.includes('graitec') ? '사양 안내' : '공식 사양'}</a>` : ''}</span></li>`).join('')}</ul>
 ${s.win ? '<p>맥은 빼고 봤어.</p>' : ''}<button id="share" type="button">이 결과 링크 복사</button></div></div>
 ${body}

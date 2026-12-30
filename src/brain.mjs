@@ -3,8 +3,8 @@ import { BUILDS, CATALOG, byId } from './catalog.mjs';
 const RIOT = 'https://support.riotgames.com/';
 // ram은 최소, comfy는 편하게 쓰는 양(우리 기준). src가 있으면 공식 요구 사양을 확인한 용도.
 export const USES = [
-  { id: 'doc', name: '과제·인강·문서', re: /과제|인강|문서|한글|워드|엑셀|ppt|피피티|레포트|리포트|강의|필기|사무|인터넷|유튜브 ?(시청|보)|넷플/i, ram: 8, comfy: 16, gpu: 0, say: '웬만한 노트북이면 다 돼. 무게랑 배터리에 돈을 써.', q: ['electronics-computers-best-general', 'laptops-everyday-productivity-ko'] },
-  { id: 'lol', name: '롤', re: /롤(?!링|렉)|리그 ?오브|lol\b|전략적 ?팀|롤토/i, ram: 8, comfy: 16, gpu: 0, say: '공식 권장이 내장 그래픽(UHD 630)이라 비싼 게이밍 노트북은 필요 없어.', src: RIOT + 'en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends', q: ['electronics-computers-best-general', 'budget-laptops-strong-performance-ko'] },
+  { id: 'doc', name: '과제·인강·문서', re: /과제|인강|문서|한글|워드|엑셀|ppt|피피티|레포트|리포트|강의|필기|사무|인터넷|유튜브 ?(시청|보)|넷플/i, ram: 8, comfy: 16, gpu: 0, say: '웬만한 컴퓨터면 다 돼. 무게랑 배터리에 돈을 써.', q: ['electronics-computers-best-general', 'laptops-everyday-productivity-ko'] },
+  { id: 'lol', name: '롤', re: /롤(?!링|렉)|리그 ?오브|lol\b|전략적 ?팀|롤토/i, ram: 8, comfy: 16, gpu: 0, say: '공식 권장이 내장 그래픽(UHD 630)이라 비싼 게이밍 컴퓨터는 필요 없어.', src: RIOT + 'en-us/league-of-legends/performance/minimum-and-recommended-system-requirements-league-of-legends', q: ['electronics-computers-best-general', 'budget-laptops-strong-performance-ko'] },
   { id: 'valorant', name: '발로란트', re: /발로|valorant/i, ram: 8, comfy: 16, gpu: 0, like: 2, win: true, say: '60프레임은 내장으로도 되지만 144프레임은 공식 기준이 GTX 1050 Ti야. 공식 사양에 맥은 없어.', src: RIOT + 'ko-kr/valorant/support-tools/minimum-recommended-pc-specs', q: ['electronics-computers-best-general-2', 'budget-laptops-strong-performance-ko'] },
   { id: 'pubg', name: '배틀그라운드', re: /배그|배틀 ?그라운드|pubg/i, ram: 16, comfy: 16, gpu: 2, like: 3, win: true, say: '공식 권장이 GTX 1060에 메모리 16GB야. 외장 그래픽이 있어야 해.', src: 'https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/', q: ['electronics-computers-best-general-2', 'budget-laptops-strong-performance-ko'] },
   { id: 'aaa', name: '고사양 게임', re: /고사양|스팀|steam|사이버펑크|몬헌|몬스터 ?헌터|엘든|gta|게이밍|게임(?!은 안)/i, ram: 16, comfy: 32, gpu: 4, win: true, say: '최신 대작은 RTX 5050이나 4060부터 보는 게 마음 편해.', q: ['electronics-computers-best-general-2'] },
@@ -22,8 +22,8 @@ export function money(t) {
   return null;
 }
 export const FORMS = [
-  { id: 'laptop', name: '노트북', re: /노트북|랩탑|laptop/i },
   { id: 'build', name: '조립 PC', re: /조립|데스크 ?(탑|톱)|본체|desktop/i },
+  { id: 'laptop', name: '노트북', re: /노트북|랩탑|laptop/i },
   { id: 'mini', name: '미니 PC', re: /미니 ?(pc|피씨|컴퓨터)|맥 ?미니|데스크 ?(탑|톱)/i },
   { id: 'aio', name: '일체형', re: /일체형|올인원|아이맥/i },
 ];
@@ -44,8 +44,8 @@ export function readNeed(t) {
   if (!forms.length && light) forms = ['laptop'];
   return { uses, forms, budget: money(t), light, avoid: BRANDS.filter(([, re]) => re.test(no)).map(([b]) => b) };
 }
-// 아무 말이 없으면 노트북과 조립 PC를 같이 보여 준다
-export const formsOf = (need) => (need.forms?.length ? need.forms : ['laptop', 'build']);
+// 아무 말이 없으면 조립 PC부터, 노트북도 같이 보여 준다
+export const formsOf = (need) => (need.forms?.length ? need.forms : need.light ? ['laptop'] : ['build', 'laptop']);
 export function spec(need) {
   const us = need.uses.map((u) => useById[u]);
   const max = (k) => Math.max(0, ...us.map((u) => u[k] ?? 0));
@@ -94,13 +94,27 @@ export function pick(need, data, form = 'laptop') {
   const score = (x) => x.v.n + x.v.ais * 2 - x.r.but.length * 3 - (x.c.next ? 4 : 0) - (x.c.mac && need.uses.some((u) => useById[u].noArm) ? 8 : 0) - (x.c.line ? 12 : 0);
   return { slugs, yes: all.filter((x) => x.r.ok).sort((a, b) => score(b) - score(a)), no: all.filter((x) => !x.r.ok).sort((a, b) => b.v.n - a.v.n) };
 }
-// 용도에 필요한 그래픽을 넘는 가장 싼 구성과, 예산이 되면 한 단계 위까지
-export function pickBuilds(need) {
-  const s = spec(need), i = BUILDS.findIndex((b) => b.tier >= s.gpu && (b.tier > 0 || !need.uses.includes('valorant')));
-  const list = [BUILDS[i]], up = BUILDS[i + 1];
-  if (up && (need.budget ? up.won <= need.budget : s.like > BUILDS[i].tier || need.uses.includes('aaa'))) list.push(up);
-  if (need.budget && need.uses.includes('aaa')) { const best = BUILDS.filter((b) => b.tier >= s.gpu && b.won <= need.budget).slice(-2); if (best.length) return best.reverse(); }
-  return list;
+// 조립 PC를 최대 세 개 고른다: 되는 것 중 제일 싼 것, 편하게 쓸 것, AI가 부품을 가장 많이 추천한 것
+export function pickBuilds(need, data) {
+  const s = spec(need), out = [];
+  const can = BUILDS.filter((b) => b.tier >= s.gpu && b.ram >= s.ram), inB = can.filter((b) => !need.budget || b.won <= need.budget);
+  const add = (b, why) => { if (b && !out.some((x) => x.b === b)) out.push({ b, why }); };
+  if (!inB.length) { add(can[0], '되는 것 중 제일 싼 구성'); return out; }
+  add(inB[0], '되는 것 중 제일 싼 구성');
+  add(inB.find((b) => b.tier >= s.like && b.ram >= s.comfy), '넉넉하게 쓸 구성');
+  if (need.uses.includes('aaa')) add(inB.find((b) => b.tier >= 6), '화면이 QHD 이상이면');
+  if (s.like >= 2) {
+    const n = (b) => [b.cpuId, b.gpuId].reduce((a, id) => a + (id ? votes({ id }, data, FORM_Q.part).ais : 0), 0);
+    const best = inB.filter((b) => n(b) > 0 && b.tier >= s.like && b.tier <= Math.max(5, s.gpu)).sort((a, b) => n(b) - n(a) || a.won - b.won)[0];
+    add(best, 'AI가 많이 추천한 부품으로 짠 구성');
+  }
+  return out.slice(0, 3).sort((a, b) => a.b.won - b.b.won);
+}
+// 같은 용도를 중고 본체로 살 때 찾을 부품. 그래픽 이름은 gpu()의 등급과 같다.
+const USED_GPU = { 2: ['GTX 1660', 'RTX 3050'], 3: ['RTX 2060', 'RTX 3060', 'RX 6600'], 4: ['RTX 3070', 'RTX 4060', 'RX 6700 XT'], 5: ['RTX 4070', 'RTX 5060'] };
+export function usedSpec(need) {
+  const s = spec(need), g = Math.min(Math.max(s.gpu, s.like), 5);
+  return { gpu: g >= 2 ? USED_GPU[g] : [], cpu: g >= 2 ? '인텔 10세대 i5나 라이젠 5 3600 이상' : '인텔 8세대나 라이젠 3000번대 이상', ram: Math.max(s.ram, 16), search: g >= 2 ? USED_GPU[g].map((x) => `${x} 본체`) : ['i5 10400 본체', '라이젠 5600G 본체'] };
 }
 const INTEL = { 3: 2012, 4: 2013, 5: 2015, 6: 2015, 7: 2016, 8: 2017, 9: 2019, 10: 2019, 11: 2020, 12: 2022, 13: 2023, 14: 2024 };
 const RYZEN = { 2: 2018, 3: 2019, 4: 2020, 5: 2021, 6: 2022, 7: 2023, 8: 2024 };

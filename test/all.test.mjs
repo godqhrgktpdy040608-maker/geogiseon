@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { byId, find, findPart, hasYear } from '../src/catalog.mjs';
-import { check, formsOf, judge, money, pickBuilds, readListing, readNeed } from '../src/brain.mjs';
+import { BUILDS, byId, find, findPart, hasYear } from '../src/catalog.mjs';
+import { check, formsOf, judge, money, pickBuilds, readListing, readNeed, usedSpec } from '../src/brain.mjs';
 import { teardown } from '../src/rig.mjs';
 
 const need = (t) => readNeed(t);
@@ -54,16 +54,19 @@ test('싫다고 한 것은 뺀다', () => {
   assert.deepEqual(f('노트북말고 조립 PC로 롤'), ['build']);
   assert.deepEqual(f('노트북은 싫고 데스크탑으로 배그'), ['build', 'mini']);
   assert.deepEqual(f('조립 말고 노트북'), ['laptop']);
-  assert.deepEqual(f('롤 100만'), ['laptop', 'build']);
+  assert.deepEqual(f('롤 100만'), ['build', 'laptop']);
+  assert.deepEqual(f('가벼운 걸로 과제'), ['laptop']);
   assert.deepEqual(f('노트북 과제'), ['laptop']);
   assert.deepEqual(need('게임은 안 해 과제만').uses, ['doc']);
   assert.deepEqual(need('맥북 말고 코딩').avoid, ['mac']);
   assert.deepEqual(need('노트북은 안 무거운 걸로 과제').forms, ['laptop']);
 });
 test('조립 PC 구성', () => {
-  const b = (t) => pickBuilds(need(t)).map((x) => x.id);
-  assert.deepEqual(b('과제'), ['office']); assert.deepEqual(b('배그'), ['fhd']);
-  assert.deepEqual(b('고사양 게임 300만'), ['qhd', 'fhd']); assert.deepEqual(b('고사양 게임 100만'), ['fhd']);
+  const b = (t) => pickBuilds(need(t), null).map((x) => x.b.id);
+  assert.deepEqual(b('과제'), ['web', 'office']); assert.deepEqual(b('코딩'), ['office', 'value']);
+  assert.deepEqual(b('배그'), ['entry']); assert.deepEqual(b('고사양 게임'), ['value', 'qhd']);
+  assert.deepEqual(b('고사양 게임 100만'), ['value']);
+  assert.ok(BUILDS.every((x, i) => !i || x.won >= BUILDS[i - 1].won));
   assert.equal(findPart('RTX 5060 Ti'), undefined); assert.equal(findPart('RTX 5060').id, 'rtx5060');
   assert.equal(findPart('AMD Radeon RX 9060 XT 16GB').id, 'rx9060xt-16'); assert.equal(findPart('AMD 라데온 RX 9060 XT (8GB / 16GB)'), undefined);
   assert.equal(findPart('AMD RX 9070 XT').id, 'rx9070xt');
@@ -87,4 +90,7 @@ test('뜯은 그림: 오래된 부품에만 먼지가 쌓이고 모자란 부품
   assert.equal(n('노트북 팝니다'), 0);
   const j = judge(readListing('본체 i7-8700 GTX 1060 6GB 램 8GB'), need('고사양 게임'), 2026);
   assert.deepEqual(j.weak, { gpu: true, cpu: false, ram: true });
+});
+test('중고로 찾으라고 한 그래픽카드는 그 용도에 충분하다고 판정된다', () => {
+  for (const u of ['배그', '고사양 게임', '솔리드웍스', '영상 편집', '오토캐드']) for (const g of usedSpec(need(u)).gpu) assert.equal(judge(readListing(`본체 i5-10400 ${g} 램 16GB SSD 512GB`), need(u), 2026).weak.gpu, false, `${u} ${g}`);
 });

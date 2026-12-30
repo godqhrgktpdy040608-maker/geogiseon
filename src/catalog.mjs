@@ -68,11 +68,14 @@ export const PARTS = [
 ];
 export const partById = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 export const findPart = (n) => (/컴퓨터|조립PC|본체/.test(n) ? undefined : PARTS.find((p) => p.m.test(n) && !(p.not && p.not.test(n))));
-export const PC_SRC = 'https://prod.danawa.com/list/?cate=11352728';
-// 다나와 표준PC 목록에 있던 구성과 가격(2026년 10월 초). 메모리는 목록 그대로 적었다.
+// 다나와 조립PC 목록에 있던 구성과 최저가(2026년 10월 5일 확인, 모두 윈도우 미포함). find는 다나와에서 찾을 이름. 싼 순서로 적는다.
 export const BUILDS = [
-  { id: 'office', name: '문서용 조립 PC', cpu: '코어 i3-14100', gpu: '내장 UHD 730', ram: 16, ssd: '512GB', won: 92, tier: 0, psu: '정격 500W면 넉넉', say: '그래픽카드를 빼서 싸. 나중에 꽂을 수도 있어.' },
-  { id: 'fhd', name: '가성비 게임용 조립 PC', cpuId: 'r5-7500f', gpuId: 'rtx5060', swap: ['rx9060xt-16'], ram: 16, ssd: '512GB', won: 179, tier: 5, psu: '정격 550W 이상', say: 'FHD 화면이면 이 구성부터 봐.' },
-  { id: 'qhd', name: '고사양 게임용 조립 PC', cpuId: 'r5-9600x', gpuId: 'rtx5070', swap: ['rx9070'], ram: 16, ssd: '1TB', won: 284, tier: 6, psu: '정격 650W 이상', say: 'QHD 화면으로 최신 게임을 할 때 봐.' },
-  { id: 'top', name: '오래 쓸 게임용 조립 PC', cpuId: 'r7-7800x3d', gpuId: 'rx9070xt', swap: ['r7-9800x3d', 'rtx5070ti'], ram: 16, ssd: '1TB', won: 314, tier: 7, psu: '정격 750W 이상', say: '4K나 높은 프레임을 노릴 때만 봐.' },
+  { id: 'web', name: '제일 싼 문서용', find: '다나와표준PC 260201', cpu: '라이젠 5 5500GT', gpu: '내장 라데온', ram: 8, ssd: '512GB', won: 65, tier: 1, psu: '500W', say: '메모리가 8GB야. 창을 많이 띄우면 16GB로 늘려.' },
+  { id: 'office', name: '넉넉한 문서·코딩용', find: '다나와표준PC 260404', cpu: '코어 i3-14100', gpu: '내장 UHD 730', ram: 16, ssd: '512GB', won: 92, tier: 0, psu: '600W', say: '그래픽카드를 빼서 싸. 나중에 꽂을 수도 있어.' },
+  { id: 'entry', name: '가벼운 게임·설계용', find: '다나와표준PC 230214', cpu: '라이젠 5 5600X', gpu: 'RTX 3060', ram: 16, ssd: '500GB', won: 103, tier: 3, psu: '600W', say: '2023년에 올라온 구성이라 부품이 구형이야. 대신 싸. 재고부터 물어봐.' },
+  { id: 'value', name: '가성비 게임용', find: '영웅 875 게이밍울트라560X', cpu: '라이젠 5 5600', gpuId: 'rtx5060', swap: ['rx9060xt-16'], ram: 32, ssd: '1TB', won: 154, tier: 5, psu: '600W', say: 'CPU를 구형으로 낮춰서 그래픽이랑 메모리에 돈을 쓴 구성이야.' },
+  { id: 'fhd', name: '나중에 업그레이드할 게임용', find: '다나와표준PC 250810', cpuId: 'r5-7500f', gpuId: 'rtx5060', swap: ['rx9060xt-16'], ram: 16, ssd: '512GB', won: 179, tier: 5, psu: '750W', say: 'CPU 자리가 AM5라 나중에 더 좋은 CPU로 바꾸기 쉬워.' },
+  { id: 'work', name: '게임·영상 편집 겸용', find: '영웅 게이밍울트라 7546GT', cpuId: 'r5-7500f', gpu: 'RTX 5060 Ti', ram: 32, ssd: '1TB', won: 193, tier: 5, psu: '700W', say: '메모리 32GB라 게임이랑 편집을 같이 할 때 좋아.' },
+  { id: 'qhd', name: '고사양 게임용', find: '영웅 게이밍울트라 7857', cpuId: 'r7-7800x3d', gpuId: 'rtx5070', swap: ['rx9070'], ram: 32, ssd: '1TB', won: 281, tier: 6, psu: '800W', say: 'QHD 화면으로 최신 게임을 할 때 봐.' },
+  { id: 'top', name: '4K 게임용', find: '다나와표준PC 250818', cpuId: 'r7-7800x3d', gpuId: 'rx9070xt', swap: ['r7-9800x3d', 'rtx5070ti'], ram: 16, ssd: '1TB', won: 314, tier: 7, psu: '850W', say: '4K나 높은 프레임을 노릴 때만 봐.' },
 ];
