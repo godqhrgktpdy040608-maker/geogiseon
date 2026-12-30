@@ -13,7 +13,7 @@ const search = (c) => c.name.replace(/ \(.*\)/, '');
 export const shops = (c) => `<p class="go"><a href="https://search.danawa.com/dsearch.php?query=${q(search(c))}" target="_blank" rel="noopener">새 제품 가격</a><a href="https://web.joongna.com/search/${q(search(c))}" target="_blank" rel="noopener">중고나라</a><a href="https://m.bunjang.co.kr/search/products?q=${q(search(c))}" target="_blank" rel="noopener">번개장터</a></p>`;
 
 const stamp = (c) => c.next ? '<b class="badge old">구형</b>' : c.line ? '<b class="badge">연식 확인</b>' : '';
-const said = (v) => v.n ? `<a class="said" href="${gen(v.slug)}" title="GenRank.com 제품 페이지에서 보기">AI ${v.ais}곳이 추천<i> GenRank</i></a>` : '';
+export const said = (v) => v.n ? `<a class="said" href="${gen(v.slug)}" title="GenRank.com 제품 페이지에서 보기">AI ${v.ais}곳이 추천<i> GenRank</i></a>` : '';
 const won = (n, note) => `<p class="won"><b>${n}</b>만 원${note}</p>`;
 
 export function tag(x, link) {
@@ -41,7 +41,7 @@ ${swap.length ? `<p class="yr">바꿔도 되는 부품: ${swap.map((x) => `<a hr
 const usedCard = (need) => { const u = usedSpec(need); return `<div class="usedpc"><div><h3>중고 본체로 사면 이걸 찾아</h3><dl class="read"><div><dt>CPU</dt><dd>${u.cpu}</dd></div><div><dt>그래픽</dt><dd>${u.gpu.length ? `${u.gpu.join(', ')} 이상` : '없어도 돼'}</dd></div><div><dt>메모리</dt><dd>${u.ram}GB 이상</dd></div></dl></div><div><p>검색해서 마음에 드는 글이 있으면 아래에 붙여 넣어. 충분한지 봐 줄게.</p><p class="go">${u.search.map((x) => `<a href="https://web.joongna.com/search/${q(x)}" target="_blank" rel="noopener">중고나라 ${x}</a>`).join('')}<a href="#used">글 붙여 넣기</a></p></div></div>`; };
 
 // 자료를 보여 주는 자리마다 붙이는 출처: GenRank 질문 페이지와 측정 주
-const from = (slugs, data) => `<p class="src">AI 추천 출처: GenRank.com ${[...slugs].map((g) => data.questions.find((x) => x.slug === g)).filter(Boolean).map((t) => `<a href="${ask(t.slug)}">“${esc(t.text)}”</a>`).join(' ')} <span>${data.week} 주까지 4주</span></p>`;
+export const from = (slugs, data) => `<p class="src">AI 추천 출처: GenRank.com ${[...slugs].map((g) => data.questions.find((x) => x.slug === g)).filter(Boolean).map((t) => `<a href="${ask(t.slug)}">“${esc(t.text)}”</a>`).join(' ')} <span>${data.week} 주까지 4주</span></p>`;
 // 자료 상태 한 줄: 정상, 늦음, 실패, 이번 주 GenRank 연결 실패
 export function fresh(data, state = 'ok') {
   const src = `<a href="${G}">GenRank.com</a> <span class="nb">${data.week}</span> 주`;
@@ -63,7 +63,7 @@ export function answer(need, data, link) {
   }).join('');
   return `<div class="panel"><div>${rig(s)}</div><div class="say"><h2>이 정도 컴퓨터면 돼</h2>${need.budget ? `<p class="bud">예산 <b>${need.budget}만 원</b>${need.light ? ', 1.5kg 이하' : ''}</p>` : need.light ? '<p class="bud">1.5kg 이하</p>' : ''}
 <ul>${us.map((u) => `<li><b>${u.name}</b><span>${esc(u.say)}${u.src ? ` <a href="${u.src}">${u.src.includes('graitec') ? '사양 안내' : '공식 사양'}</a>` : ''}</span></li>`).join('')}</ul>
-${s.win ? '<p>맥은 빼고 봤어.</p>' : ''}<button id="share" type="button">이 결과 링크 복사</button></div></div>
+${s.win ? '<p>맥은 빼고 봤어.</p>' : ''}<p class="two-go"><button id="share" type="button">이 결과 링크 복사</button><a href="#mine">지금 컴퓨터로는 안 되는지 먼저 보기</a></p></div></div>
 ${body}
 ${none.length ? `<section><p class="big">AI가 추천한 ${none.join(', ')} 중에는 조건에 다 맞는 게 없어.</p></section>` : ''}
 ${cut.length ? `<details class="more"><summary>AI는 추천했는데 내가 뺀 것 <b>${Math.min(cut.length, 6)}개</b></summary><ul class="cut">${cut.sort((a, b) => b.v.n - a.v.n).slice(0, 6).map((x) => `<li><a href="${link(x.c)}">${esc(x.c.name)}</a><span>${esc(x.r.no[0])}. <a class="said" href="${gen(x.v.slug)}">AI ${x.v.ais}곳<i> GenRank</i></a></span></li>`).join('')}</ul></details>` : ''}`;
@@ -85,18 +85,14 @@ export const startAt = (need) => { const ok = BUILDS.map((b, i) => i).filter((i)
 export const STEPS = BUILDS.map((b) => b.won);
 const pips = (n, all) => `<span class="pips" role="img" aria-label="AI ${all}곳 중 ${n}곳">${Array.from({ length: all }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
 export function finding(data) {
-  const f = data.found, all = data.ais, pct = Math.round((f.old / f.known) * 100), vague = Math.round((f.vague / f.all) * 100);
+  const all = data.ais;
   const { lap, part, lapQ } = agree(data), lapAll = lap.filter((x) => x.v.ais === all), partAll = part.filter((x) => x.v.ais === all);
   const list = (rows, h) => `<div><h3>${h}</h3><ol class="rank">${rows.slice(0, 6).map((x) => `<li><a href="${gen(x.v.slug)}">${esc(x.c.name)}</a>${pips(x.v.ais, all)}</li>`).join('')}</ol></div>`;
   const head = !lapAll.length ? `AI ${all}곳이 다 같이 권한 노트북은 없어` : lapAll.length === 1 ? `AI ${all}곳이 다 같이 권한 노트북은 ${esc(lapAll[0].c.name)} 하나야` : `AI ${all}곳이 다 같이 권한 노트북은 ${lapAll.length}개야`;
-  return `<section class="found" id="old"><h2>${head}</h2>
+  return `<section class="found" id="agree"><h2>${head}</h2>
 <p class="big">${lapAll.length === 1 && lapAll[0].c.line ? '그런데 그 이름만 봐선 몇 년식인지 몰라. ' : ''}노트북은 ${lap.length}개 중 ${lapAll.length}개인데, 조립 PC 부품은 ${part.length}개 중 ${partAll.length}개를 ${all}곳이 다 권했어.${partAll.length / part.length > lapAll.length / lap.length ? ' 노트북보다 부품에서 의견이 모여. 그래서 나는 조립 PC부터 보여 줘.' : ''}</p>
 <div class="trio">${list(lap, '노트북')}${list(part, '조립 PC 부품')}</div>
-<p class="note">주황 칸 하나가 AI 한 곳이야. 제품을 누르면 GenRank에서 볼 수 있어. 내가 사양을 정리한 제품만 셌고, 이름이 조금씩 다른 것은 한 제품으로 묶었어.</p>${from([...lapQ, ...FORM_Q.part], data)}
-<h2 class="second">노트북 추천의 <span class="nb">${pct}%는</span> 이미 구형이야</h2>
-<p class="big">연식을 알 수 있는 추천 ${f.known}번 중 ${f.old}번은 신형이 나온 뒤였어. 구형이라고 나쁜 건 아니야. 값이 내려갔을 때만 사면 돼.</p>
-<ul class="who">${f.by.map((m) => `<li><b>${esc(m.name)}</b><span class="track"><i style="width:${(m.old / m.known) * 100}%"></i></span><span>${m.known}번 중 ${m.old}번</span></li>`).join('')}</ul>
-<p class="note">노트북 이름 ${f.all.toLocaleString()}번 중 ${f.vague.toLocaleString()}번(${vague}%)은 이름에 연식이 없었어. 그대로 중고나라에 검색하면 몇 년 치가 섞여 나와. 이 비율은 GenRank 자료에 내가 정리한 출시일을 겹쳐서 계산한 거야. AI가 답 본문에 연식을 따로 적었을 수는 있어.</p>${from(lapQ, data)}</section>`;
+<p class="note">주황 칸 하나가 AI 한 곳이야. 제품을 누르면 GenRank에서 볼 수 있어. 내가 사양을 정리한 제품만 셌고, 이름이 조금씩 다른 것은 한 제품으로 묶었어.</p>${from([...lapQ, ...FORM_Q.part], data)}</section>`;
 }
 
 // 찜한 제품에 달라진 것. s: { id: { ais, next } }

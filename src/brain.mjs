@@ -132,10 +132,12 @@ export function usedSpec(need) {
   return { gpu: g >= 2 ? USED_GPU[g] : [], cpu: g >= 2 ? '인텔 10세대 i5나 라이젠 5 3600 이상' : '인텔 8세대나 라이젠 3000번대 이상', ram: Math.max(s.ram, 16), search: g >= 2 ? USED_GPU[g].map((x) => `${x} 본체`) : ['i5 10400 본체', '라이젠 5600G 본체'] };
 }
 const INTEL = { 3: 2012, 4: 2013, 5: 2015, 6: 2015, 7: 2016, 8: 2017, 9: 2019, 10: 2019, 11: 2020, 12: 2022, 13: 2023, 14: 2024 };
-const RYZEN = { 2: 2018, 3: 2019, 4: 2020, 5: 2021, 6: 2022, 7: 2023, 8: 2024 };
+const RYZEN = { 1: 2017, 2: 2018, 3: 2019, 4: 2020, 5: 2021, 6: 2022, 7: 2023, 8: 2024, 9: 2024 };
 const DESK = { 1: 2017, 2: 2018, 3: 2019, 4: 2022, 5: 2020, 7: 2022, 8: 2024, 9: 2024 }; // 라이젠 데스크톱
+// 라이젠 2000번대는 그래픽이 없는 데스크톱 모델만 윈도우 11 지원 목록에 있다(learn.microsoft.com, 2026-12-29 확인).
+const ZEN2000 = /^2(300x|500x|600[xe]?|700[xe]?)$/i;
 const MAC = { 1: 2020, 2: 2022, 3: 2023, 4: 2024, 5: 2025, 6: 2026 };
-function cpu(t) {
+export function cpu(t) {
   let m;
   if ((m = t.match(/(?:울트라|ultra)\s*[- ]?([579])\s*(?:프로세서\s*)?[- ]?(\d)(\d{2})/i))) return { name: `코어 울트라 ${m[1]} ${m[2]}${m[3]}`, year: { 1: 2024, 2: 2025, 3: 2026 }[m[2]] ?? null, w11: true, lvl: 1 };
   if ((m = t.match(/\bi([3579])\s*[- ]?\s*(\d{4,5})(?:\s?(kf|ks|k|f|t|u|p|hq|hk|hs|hx|h|g\d|y|s)\b)?/i))) {
@@ -144,22 +146,22 @@ function cpu(t) {
   }
   if ((m = t.match(/\bi([3579])\D{0,8}(\d{1,2})\s*세대|(\d{1,2})\s*세대\D{0,8}\bi([3579])/i))) { const g = +(m[2] ?? m[3]); return { name: `i${m[1] ?? m[4]} ${g}세대`, year: INTEL[g] ?? null, w11: g >= 8, lvl: g >= 11 ? 1 : 0 }; }
   if ((m = t.match(/(?:라이젠|ryzen)\s*ai\s*(?:max\+?\s*)?[3579]\s*(?:hx\s*)?(\d)\d{2}/i))) return { name: '라이젠 AI ' + m[1] + '00 시리즈', year: m[1] === '4' ? 2026 : 2024, w11: true, lvl: 1 };
-  if ((m = t.match(/(?:라이젠|ryzen|\br)\s*-?\s*([3579])\s*[- ]?\s*(?:pro\s*)?(\d{4})(?:\s?(x3d|xt|x|ge|gt|g|f|hs|hx|h|u|e)\b)?/i))) return { name: `라이젠 ${m[1]} ${m[2]}${(m[3] ?? '').toUpperCase()}`, year: RYZEN[m[2][0]] ?? null, w11: +m[2][0] >= 3, lvl: +m[2][0] >= 6 ? 1 : 0 };
+  if ((m = t.match(/(?:라이젠|ryzen|\br)\s*-?\s*([3579])\s*[- ]?\s*(?:pro\s*)?(\d{4})(?:\s?(x3d|xt|x|ge|gt|g|f|hs|hx|h|u|e)\b)?/i))) return { name: `라이젠 ${m[1]} ${m[2]}${(m[3] ?? '').toUpperCase()}`, year: RYZEN[m[2][0]] ?? null, w11: +m[2][0] >= 3 || ZEN2000.test(m[2] + (m[3] ?? '')), lvl: +m[2][0] >= 6 ? 1 : 0 };
   if ((m = t.match(/(?:라이젠|ryzen)\s*([3579])\s*(2\d{2})\b/i))) return { name: `라이젠 ${m[1]} ${m[2]}`, year: 2025, w11: true, lvl: 1 };
   if ((m = t.match(/(?:코어|core)\s*([3579])\s*[- ]?\s*([123])(\d{2})\s*[uh]?/i))) return { name: `코어 ${m[1]} ${m[2]}${m[3]}`, year: { 1: 2024, 2: 2025, 3: 2026 }[m[2]], w11: true, lvl: 0 };
   if ((m = t.match(/(?:맥북|macbook|애플|apple)[\s\S]*?\bm([1-6])\b\s*(pro|max|프로|맥스)?/i)) || (m = t.match(/\bm([1-6])\b\s*(pro|max|프로|맥스)?[\s\S]*?(?:맥북|macbook)/i))) return { name: `애플 M${m[1]}${m[2] ? ' ' + m[2] : ''}`, year: MAC[m[1]], w11: true, lvl: m[2] ? 3 : 1, mac: true };
-  if ((m = t.match(/(?:라이젠\s*\d?\s*[- ]?\s*)?(?<!\d)([1-57-9])([4-9]\d0)\s?(x3d|xt|x|gt|g|f)(?![a-z])/i))) return { name: `라이젠 ${m[1]}${m[2]}${m[3].toUpperCase()}`, year: DESK[m[1]] ?? null, w11: +m[1] >= 3, lvl: 0, desk: true };
+  if ((m = t.match(/(?:라이젠\s*\d?\s*[- ]?\s*)?(?<!\d)([1-57-9])([4-9]\d0)\s?(x3d|xt|x|gt|g|f)(?![a-z])/i))) return { name: `라이젠 ${m[1]}${m[2]}${m[3].toUpperCase()}`, year: DESK[m[1]] ?? null, w11: +m[1] >= 3 || ZEN2000.test(m[1] + m[2] + m[3]), lvl: 0, desk: true };
   if ((m = t.match(/\b(n(?:95|97|100|150|200|4\d{3}|5\d{3}|6000))\b|셀러론|celeron|펜티엄|pentium/i))) return { name: m[1]?.toUpperCase() ?? '셀러론·펜티엄급', year: null, w11: null, lvl: 0, weak: true };
   return null;
 }
-function gpu(t) {
+export function gpu(t) {
   const a = t.match(/\brx\s*-?\s*(\d{3,4})\s*(xt)?/i);
   if (a) { const n = +a[1]; return { name: `RX ${n}${a[2] ? ' XT' : ''}`, lvl: n >= 9000 ? 5 : n >= 7700 ? 5 : n >= 7600 || n >= 6700 && n < 7000 ? 4 : n >= 6600 && n < 6700 ? 3 : 2, year: n >= 9000 ? 2025 : n >= 7000 ? 2023 : n >= 6000 ? 2021 : n >= 5000 ? 2019 : 2017 }; }
   const m = t.match(/\b(rtx|gtx|mx)\s*-?\s*(\d{3,4})\s*(ti)?/i); if (!m) return null;
   const k = m[1].toUpperCase(), n = +m[2], x = n % 100;
   const lvl = k === 'MX' ? 1 : k === 'GTX' ? (n >= 1650 || n === 1060 || n >= 1070 && n < 1100 ? 2 : n >= 1050 ? 2 : 1)
     : n >= 5060 && n < 6000 ? 5 : n === 5050 || n === 4060 || n === 3070 || n === 3080 ? 4 : n >= 4070 && n < 5000 ? 5 : n === 4050 || n === 3060 || n >= 2060 && n < 3000 ? 3 : 2;
-  const year = k === 'RTX' ? { 2: 2019, 3: 2021, 4: 2023, 5: 2025 }[Math.floor(n / 1000)] : k === 'GTX' && n >= 1600 ? 2019 : k === 'GTX' ? 2016 : null;
+  const year = n === 3050 ? 2022 : k === 'RTX' ? { 2: 2019, 3: 2021, 4: 2023, 5: 2025 }[Math.floor(n / 1000)] : k === 'GTX' && n >= 1600 ? 2019 : k === 'GTX' ? 2016 : null;
   return { name: `${k} ${n}${m[3] ? ' Ti' : ''}`, lvl, year, x };
 }
 export function readListing(raw) {

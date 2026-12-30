@@ -58,6 +58,16 @@ export function rigBuild(b, names, hot) {
     { n: '저장 공간', v: b.ssd, g: ssd() },
   ]);
 }
+// 제품 한 개를 확인한 사양만으로 그린다. 구성마다 다른 것은 점선으로 둔다.
+export function rigModel(c) {
+  const each = '구성마다 달라', card = c.gpu >= 2;
+  return stack([
+    { n: '그래픽', v: card ? (c.gpuMax ? '연식마다 달라' : '외장 그래픽') : c.mac ? '애플 내장' : '내장 그래픽', g: gpu(c.gpu, card), hot: card },
+    { n: 'CPU', v: c.mac ? '애플 칩' : each, g: cpu(false) },
+    { n: '메모리', v: c.ram ? `${c.ram}GB${c.fixed ? ', 못 늘림' : '부터'}` : each, g: c.ram ? ram(c.ram, !card) : ghost(66, 14), hot: !!c.ram && !card },
+    { n: '저장 공간', v: each, g: ghost(62, 15) },
+  ]);
+}
 // 판매 글에 적힌 컴퓨터를 뜯은 그림. weak는 용도에 모자란 부품.
 export function teardown(l, weak, now = new Date().getFullYear()) {
   const old = (y) => (y ? (now - y > 0 ? `${y}년 부품, ${now - y}년 됨` : `${y}년 부품, 최신`) : '');
@@ -67,5 +77,17 @@ export function teardown(l, weak, now = new Date().getFullYear()) {
     { n: 'CPU', v: l.cpu?.name ?? '글에 없음', a: old(l.cpu?.year), g: l.cpu ? cpu(weak.cpu) + dust(64, 64, 15, now - (l.cpu.year ?? now), 41) : ghost(44, 44), hot: weak.cpu },
     { n: '메모리', v: l.ram ? `${l.ram}GB` : '글에 없음', g: l.ram ? ram(l.ram, weak.ram) : ghost(66, 14), hot: weak.ram },
     { n: '저장 공간', v: l.ssd ?? '글에 없음', g: l.ssd ? ssd() : ghost(62, 15) },
+  ]);
+}
+// 갈아 끼우는 그림: 헌 부품이 빠지고(out) 새 부품이 들어온다(in). 그림을 저장할 때는 out을 숨긴다.
+export function swapRig(l, now, swaps, card, dead, year = new Date().getFullYear()) {
+  const was = l.gpu?.lvl ?? 0, w = 50 * (was >= 6 ? 3 : was >= 3 ? 2 : 1) + 26, dusty = (y) => (y ? Math.max(0, year - y) : 0);
+  const oldGpu = gpu(was, false) + (l.gpu && was >= 2 ? dust(w, 72, 22, dusty(l.gpu.year), 77) : '');
+  const swap = (a, b) => `<g class="out">${a}</g><g class="in-part">${b}</g>`, aged = (y) => (y ? `${year - y}년 된 부품` : '');
+  return stack([
+    swaps.gpu ? { n: '그래픽, 새로 끼움', v: card.p.name, a: `${l.gpu?.name ?? '내장 그래픽'} 대신`, g: swap(oldGpu, gpu(card.p.tier, true)), hot: true } : { n: '그래픽', v: l.gpu?.name ?? '내장 그래픽', a: aged(l.gpu?.year), g: oldGpu },
+    { n: 'CPU', v: l.cpu?.name ?? '모름', a: dead ? '윈도우 11 공식 지원이 안 돼' : aged(l.cpu?.year), g: cpu(dead) + dust(64, 64, 15, dusty(l.cpu?.year), 41), hot: dead },
+    swaps.ram ? { n: '메모리, 더 꽂음', v: `${now.ram}GB`, a: `${l.ram}GB에서`, g: swap(ram(l.ram, false), ram(now.ram, true)), hot: true } : { n: '메모리', v: `${l.ram}GB`, g: ram(l.ram, false) },
+    { n: '저장 공간', v: '그대로 써', g: ssd() },
   ]);
 }

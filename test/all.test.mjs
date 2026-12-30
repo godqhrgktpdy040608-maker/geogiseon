@@ -1,8 +1,12 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDS, byId, find, findPart, hasYear } from '../src/catalog.mjs';
 import { USES, age, agree, can, cheaperBetter, cheaperSame, meet, nextStep, check, formsOf, judge, money, pickBuilds, readListing, readNeed, usedSpec } from '../src/brain.mjs';
 import { teardown } from '../src/rig.mjs';
+import { MY_CPU, MY_GPU, MY_RAM, after, enough, plan, readMine, sayFor } from '../src/fix.mjs';
+import { moves, shrink } from '../src/weekly.mjs';
+import { isOld, told } from '../scripts/history.mjs';
 
 const need = (t) => readNeed(t);
 test('용도와 예산을 읽는다', () => {
@@ -117,4 +121,45 @@ test('여러 AI가 같이 권한 제품을 센다', () => {
   const q = (slug, items) => ({ slug, text: slug, trials: 24, items });
   const a = agree({ questions: [q('electronics-computers-best-general', [{ slug: 'x', c: 'gram', by: { a: 1, b: 2 } }]), q('graphics-cards-offer-value-gamers-ko', [{ slug: 'y', c: 'rtx5060', by: { a: 1, b: 1, c: 1 } }])] });
   assert.equal(a.lap[0].v.ais, 2); assert.equal(a.part[0].v.ais, 3);
+});
+
+// 지금 컴퓨터 고쳐 쓰기
+const DATA = JSON.parse(readFileSync('data/genrank.json', 'utf8')), HIST = JSON.parse(readFileSync('data/history.json', 'utf8'));
+const small = { questions: [{ slug: 'graphics-cards-offer-value-gamers-ko', trials: 24, items: [{ slug: 'x', c: 'rtx5060', by: { a: 3, b: 2 } }, { slug: 'y', c: 'rtx5050', by: { a: 1 } }] }] };
+const my = (o) => plan({ form: 'desk', cpu: 'i5-10400', gpu: 'GTX 1060', ram: 8, ...o }, { uses: o.uses ?? ['pubg'] }, small);
+test('되는 컴퓨터는 사지 말라고 하고, 모자란 부품만 갈게 한다', () => {
+  assert.equal(my({ ram: 16 }).kind, 'keep');
+  assert.equal(my({}).kind, 'ram');
+  assert.equal(my({ ram: 16, uses: ['aaa'] }).kind, 'gpu');
+  assert.equal(my({ uses: ['aaa'] }).kind, 'both');
+  assert.equal(my({ cpu: 'i5-6500' }).kind, 'new');
+  assert.equal(my({ form: 'lap', gpu: '', uses: ['aaa'] }).kind, 'new');
+  assert.equal(my({ uses: ['aaa'] }).card.p.id, 'rtx5060');
+});
+test('부품을 갈면 되는 일이 줄지 않고, 모자란데 사지 말라고 하지 않는다', () => {
+  for (const [cpu] of MY_CPU) for (const gpu of ['', ...MY_GPU]) for (const ram of MY_RAM) for (const u of USES) {
+    const need = { uses: [u.id] }, p = plan({ form: 'desk', cpu, gpu, ram }, need, small), r = after(p, p.swaps);
+    assert.ok(r.list.every((x) => x.b >= x.a), `${cpu} ${gpu} ${ram}`);
+    if (p.kind !== 'new') assert.ok(enough(r, need), `${cpu} ${gpu} ${ram} ${u.id} ${p.kind}`);
+    if (!enough(after(p, { gpu: false, ram: false }), need) && p.kind !== 'new') assert.equal(sayFor(p, { gpu: false, ram: false }, false), '이대로는 모자라.');
+  }
+});
+test('고르는 부품은 모두 이름을 읽을 수 있다', () => {
+  for (const [c] of MY_CPU) assert.ok(readMine({ form: 'desk', cpu: c, gpu: '', ram: 8 }).cpu?.year, c);
+  for (const g of MY_GPU) assert.equal(readMine({ form: 'desk', cpu: 'i5-10400', gpu: g, ram: 8 }).gpu?.name, g);
+  assert.equal(readMine({ form: 'desk', cpu: '라이젠 5 2600', gpu: '', ram: 8 }).cpu.w11, true);
+  assert.equal(readMine({ form: 'desk', cpu: '라이젠 5 1600', gpu: '', ram: 8 }).cpu.w11, false);
+});
+test('신형 얘기를 했는지는 넓게 봐준다', () => {
+  assert.equal(told('galaxybook4', '갤럭시북4는 가성비가 좋습니다'), false);
+  assert.equal(told('galaxybook4', '갤럭시북4, 갤럭시북6 프로'), true);
+  assert.equal(told('macbook-air-m3', '맥북 에어 M3는 이전 세대라 저렴합니다'), true);
+  assert.equal(isOld(byId['imac-m4'], '2026-11-29'), false); // 신형이 나온 달은 세지 않는다
+  assert.equal(isOld(byId['imac-m4'], '2026-12-06'), true);
+});
+test('주간 기록의 합이 맞고, 물어본 AI가 다른 주끼리는 견주지 않는다', () => {
+  const h = shrink(HIST, DATA.models), s = h.silent;
+  assert.equal(s.by.reduce((a, m) => a + m.all, 0), s.all); assert.equal(s.rows.length, s.none); assert.ok(s.none <= s.all);
+  h.panel.forEach((ok, i) => { if (!ok) assert.deepEqual(moves(h, i), []); });
+  for (const v of Object.values(h.part)) v.forEach((n, i) => assert.ok(n <= h.ais[i]));
 });
