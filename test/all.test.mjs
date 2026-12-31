@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { jobOf } from '../src/jobs.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDS, byId, find, findPart, hasYear } from '../src/catalog.mjs';
@@ -211,4 +212,8 @@ test('구형을 권한 대목: 나란히 적은 신형과 떼어 적은 칩 이�
   assert.equal(told('galaxybook5', '갤럭시북4 / 갤럭시북5'), false);
   assert.match(excerpt('추천은 이래요. 맥북 에어 13인치 (M2, M3 칩) 가벼워요.', 'macbook-air-m3', 'MacBook Air M3') ?? '', /^맥북 에어/);
   assert.equal(excerpt('[[혜택가 131만] 삼성전자 갤럭시북5 NT750]( https://a.b/c ) 좋아요.', 'galaxybook5').includes('혜택가'), false);
+});
+
+test('할 일: 안쪽 자리로 들어와도 맞는 화면을 열고, 모르는 #은 첫 화면이다', () => {
+  assert.deepEqual(['#pen', '#fix', '#tear', '#money', '', '#nope'].map(jobOf), ['pen', 'mine', 'used', 'need', 'need', 'need']);
 });

@@ -6,6 +6,7 @@ import { fixView, mineForm, mineNews } from './fixview.mjs';
 import { news } from './weekview.mjs';
 import { mark, spot } from './pen.mjs';
 import { penResult, penSvg, real, samples, sheet } from './penview.mjs';
+import { jobOf } from './jobs.mjs';
 import { EMPTY, fresh, load } from './states.mjs';
 import { STEPS, answer, finding, ladder, meetList, saved, startAt, torn, verdict } from './view.mjs';
 
@@ -38,9 +39,26 @@ const remembered = () => { try { return JSON.parse(localStorage.getItem(MINE)); 
 // 지금 쓰는 컴퓨터: 고른 부품이 바뀌면 권하는 답부터 다시 보여 준다
 function fix() { $('#fix').innerHTML = fixView(pc, need, data, swaps, at); }
 const smooth = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
+// 고른 할 일의 화면만 연다
+function job(id) {
+  document.documentElement.dataset.job = id;
+  document.querySelectorAll('.jobs a, .tabs a').forEach((a) => { if (a.hash === `#${id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+}
+const to = (el) => $(el).scrollIntoView({ behavior: smooth(), block: 'start' });
+function open(id, el) {
+  if (document.documentElement.dataset.job !== id) { history.pushState(null, '', `${location.pathname}${location.search}#${id}`); job(id); }
+  to(el);
+}
+// 골라 준 결과는 조립 PC, 노트북, 가격별 중 하나씩 본다
+let seeing = '';
+function see(id) {
+  const all = [...document.querySelectorAll('[data-see-at]')]; if (!all.some((x) => x.dataset.seeAt === id)) id = all[0].dataset.seeAt; seeing = id;
+  all.forEach((x) => x.classList.toggle('later', x.dataset.seeAt !== id));
+  document.querySelectorAll('[data-see]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.see === id));
+}
 function draw(scroll) {
   chips();
-  $('#out').innerHTML = answer(need, data, link); hearts();
+  $('#out').innerHTML = answer(need, data, link); see(seeing); hearts();
   const p = new URLSearchParams(), put = (k, v) => v && v.length && p.set(k, v.join(','));
   put('u', need.uses); put('f', need.forms); put('x', need.avoid); if (need.budget) p.set('b', need.budget); if (need.light) p.set('l', 1);
   if (own) { p.set('c', pc.cpu); p.set('g', pc.gpu); p.set('r', pc.ram); if (pc.form === 'lap') p.set('k', 'lap'); }
@@ -74,9 +92,9 @@ $('#need').addEventListener('submit', (e) => {
   e.preventDefault();
   // 용도 대신 판매 글을 붙여 넣었으면 바로 뜯어본다
   const t = $('#say').value, l = readListing(t);
-  if (l.cpu || (l.gpu && l.ram)) { $('#ad').value = t; $('#say').value = words(); look(); $('#used').scrollIntoView({ behavior: smooth(), block: 'start' }); return; }
+  if (l.cpu || (l.gpu && l.ram)) { $('#ad').value = t; $('#say').value = words(); look(); open('used', '#tear'); return; }
   // AI가 해 준 답을 넣었으면 빨간펜으로
-  if (t.length > 60 && spot(t).length > 1) { $('#ai').value = t; $('#say').value = words(); red(true); return; }
+  if (t.length > 60 && spot(t).length > 1) { $('#ai').value = t; $('#say').value = words(); job('pen'); history.pushState(null, '', `${location.pathname}${location.search}#pen`); red(true); return; }
   const r = readNeed($('#say').value);
   need = r; $('#miss').textContent = r.uses.length ? '' : EMPTY.use; draw(r.uses.length > 0);
 });
@@ -88,7 +106,7 @@ $('.pick').addEventListener('click', (e) => {
 });
 $('#won').addEventListener('input', climb);
 $('#look').addEventListener('click', look);
-$('#sample').addEventListener('click', () => { $('#ad').value = boot.ad; look(); });
+$('#sample').addEventListener('click', () => { $('#ad').value = boot.ad; look(); if (innerWidth <= 860) to('#tear'); });
 async function copy(btn, text, done) {
   try { await navigator.clipboard.writeText(text); btn.textContent = done; }
   catch { btn.textContent = '복사가 막혔어. 직접 복사해 줘'; }
@@ -99,6 +117,7 @@ $('#tear').addEventListener('pointermove', (e) => {
   document.querySelectorAll('#tear .d:not(.gone)').forEach((d) => { const b = d.getBoundingClientRect(); if (Math.hypot(b.x + b.width / 2 - e.clientX, b.y + b.height / 2 - e.clientY) < 16) d.classList.add('gone'); });
 });
 document.addEventListener('click', (e) => {
+  if (e.target.dataset?.see) see(e.target.dataset.see);
   const id = e.target.dataset?.save;
   if (id) {
     const k = kept(); if (k[id]) delete k[id]; else k[id] = { ais: votes(byId[id], data).ais, next: byId[id].next ?? null };
@@ -106,7 +125,7 @@ document.addEventListener('click', (e) => {
     if (!e.target.closest('.card')) shelf();
   }
   if (e.target.id === 'meet') {
-    if (store(MEET, { ad: cur, done: [] })) { shelf(); $('#saved').scrollIntoView({ behavior: smooth(), block: 'start' }); } else e.target.textContent = '이 브라우저는 저장을 막아 뒀어';
+    if (store(MEET, { ad: cur, done: [] })) { shelf(); open('need', '#saved'); } else e.target.textContent = '이 브라우저는 저장을 막아 뒀어';
   }
   if (e.target.id === 'unmeet') { store(MEET, null); shelf(); }
   const { swap, kind } = e.target.dataset ?? {};
@@ -114,7 +133,7 @@ document.addEventListener('click', (e) => {
   if (kind) { pc = { ...pc, form: kind }; own = true; $('#pcbox').innerHTML = mineForm(pc); draw(false); }
   if (e.target.id === 'mypc') {
     const ok = store(MINE, { pc, need: { uses: need.uses }, week: data.hist.weeks[0], n: data.hist.part[pc.gpu]?.[0] ?? 0 });
-    e.target.textContent = ok ? '기억했어. 다시 오면 맨 위에 있어' : '이 브라우저는 저장을 막아 뒀어'; if (ok) shelf();
+    e.target.textContent = ok ? '기억했어. 다시 오면 첫 화면에 있어' : '이 브라우저는 저장을 막아 뒀어'; if (ok) shelf();
   }
   if (e.target.id === 'unpc') { store(MINE, null); shelf(); }
   if (e.target.id === 'fixlink') { own = true; draw(false); copy($('#fixlink'), `${location.origin}${location.pathname}${location.search}#mine`, '링크를 복사했어'); }
@@ -169,9 +188,9 @@ if (p.get('u')) {
 } else if (own) draw(false); else chips();
 hearts(); shelf(); refresh();
 
-// 휴대폰 아래 메뉴에서 지금 보는 곳을 표시한다
-const tabs = [...document.querySelectorAll('.tabs a')];
-if (tabs.length) addEventListener('scroll', () => {
-  const at = tabs.map((a) => $(a.hash)).filter((x) => x && x.getBoundingClientRect().top < innerHeight / 2).pop();
-  tabs.forEach((a) => a.classList.toggle('on', a.hash === `#${at?.id}`));
-}, { passive: true });
+// #이 바뀌면(할 일 누르기, 뒤로 가기) 화면을 바꾸고, 할 일 고르는 곳부터 다시 보여 준다
+function follow() {
+  const h = location.hash.slice(1), money = h === 'money', id = jobOf(h), moved = document.documentElement.dataset.job !== id;
+  job(id); if (money) { see('money'); to('#money'); } else if (moved || h) scrollTo(0, h && innerWidth <= 700 ? 0 : Math.max(0, $('.jobs').offsetTop - 72));
+}
+addEventListener('hashchange', follow); job(jobOf(location.hash)); if (location.hash) follow();

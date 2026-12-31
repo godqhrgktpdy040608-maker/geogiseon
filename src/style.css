@@ -120,3 +120,12 @@ mark{background:none;color:inherit;font-weight:700;position:relative;white-space
 .split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:56px;align-items:center}.split h1{font-size:clamp(48px,7vw,80px)}
 .desk .sheet{transform:rotate(1.4deg);padding:26px 28px 30px}.desk>a{display:inline-block;margin-top:22px;padding:10px 0;font-weight:600}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:30px}.desk .sheet{transform:none}}
+/* 할 일 고르기: 고른 일의 화면만 보인다 */
+[data-job=need] [data-on]:not([data-on~=need]),[data-job=mine] [data-on]:not([data-on~=mine]),[data-job=pen] [data-on]:not([data-on~=pen]),[data-job=used] [data-on]:not([data-on~=used]),[data-job=news] [data-on]:not([data-on~=news]){display:none}
+[data-job] .later{display:none}[data-job]:not([data-job=need]) .desk{display:none}@media(min-width:861px){[data-job=mine] .split,[data-job=pen] .split,[data-job=used] .split{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(44px,6vw,68px)}.jobs{display:grid;grid-template-columns:repeat(5,1fr);margin:30px 0 36px;border:1.5px solid var(--steel);border-radius:14px;overflow:hidden;background:var(--card)}
+.jobs a{display:flex;flex-direction:column;gap:2px;padding:16px 16px 17px;text-decoration:none;border-left:1px solid var(--line)}.jobs a:first-child{border:0}.jobs b{font-size:18px;letter-spacing:-.025em}.jobs span{font-size:14.5px;line-height:1.45;color:var(--soft)}.jobs a:hover{background:var(--fill)}.jobs a[aria-current]{background:var(--steel);color:#fff}.jobs a[aria-current] span{color:#d3d5da}.jobs a:focus-visible{outline-offset:-4px}
+.for{font-weight:600}.hero form{margin-top:0}.hero{padding-bottom:28px}
+main>#pen,main>#mine,main>div>#news{margin-top:36px}main>.used{margin-top:20px}
+.kinds{display:flex;gap:26px;margin-top:44px;border-bottom:1.5px solid var(--edge)}.kinds button{background:none;color:var(--soft);border-radius:0;padding:10px 2px;font-size:19px;margin-bottom:-1.5px;border-bottom:4px solid transparent}.kinds button:hover{color:var(--ink);background:none}.kinds button[aria-pressed=true]{color:var(--ink);border-color:var(--fire)}
+#out .kinds~section{margin-top:32px}#money{margin-top:32px}.idx{margin-top:64px}.idx .all{padding:0 26px 22px}

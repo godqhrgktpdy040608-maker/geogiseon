@@ -1,10 +1,16 @@
 /* 휴대폰(가로 700px 이하)에서만 쓰는 배치. 빌드할 때 첫 HTML에 넣는다. 점검 기록은 docs/phone-check.md */
 .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}.cards::-webkit-scrollbar{display:none}.cards>.card{flex:0 0 min(86%,340px);scroll-snap-align:center;padding:20px}.cards>.card:only-child{flex-basis:100%}
 .hero{padding:30px 0 24px}.hero h1{font-size:52px}.hero .lead{text-wrap:pretty;margin-top:10px}form{margin-top:24px}.pick>div:last-child{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px}.pick>div:last-child::-webkit-scrollbar{display:none}.pick>div:last-child button{flex:none}.pick>div:first-child{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--fill);border-radius:14px;padding:3px}.pick>div:first-child button{box-shadow:none;border-radius:11px;padding:8px 2px}
-.stair>*{padding:20px}#money{margin-top:64px}.used{margin-top:64px;padding:48px 0}.duo>*{padding:20px}.duo>.tear{order:-1}.duo textarea{min-height:140px}.usedpc,#saved .meet{padding:20px}.verdict{font-size:27px}
-.nav .in{gap:16px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.tabs a{display:flex;align-items:center;justify-content:center;min-height:54px;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:-.03em;color:#3f4046;white-space:nowrap}.tabs a.on{color:var(--hot);box-shadow:inset 0 3px var(--fire)}footer{padding-bottom:110px}
+.stair>*{padding:20px}.used{padding:48px 0}.duo>*{padding:20px}.duo textarea{min-height:140px}.usedpc,#saved .meet{padding:20px}.verdict{font-size:27px}
+.nav .in{gap:16px}.tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.tabs a{display:flex;align-items:center;justify-content:center;min-height:54px;text-decoration:none;font-weight:600;font-size:13.5px;letter-spacing:-.03em;color:#3f4046;white-space:nowrap}.tabs a[aria-current]{color:var(--hot);box-shadow:inset 0 3px var(--fire)}footer{padding-bottom:110px}
 .fits,.cut{padding:4px 20px}.more summary{padding:12px 20px}.more>p{padding:0 20px 16px}.more .cut{padding:0 20px 6px}
-#mine{margin-top:64px}.pc{grid-template-columns:1fr 1fr;gap:12px}.pc .kind,.pc label:nth-of-type(1){grid-column:1/-1}.pc select{font-size:16px}
+.pc{grid-template-columns:1fr 1fr;gap:12px}.pc .kind,.pc label:nth-of-type(1){grid-column:1/-1}.pc select{font-size:16px}
 .fix .verdict{font-size:29px}.still{padding:22px 20px}.trend{gap:4px;height:84px}.trend b{transform:translateY(calc(var(--h)*-64px - 3px))}.still .acts button{width:100%}
-#pen{margin-top:64px}.sheet{padding:20px 18px}.fixed,.aip{padding:22px 20px}.hand{font-size:24px}.wk{padding:6px 20px}#news{margin-top:64px}.dots{gap:4px}.dots i{width:10px;height:10px;border-radius:3px}
+.sheet{padding:20px 18px}.fixed,.aip{padding:22px 20px}.hand{font-size:24px}.wk{padding:6px 20px}.dots{gap:4px}.dots i{width:10px;height:10px;border-radius:3px}
 .tone summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tone summary{padding-inline:8px;margin-right:-8px}
+.hero h1{font-size:46px}.jobs{grid-template-columns:1fr;margin:20px 0 24px}.jobs a{border:0;border-top:1px solid var(--line);padding:11px 16px;min-height:56px}.jobs a[href="#need"]{display:none}
+[data-job]:not([data-job=need]) .hero :is(h1,.lead,.jobs){display:none}.hero{padding-top:24px}.kinds{gap:18px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.kinds::-webkit-scrollbar{display:none}.kinds button{font-size:17px;flex:none;margin-bottom:0}
+main>#pen,main>#mine,main>div>#news{margin-top:20px}
+@media(max-width:392px){.pick>div:first-child{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:340px){.pick>div:first-child{grid-template-columns:repeat(2,1fr)}}
+.still>*{min-width:0}.still .acts button{white-space:normal}

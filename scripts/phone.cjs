@@ -18,8 +18,14 @@ srv.listen(0, async () => {
     for (const u of PAGES) {
       await p.goto(at + u, { waitUntil: 'domcontentloaded' });
       await p.click('.tone summary');
-      if (await p.$('#sample')) { await p.fill('#ai', '1. 삼성 갤럭시북4: 가성비가 좋아요. 2. 레노버 LOQ 15 (RTX 4050) 3. 맥북 에어 M3 8GB 램'); await p.click('#red'); if (!(await p.$('#re'))) bad.push(`${w} ${u}: 빨간펜이 안 됨`); await p.click('#sample'); await p.click('#meet'); await p.click('[data-swap=gpu]').catch(() => {}); await p.click('#mypc'); }
-      const r = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, select, .go a, .tabs a, summary, .meet label, input[type=range]')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent || e.id) }));
+      // 할 일을 하나씩 열어, 그 화면만 보이는지와 기능이 되는지까지 본다
+      const jobs = (await p.$('.tabs')) ? ['pen', 'mine', 'used', 'news', 'need'] : [''], go = { pen: async () => { await p.fill('#ai', '1. 삼성 갤럭시북4: 가성비가 좋아요. 2. 레노버 LOQ 15 (RTX 4050) 3. 맥북 에어 M3 8GB 램'); await p.click('#red'); if (!(await p.$('#re'))) bad.push(`${w} ${u}: 빨간펜이 안 됨`); }, mine: async () => { await p.click('[data-swap=gpu]', { timeout: 1500 }).catch(() => {}); await p.click('#mypc'); }, used: async () => { await p.click('#sample'); await p.click('#copy'); }, need: async () => { await p.click('[data-see=money]'); } };
+      const r = { over: 0, small: [] };
+      for (const j of jobs) {
+        if (j) { await p.click(`.tabs a[href="#${j}"]`); await p.waitForFunction((j) => document.documentElement.dataset.job === j, j); await go[j]?.(); const seen = await p.evaluate(() => ['need', 'pen', 'mine', 'used', 'news'].filter((x) => document.getElementById(x).offsetParent)); if (seen.join() !== j) bad.push(`${w} ${u}#${j}: ${seen.join(', ')}이 보임`); }
+        const x = await p.evaluate(() => ({ wide: [...document.querySelectorAll('main *, header *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.cards, .kinds, .pick')).slice(0, 3).map((e) => `${e.tagName}.${e.className}`).join(', '), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, select, .go a, .tabs a, .jobs a, summary, .meet label, input[type=range]')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent || e.id) }));
+        if (x.over > 0) bad.push(`${w} ${u}#${j}: ${x.wide}`); r.over = Math.max(r.over, x.over); r.small.push(...x.small);
+      }
       if (r.over > 0) bad.push(`${w} ${u}: 가로로 ${r.over}px 넘침`);
       if (r.small.length) bad.push(`${w} ${u}: 작은 버튼 ${r.small.join(', ')}`);
     }

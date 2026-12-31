@@ -56,16 +56,17 @@ export function answer(need, data, link) {
   if (!need.uses.length) return EMPTY.need;
   const s = spec(need), us = need.uses.map((u) => useById[u]), forms = formsOf(need), cut = [], none = [];
   const body = forms.map((f) => {
-    if (f === 'build') return `<section><h2>${FORM_H[f]}</h2>${aiParts(need, data)}<h3 class="alt">다 맞춰진 걸로 사면</h3><ol class="cards">${pickBuilds(need, data).map((x) => buildCard(x, need, data)).join('')}</ol><p class="note">윈도우, 모니터, 키보드는 이 가격에 없어. 메모리 값이 자주 바뀌니 지금 가격은 다나와에서 다시 봐.</p>${usedCard(need)}</section>`;
+    if (f === 'build') return `<section data-see-at="build"><h2>${FORM_H[f]}</h2>${aiParts(need, data)}<h3 class="alt">다 맞춰진 걸로 사면</h3><ol class="cards">${pickBuilds(need, data).map((x) => buildCard(x, need, data)).join('')}</ol><p class="note">윈도우, 모니터, 키보드는 이 가격에 없어. 메모리 값이 자주 바뀌니 지금 가격은 다나와에서 다시 봐.</p>${usedCard(need)}</section>`;
     const p = pick(need, data, f); cut.push(...p.no);
     const loose = !p.yes.length && need.light ? pick({ ...need, light: false }, data, f).yes : [];
     if (!p.yes.length && !loose.length) { none.push(FORMS.find((x) => x.id === f).name); return ''; }
-    return `<section><h2>${FORM_H[f]}</h2>${p.yes.length ? `<ol class="cards">${p.yes.slice(0, 3).map((x) => tag(x, link)).join('')}</ol>` : `<p class="big">AI가 추천한 ${FORMS.find((x) => x.id === f).name} 중에는 조건에 다 맞는 게 없어.</p>`}${loose.length ? `<h3 class="alt">무게를 포기하면 이건 돼</h3><ol class="cards">${loose.slice(0, 3).map((x) => tag(x, link)).join('')}</ol>` : ''}${from(p.slugs, data)}</section>`;
-  }).join('');
+    return `<section data-see-at="${f}"><h2>${FORM_H[f]}</h2>${p.yes.length ? `<ol class="cards">${p.yes.slice(0, 3).map((x) => tag(x, link)).join('')}</ol>` : `<p class="big">AI가 추천한 ${FORMS.find((x) => x.id === f).name} 중에는 조건에 다 맞는 게 없어.</p>`}${loose.length ? `<h3 class="alt">무게를 포기하면 이건 돼</h3><ol class="cards">${loose.slice(0, 3).map((x) => tag(x, link)).join('')}</ol>` : ''}${from(p.slugs, data)}</section>`;
+  }).filter(Boolean).map((x, i) => (i ? x.replace('<section ', '<section class="later" ') : x));
+  const seen = body.map((x) => x.match(/data-see-at="(\w+)"/)[1]), see = (id, name, on) => `<button type="button" data-see="${id}" aria-pressed="${on}">${name}</button>`;
   return `<div class="panel"><div>${rig(s)}</div><div class="say"><h2>이 정도 컴퓨터면 돼</h2>${need.budget ? `<p class="bud">예산 <b>${need.budget}만 원</b>${need.light ? ', 1.5kg 이하' : ''}</p>` : need.light ? '<p class="bud">1.5kg 이하</p>' : ''}
 <ul>${us.map((u) => `<li><b>${u.name}</b><span>${esc(u.say)}${u.src ? ` <a href="${u.src}">${u.src.includes('graitec') ? '사양 안내' : '공식 사양'}</a>` : ''}</span></li>`).join('')}</ul>
 ${s.win ? '<p>맥은 빼고 봤어.</p>' : ''}<p class="two-go"><button id="share" type="button">이 결과 링크 복사</button><a href="#mine">지금 컴퓨터로는 안 되는지 먼저 보기</a></p></div></div>
-${body}
+${seen.length ? `<div class="kinds" role="group" aria-label="무엇으로 볼까">${seen.map((f, i) => see(f, FORMS.find((x) => x.id === f).name, !i)).join('')}${see('money', '가격별 조립 PC', false)}</div>` : ''}${body.join('')}
 ${none.length ? `<section><p class="big">AI가 추천한 ${none.join(', ')} 중에는 조건에 다 맞는 게 없어.</p></section>` : ''}
 ${cut.length ? `<details class="more"><summary>AI는 추천했는데 내가 뺀 것 <b>${Math.min(cut.length, 6)}개</b></summary><ul class="cut">${cut.sort((a, b) => b.v.n - a.v.n).slice(0, 6).map((x) => `<li><a href="${link(x.c)}">${esc(x.c.name)}</a><span>${esc(x.r.no[0])}. <a class="said" href="${gen(x.v.slug)}">AI ${x.v.ais}곳<i> GenRank</i></a></span></li>`).join('')}</ul></details>` : ''}`;
 }
