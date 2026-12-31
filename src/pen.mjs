@@ -27,14 +27,17 @@ export function spot(t) {
 }
 
 // 신형 이름이나 신형을 떠올리게 하는 말이 답에 하나라도 있으면 "말해 줬다"로 친다.
-export const NEWER = { galaxybook4: /(북|book) ?[56]/i, galaxybook5: /(북|book) ?6/i, 'galaxybook5-pro': /(북|book) ?6/i, 'macbook-air-m3': /\bM[456]\b/, 'macbook-air-m4': /\bM[56]\b/, 'mac-mini-m4': /\bM[56]\b/, 'imac-m4': /\bM[56]\b/ };
+export const NEWER = { galaxybook4: /(북|book) ?([56]|4 ?[·/,~] ?[56])/i, galaxybook5: /(북|book) ?(6|[45] ?[·/,~] ?6)/i, 'galaxybook5-pro': /(북|book) ?(6|[45] ?[·/,~] ?6)/i, 'macbook-air-m3': /\bM([456]|3 ?[·/,~] ?[456])\b/, 'macbook-air-m4': /\bM[56]\b/, 'mac-mini-m4': /\bM[56]\b/, 'imac-m4': /\bM[56]\b/ };
 const HINT = /신형|신모델|신제품|후속|차세대|구형|구세대|전작|단종|이월|재고|작년|지난해|(이전|전|지난|직전) ?(세대|모델|버전)|최신 ?(모델|세대|형|버전)|새로 ?나온/;
 export const told = (id, text) => NEWER[id].test(text) || HINT.test(text);
 
-export const plain = (t) => t.replace(/\r/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/\[\d+\]|【[^】]*】/g, '').replace(/^\s*\|?[-:| ]{4,}\|?\s*$/gm, '').replace(/\|/g, ' ').replace(/[*_`#>]+/g, '').replace(/^\s*[-•·]\s+/gm, '').replace(/[ \t]+/g, ' ').trim();
+export const plain = (t) => t.replace(/\r/g, '').replace(/\\([()~[\]*_.-])/g, '$1').replace(/이 제품의 상세 페이지로 이동합니다\.?/g, ' ').replace(/\[((?:[^[\]]|\[[^[\]]*\])*)\]\([^)]*\)/g, '$1').replace(/\[혜택가[^\]]*\]|\[당일출고\]/g, '').replace(/\[\d+(, ?\d+)*\]/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/\[\d+\]|【[^】]*】/g, '').replace(/^\s*\|?[-:| ]{4,}\|?\s*$/gm, '').replace(/\|/g, ' ').replace(/[*_`#>]+/g, '').replace(/^\s*[-•·]\s+/gm, '').replace(/[ \t]+/g, ' ').trim();
+// "맥북 에어 13인치 (M2, M3 칩)"처럼 이름과 칩을 떼어 적은 것도 찾는다
+const FAM = { 'macbook-air': /(맥북 ?에어|MacBook Air)/gi, 'mac-mini': /(맥 ?미니|Mac ?mini)/gi, imac: /(아이맥|iMac)/gi };
+function family(t, id) { const [, f, chip] = id.match(/^(.+)-(m\d)$/) ?? []; if (!FAM[f]) return null; for (const m of t.matchAll(FAM[f])) { const near = t.slice(m.index, m.index + 60).search(new RegExp(`${chip}\\b`, 'i')); if (near > 0) return { at: m.index, end: m.index + near + 2 }; } return null; }
 // 답에서 그 제품을 권한 대목만 짧게 떼어 낸다(160자까지)
 export function excerpt(text, id, name = '', max = 160) {
-  const t = plain(text).replace(/\s*\n+\s*/g, ' '), k = name ? t.indexOf(name) : -1, s = spot(t).find((x) => x.id === id) ?? (k >= 0 ? { at: k, end: k + name.length } : null); if (!s) return null;
+  const t = plain(text).replace(/\s*\n+\s*/g, ' '), k = name ? t.indexOf(name) : -1, s = spot(t).find((x) => x.id === id) ?? (k >= 0 ? { at: k, end: k + name.length } : family(t, id)); if (!s) return null;
   const cut = [...t.slice(0, s.at).matchAll(/[.!?:]\s+|\d\)\s*/g)].at(-1), from = Math.max(cut ? cut.index + cut[0].length : 0, s.at - 40);
   let to = Math.min(t.length, from + max); if (to < t.length) { const e = Math.max(...['. ', '! ', '? ', '다 ', '요 '].map((x) => { const j = t.lastIndexOf(x, to); return j < 0 ? -1 : j + 1; })); if (e > s.end + 15) to = e; }
   return `${from && !cut ? '… ' : ''}${t.slice(from, to).trim()}${to < t.length && !/[.!?]$/.test(t.slice(from, to).trim()) ? ' …' : ''}`;

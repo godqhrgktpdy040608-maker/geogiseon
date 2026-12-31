@@ -7,7 +7,7 @@ import { client } from './genrank.mjs';
 
 export { told };
 const PART = FORM_Q.part, DEVICE = [...new Set([...USES.flatMap((u) => u.q), ...FORM_Q.mini, ...FORM_Q.aio])];
-const KEEP = 26, FIRST = 10, FILE = 'data/history.json';
+const VER = 2, KEEP = 26, FIRST = 10, FILE = 'data/history.json';
 // 신형이 나온 달의 다음 달부터 구형으로 본다. 출시 달을 모르는 제품은 세지 않는다.
 export const isOld = (c, week) => { const nx = c?.next && byId[c.next]; return !!(nx && NEWER[c.id] && nx.out?.length > 4 && nx.out < week.slice(0, 7)); };
 const token = (name) => gpu(name)?.name ?? cpu(name)?.name ?? null;
@@ -31,7 +31,7 @@ export function digest(week, results) {
 async function run() {
   const get = client(), now = JSON.parse(await readFile('data/genrank.json', 'utf8')).week;
   const past = await readFile(FILE, 'utf8').then(JSON.parse).catch(() => ({ models: {}, weeks: [] }));
-  const span = past.weeks.length && past.weeks.every((w) => w.old.every((o) => o.s !== undefined)) ? 4 : FIRST, want = Array.from({ length: span }, (_, i) => new Date(Date.parse(now) - i * 7 * 864e5).toISOString().slice(0, 10)).filter((d) => !past.weeks.some((w) => w.week === d && w.old.every((o) => o.s !== undefined)));
+  const span = past.v === VER && past.weeks.length && past.weeks.every((w) => w.old.every((o) => o.s !== undefined)) ? 4 : FIRST, want = Array.from({ length: span }, (_, i) => new Date(Date.parse(now) - i * 7 * 864e5).toISOString().slice(0, 10)).filter((d) => !past.weeks.some((w) => w.week === d && past.v === VER && w.old.every((o) => o.s !== undefined)));
   for (const week of want) {
     const results = [];
     for (const slug of [...DEVICE, ...PART]) {
@@ -41,6 +41,7 @@ async function run() {
     }
     const w = digest(week, results); if (Object.keys(w.asked).length) past.weeks = [...past.weeks.filter((x) => x.week !== week), w];
   }
+  past.v = VER; // 대목을 떼는 방법이 바뀌면 VER를 올려 다시 받는다
   past.weeks.sort((a, b) => (a.week < b.week ? 1 : -1)); past.weeks.length = Math.min(past.weeks.length, KEEP);
   await mkdir('data', { recursive: true }); await writeFile(FILE, JSON.stringify(past));
   console.log(past.weeks.map((w) => `${w.week} 답 ${Object.values(w.asked).flat().reduce((a, b) => a + b, 0)} 구형 ${w.old.length}`).join('\n'));

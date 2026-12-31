@@ -205,3 +205,10 @@ test('자료가 늦거나, 실패하거나, 비면 화면에 알린다', async (
   const d = { ais: 6, week: '2026-12-27', failed: null };
   for (const k of Object.keys(STATES)) assert.match(fresh(d, k), /GenRank/); assert.match(fresh(d, 'fail'), /다시 받기/); assert.match(fresh({ ...d, failed: '1월 4일' }), /1월 4일에/);
 });
+
+test('구형을 권한 대목: 나란히 적은 신형과 떼어 적은 칩 이름을 알아본다', () => {
+  assert.equal(told('galaxybook5', '갤럭시북5·6 등'), true);
+  assert.equal(told('galaxybook5', '갤럭시북4 / 갤럭시북5'), false);
+  assert.match(excerpt('추천은 이래요. 맥북 에어 13인치 (M2, M3 칩) 가벼워요.', 'macbook-air-m3', 'MacBook Air M3') ?? '', /^맥북 에어/);
+  assert.equal(excerpt('[[혜택가 131만] 삼성전자 갤럭시북5 NT750]( https://a.b/c ) 좋아요.', 'galaxybook5').includes('혜택가'), false);
+});
