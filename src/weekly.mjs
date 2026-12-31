@@ -1,3 +1,4 @@
+import { told } from './pen.mjs';
 // 주마다 쌓은 기록(data/history.json)에서 보여 줄 것을 뽑는다.
 const KO = { 'serpapi/naver-ai-overview': '네이버 AI 브리핑', 'serpapi/naver-ai-mode': '네이버 AI 탭', 'serpapi/bing-copilot': '마이크로소프트 코파일럿', 'serpapi/google-ai-mode': 'Google AI 모드', 'google/gemini-3.6-flash': 'Gemini 3.6 Flash' };
 const union = (a = [], b = []) => [...new Set([...a, ...b])];
@@ -21,7 +22,7 @@ export function silent(h, name = (x) => x) {
   const by = {}, prod = {}, rows = [];
   for (const w of h.weeks) {
     const ans = {};
-    for (const o of w.old) { const a = (ans[`${o.q} ${o.m}`] ??= { week: w.week, q: o.q, m: o.m, ids: [], told: false, s: null }); a.ids.push(o.id); a.s ??= o.s ?? null; a.told ||= o.told; }
+    for (const o of w.old) { const a = (ans[`${o.q} ${o.m}`] ??= { week: w.week, q: o.q, m: o.m, ids: [], told: false, s: null }); a.ids.push(o.id); a.s ??= o.s ?? null; a.told ||= o.told || (!!o.s && told(o.id, o.s)); }
     for (const a of Object.values(ans)) { rows.push(a); (by[a.m] ??= [0, 0])[0]++; if (!a.told) by[a.m][1]++; for (const id of a.ids) { (prod[id] ??= [0, 0])[0]++; if (!a.told) prod[id][1]++; } }
   }
   return { all: rows.length, none: rows.filter((r) => !r.told).length, by: Object.entries(by).map(([id, [all, none]]) => ({ name: name(id), all, none })).sort((a, b) => b.none - a.none || b.none / b.all - a.none / a.all), prod: Object.entries(prod).map(([id, [all, none]]) => ({ id, all, none })).sort((a, b) => b.none - a.none), rows: rows.filter((r) => !r.told).map((r) => ({ week: r.week, q: r.q, ai: name(r.m), ids: r.ids, s: r.s })), weeks: h.weeks.map((w) => { const l = rows.filter((r) => r.week === w.week); return { week: w.week, all: l.length, none: l.filter((r) => !r.told).length }; }) };

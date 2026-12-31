@@ -47,7 +47,7 @@
 | `src/pen.mjs`, `src/penview.mjs` | AI가 해 준 답을 읽고 고칠 데 찾기, 빨간펜 화면 |
 | `src/states.mjs` | 자료가 늦거나 실패하거나 비었을 때의 화면 |
 | `src/rig.mjs` | 부품 분해 그림(SVG) |
-| `src/view.mjs`, `src/app.mjs` | 추천 화면, 누를 때의 동작, 자료가 늦거나 실패할 때 |
+| `src/view.mjs`, `src/app.mjs` | 추천 화면, 누를 때의 동작 |
 | `src/phone.css` | 휴대폰 배치 |
 | `src/tone.js` | 바탕색 고르기 |
 | `scripts/fetch.mjs`, `scripts/history.mjs` | GenRank API 받기, 주마다 쌓기 |

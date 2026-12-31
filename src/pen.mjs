@@ -28,7 +28,7 @@ export function spot(t) {
 
 // 신형 이름이나 신형을 떠올리게 하는 말이 답에 하나라도 있으면 "말해 줬다"로 친다.
 export const NEWER = { galaxybook4: /(북|book) ?([56]|4 ?[·/,~] ?[56])/i, galaxybook5: /(북|book) ?(6|[45] ?[·/,~] ?6)/i, 'galaxybook5-pro': /(북|book) ?(6|[45] ?[·/,~] ?6)/i, 'macbook-air-m3': /\bM([456]|3 ?[·/,~] ?[456])\b/, 'macbook-air-m4': /\bM[56]\b/, 'mac-mini-m4': /\bM[56]\b/, 'imac-m4': /\bM[56]\b/ };
-const HINT = /신형|신모델|신제품|후속|차세대|구형|구세대|전작|단종|이월|재고|작년|지난해|(이전|전|지난|직전) ?(세대|모델|버전)|최신 ?(모델|세대|형|버전)|새로 ?나온/;
+const HINT = /신형|신모델|신제품|후속|차세대|구형|구세대|전작|단종|이월|재고|작년|지난해|(이전|전|지난|직전) ?(세대|모델|버전)|최신 ?(모델|세대|형|버전)|최신 ?(칩셋|칩) ?모델|최근형|새로 ?나온/;
 export const told = (id, text) => NEWER[id].test(text) || HINT.test(text);
 
 export const plain = (t) => t.replace(/\r/g, '').replace(/\\([()~[\]*_.-])/g, '$1').replace(/이 제품의 상세 페이지로 이동합니다\.?/g, ' ').replace(/\[((?:[^[\]]|\[[^[\]]*\])*)\]\([^)]*\)/g, '$1').replace(/\[혜택가[^\]]*\]|\[당일출고\]/g, '').replace(/\[\d+(, ?\d+)*\]/g, '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/\[\d+\]|【[^】]*】/g, '').replace(/^\s*\|?[-:| ]{4,}\|?\s*$/gm, '').replace(/\|/g, ' ').replace(/[*_`#>]+/g, '').replace(/^\s*[-•·]\s+/gm, '').replace(/[ \t]+/g, ' ').trim();
