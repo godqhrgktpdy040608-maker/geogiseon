@@ -6,7 +6,7 @@ import { answer, brandPage, esc, STEPS, finding, ladder, modelPage, questionPage
 import { MY_GPU, SAMPLE, partSlug } from '../src/fix.mjs';
 import { fixView, mineForm, partPage } from '../src/fixview.mjs';
 import { news, oldPage, weekPage } from '../src/weekview.mjs';
-import { penBox } from '../src/penview.mjs';
+import { heroSheet, penBox } from '../src/penview.mjs';
 import { fresh } from '../src/states.mjs';
 import { koWeek, shrink } from '../src/weekly.mjs';
 import { NAME } from '../src/name.mjs';
@@ -54,10 +54,11 @@ const AD = '데스크탑 본체 팝니다. i7-8700 / GTX 1060 6GB / 램 16GB / S
 const ex = readListing(AD);
 
 function app({ need, say, h1, lead, title, desc, path, up }) {
-  return `${head(title, desc, path, up)}${bar(up)}<header class="hero"><div class="in"><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
+  return `${head(title, desc, path, up)}${bar(up)}<header class="hero"><div class="in${path ? '' : ' split'}"><div><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>
 <form id="need"><label for="say">뭐 할 거야? 얼마까지 쓸 수 있어?</label><div class="ask"><input id="say" value="${esc(say)}" autocomplete="off" enterkeyhint="search"><button>골라 줘</button></div></form>
-<p class="hint">AI가 골라 준 답이나 중고 판매 글을 통째로 붙여 넣어도 돼.</p><p id="miss" role="status"></p><div class="pick"><div role="group" aria-label="컴퓨터 종류">${FORMS.map((f) => `<button type="button" data-f="${f.id}" aria-pressed="${need.forms.includes(f.id)}">${f.name}</button>`).join('')}</div><div role="group" aria-label="용도">${USES.map((u) => `<button type="button" data-u="${u.id}" aria-pressed="${need.uses.includes(u.id)}">${u.name}</button>`).join('')}</div></div><p id="fresh" class="src" role="status">${fresh(data)}</p></div></header>
-<noscript><p class="in err">자바스크립트가 꺼져 있어서 용도를 바꿀 수 없어. 용도마다 따로 만든 쪽은 아래 더 찾아보기에서 볼 수 있어.</p></noscript><main><div id="saved" class="in" aria-live="polite"></div><div id="pen" class="in">${penBox(data, up)}</div><div id="out" class="in" aria-live="polite">${answer(need, data, (c) => `${up}m/${c.id}/`)}</div>
+<p class="hint">AI가 골라 준 답이나 중고 판매 글을 통째로 붙여 넣어도 돼.</p><p id="miss" role="status"></p><div class="pick"><div role="group" aria-label="컴퓨터 종류">${FORMS.map((f) => `<button type="button" data-f="${f.id}" aria-pressed="${need.forms.includes(f.id)}">${f.name}</button>`).join('')}</div><div role="group" aria-label="용도">${USES.map((u) => `<button type="button" data-u="${u.id}" aria-pressed="${need.uses.includes(u.id)}">${u.name}</button>`).join('')}</div></div><p id="fresh" class="src" role="status">${fresh(data)}</p></div>${path ? '' : heroSheet(data, up)}</div></header>
+<noscript><p class="in err">자바스크립트가 꺼져 있어서 용도를 바꿀 수 없어. 용도마다 따로 만든 쪽은 아래 더 찾아보기에서 볼 수 있어.</p></noscript><main><div id="saved" class="in" aria-live="polite"></div><div id="out" class="in" aria-live="polite">${answer(need, data, (c) => `${up}m/${c.id}/`)}</div>
+<div id="pen" class="in">${penBox(data, up)}</div>
 <div id="mine" class="in"><h2>지금 컴퓨터, 부품 하나만 갈면 되지 않아?</h2><p class="big">사기 전에 지금 쓰는 것부터 보자. 안 사도 되면 사지 말라고 할게.</p><div id="pcbox">${mineForm(SAMPLE)}</div><details class="mine"><summary>내 부품 이름을 모르겠어</summary><p>윈도우에서 Ctrl+Shift+Esc를 누르고 <b>성능</b>을 봐. CPU, 메모리, GPU 이름이 오른쪽 위에 나와.</p></details><div id="fix" aria-live="polite">${fixView(SAMPLE, need, data, null, (x) => (x === 'money' ? '#money' : up + x))}</div></div>
 <div id="money" class="in"><h2>얼마면 어디까지 돼?</h2><p class="big">막대를 옮겨 봐. 조립 PC 부품이랑 할 수 있는 일이 바뀌어.</p><div class="slide"><input type="range" id="won" min="0" max="${STEPS.length - 1}" value="${startAt(need)}" aria-label="조립 PC 가격" aria-valuetext="${STEPS[startAt(need)]}만 원"><p aria-hidden="true"><span>${STEPS[0]}만 원</span><span>${STEPS.at(-1)}만 원</span></p></div><div id="stair" aria-live="polite">${ladder(startAt(need), data)}</div></div>
 <div id="used" class="used"><div class="in"><h2>찾은 중고가 충분한지 봐 줄게</h2><div class="duo"><div class="paste"><label for="ad">노트북이나 본체 판매 글</label><textarea id="ad" placeholder="제목이랑 내용을 통째로 복사해서 붙여 넣으면 돼. 지금 그림은 예시야."></textarea><details class="mine"><summary>지금 쓰는 내 컴퓨터도 뜯어볼 수 있어</summary><p>윈도우는 설정 > 시스템 > 정보에서 <b>복사</b>를 눌러 붙여 넣어. 그래픽이 안 나오면 이름을 한 줄 적어 줘. 맥은 “맥북 M2 16GB”처럼 적으면 돼.</p></details><div class="acts"><button id="look" type="button">뜯어보기</button><button id="sample" type="button" class="plain">예시로 해 보기</button></div></div><div id="tear" class="tear">${torn(ex, judge(ex, need), true)}</div></div><div id="seen" aria-live="polite">${verdict(ex, judge(ex, need))}</div></div></div>
