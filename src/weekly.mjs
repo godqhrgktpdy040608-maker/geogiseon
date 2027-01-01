@@ -1,4 +1,5 @@
 import { told } from './pen.mjs';
+import { sentence } from './fit.mjs';
 // 주마다 쌓은 기록(data/history.json)에서 보여 줄 것을 뽑는다.
 const KO = { 'serpapi/naver-ai-overview': '네이버 AI 브리핑', 'serpapi/naver-ai-mode': '네이버 AI 탭', 'serpapi/bing-copilot': '마이크로소프트 코파일럿', 'serpapi/google-ai-mode': 'Google AI 모드', 'google/gemini-3.6-flash': 'Gemini 3.6 Flash' };
 const union = (a = [], b = []) => [...new Set([...a, ...b])];
@@ -15,7 +16,14 @@ export function shrink(h, models) {
     for (const [k, v] of Object.entries(tidy)) (part[k] ??= Array(h.weeks.length).fill(0))[i] = v.length;
     for (const [k, v] of Object.entries(w.item)) (item[k] ??= Array(h.weeks.length).fill(0))[i] = v.length;
   });
-  return { weeks: h.weeks.map((w) => w.week), ais: h.weeks.map((w) => Object.keys(w.asked).length), panel: h.weeks.map((w) => Object.keys(w.asked).sort().join()).map((p, i, all) => p === all[i + 1]), part, item, silent: silent(h, name) };
+  return { weeks: h.weeks.map((w) => w.week), ais: h.weeks.map((w) => Object.keys(w.asked).length), panel: h.weeks.map((w) => Object.keys(w.asked).sort().join()).map((p, i, all) => p === all[i + 1]), part, item, silent: silent(h, name), size: size(h, name) };
+}
+// 그래픽카드를 권한 답 가운데 카드 길이를 숫자로 알려 준 답
+export function size(h, name = (x) => x) {
+  const by = {}, rows = [];
+  for (const w of h.weeks) for (const a of w.size ?? []) { const b = (by[a.m] ??= { name: name(a.m), all: 0, told: 0 }); b.all++; if (a.s) { b.told++; rows.push({ week: w.week, ai: name(a.m), s: sentence(a.s) }); } }
+  const list = Object.values(by).sort((a, b) => b.told - a.told || b.all - a.all);
+  return { all: list.reduce((n, b) => n + b.all, 0), told: rows.length, by: list, rows };
 }
 // AI가 구형을 권한 답 가운데 신형이 나왔다는 말이 한마디도 없던 답
 export function silent(h, name = (x) => x) {

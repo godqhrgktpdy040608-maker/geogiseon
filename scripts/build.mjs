@@ -7,9 +7,11 @@ import { answer, brandPage, esc, STEPS, finding, ladder, modelPage, questionPage
 import { MY_GPU, SAMPLE, partSlug } from '../src/fix.mjs';
 import { fixView, mineForm, partPage } from '../src/fixview.mjs';
 import { news, oldPage, weekPage } from '../src/weekview.mjs';
-import { heroSheet, penBox } from '../src/penview.mjs';
+import { penBox } from '../src/penview.mjs';
 import { fresh } from '../src/states.mjs';
 import { koWeek, shrink } from '../src/weekly.mjs';
+import { ROOM } from '../src/fit.mjs';
+import { fitBox, fitPage, heroFit, rulerBox } from '../src/fitview.mjs';
 import { NAME } from '../src/name.mjs';
 
 const SITE = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/$/, '');
@@ -56,20 +58,21 @@ const ex = readListing(AD);
 
 function app({ need, say, h1, lead, title, desc, path, up }) {
   return `${head(title, desc, path, up)}${jobFirst}${bar(up)}<header class="hero"><div class="in"><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${jobNav}
-<div class="${path ? '' : 'split'}" data-on="need mine pen used"><div><form id="need" data-on="need"><label for="say">뭐 할 거야? 얼마까지 쓸 수 있어?</label><div class="ask"><input id="say" value="${esc(say)}" autocomplete="off" enterkeyhint="search"><button>골라 줘</button></div></form>
-<p id="miss" role="status" data-on="need"></p><p class="for" data-on="mine pen used">뭐 할 컴퓨터야?</p><div class="pick"><div role="group" aria-label="용도">${USES.map((u) => `<button type="button" data-u="${u.id}" aria-pressed="${need.uses.includes(u.id)}">${u.name}</button>`).join('')}</div><div role="group" aria-label="컴퓨터 종류" data-on="need">${FORMS.map((f) => `<button type="button" data-f="${f.id}" aria-pressed="${need.forms.includes(f.id)}">${f.name}</button>`).join('')}</div></div><p id="fresh" class="src" role="status" data-on="need">${fresh(data)}</p></div>${path ? '' : heroSheet(data, up)}</div></div></header>
+<div class="${path ? '' : 'split'}" data-on="need fit mine pen used"><div><form id="need" data-on="need"><label for="say">뭐 할 거야? 얼마까지 쓸 수 있어?</label><div class="ask"><input id="say" value="${esc(say)}" autocomplete="off" enterkeyhint="search"><button>골라 줘</button></div></form>
+<p id="miss" role="status" data-on="need"></p><p class="for" data-on="fit mine pen used">뭐 할 컴퓨터야?</p><div class="pick"><div role="group" aria-label="용도">${USES.map((u) => `<button type="button" data-u="${u.id}" aria-pressed="${need.uses.includes(u.id)}">${u.name}</button>`).join('')}</div><div role="group" aria-label="컴퓨터 종류" data-on="need">${FORMS.map((f) => `<button type="button" data-f="${f.id}" aria-pressed="${need.forms.includes(f.id)}">${f.name}</button>`).join('')}</div></div><p id="fresh" class="src" role="status" data-on="need">${fresh(data)}</p></div>${path ? '' : heroFit(data)}</div></div></header>
 <noscript><p class="in err">자바스크립트가 꺼져 있어서 용도를 바꿀 수 없어. 용도마다 따로 만든 쪽은 아래 더 찾아보기에서 볼 수 있어.</p></noscript><main><div id="saved" class="in" data-on="need" aria-live="polite"></div><div id="out" class="in" data-on="need" aria-live="polite">${answer(need, data, (c) => `${up}m/${c.id}/`)}</div>
+<div id="fit" class="in" data-on="fit">${fitBox(ROOM.start, need, data, up)}</div>
 <div id="pen" class="in" data-on="pen">${penBox(data, up)}</div>
-<div id="mine" class="in" data-on="mine"><h2>지금 컴퓨터, 부품 하나만 갈면 되지 않아?</h2><p class="big">사기 전에 지금 쓰는 것부터 보자. 안 사도 되면 사지 말라고 할게.</p><div id="pcbox">${mineForm(SAMPLE)}</div><details class="mine"><summary>내 부품 이름을 모르겠어</summary><p>윈도우에서 Ctrl+Shift+Esc를 누르고 <b>성능</b>을 봐. CPU, 메모리, GPU 이름이 오른쪽 위에 나와.</p></details><div id="fix" aria-live="polite">${fixView(SAMPLE, need, data, null, (x) => (x === 'money' ? '#money' : up + x))}</div></div>
+<div id="mine" class="in" data-on="mine"><h2>지금 컴퓨터, 부품 하나만 갈면 되지 않아?</h2><p class="big">사기 전에 지금 쓰는 것부터 보자. 안 사도 되면 사지 말라고 할게.</p><div id="pcbox">${mineForm(SAMPLE)}</div><details class="mine"><summary>내 부품 이름을 모르겠어</summary><p>윈도우에서 Ctrl+Shift+Esc를 누르고 <b>성능</b>을 봐. CPU, 메모리, GPU 이름이 오른쪽 위에 나와.</p></details><div id="fix" aria-live="polite">${fixView(SAMPLE, need, data, null, (x) => (['money', 'fit'].includes(x) ? `#${x}` : up + x))}</div></div>
 <div id="money" class="in later" data-see-at="money" data-on="need"><h2>얼마면 어디까지 돼?</h2><p class="big">막대를 옮겨 봐. 조립 PC 부품이랑 할 수 있는 일이 바뀌어.</p><div class="slide"><input type="range" id="won" min="0" max="${STEPS.length - 1}" value="${startAt(need)}" aria-label="조립 PC 가격" aria-valuetext="${STEPS[startAt(need)]}만 원"><p aria-hidden="true"><span>${STEPS[0]}만 원</span><span>${STEPS.at(-1)}만 원</span></p></div><div id="stair" aria-live="polite">${ladder(startAt(need), data)}</div></div>
 <div id="used" class="used" data-on="used"><div class="in"><h2>찾은 중고가 충분한지 봐 줄게</h2><div class="duo"><div class="paste"><label for="ad">노트북이나 본체 판매 글</label><textarea id="ad" placeholder="제목이랑 내용을 통째로 복사해서 붙여 넣으면 돼. 지금 그림은 예시야."></textarea><details class="mine"><summary>지금 쓰는 내 컴퓨터도 뜯어볼 수 있어</summary><p>윈도우는 설정 > 시스템 > 정보에서 <b>복사</b>를 눌러 붙여 넣어. 그래픽이 안 나오면 이름을 한 줄 적어 줘. 맥은 “맥북 M2 16GB”처럼 적으면 돼.</p></details><div class="acts"><button id="look" type="button">뜯어보기</button><button id="sample" type="button" class="plain">예시로 해 보기</button></div></div><div id="tear" class="tear">${torn(ex, judge(ex, need), true)}</div></div><div id="seen" aria-live="polite">${verdict(ex, judge(ex, need))}</div></div></div>
-<div class="in" data-on="news"><div id="news">${news(data, up)}</div>${finding(data)}</div><div class="in">${index(up)}</div></main>${foot}${jobTabs}
+<div class="in" data-on="news"><div id="news">${news(data, up)}</div>${finding(data)}</div><div class="in">${index(up)}</div></main>${foot}${jobTabs}${rulerBox}
 <script id="data" type="application/json">${JSON.stringify({ data, need, ad: AD, root: up || './' }).replace(/</g, '\\u003c')}</script><script type="module" src="${up}app.mjs"></script></body></html>`;
 }
 
 await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
-for (const f of ['name.mjs', 'catalog.mjs', 'brain.mjs', 'rig.mjs', 'view.mjs', 'pen.mjs', 'penview.mjs', 'states.mjs', 'fix.mjs', 'fixview.mjs', 'weekly.mjs', 'weekview.mjs', 'jobs.mjs', 'app.mjs', 'tone.js', 'style.css']) await cp(`src/${f}`, `dist/${f}`);
+for (const f of ['name.mjs', 'catalog.mjs', 'brain.mjs', 'rig.mjs', 'view.mjs', 'pen.mjs', 'penview.mjs', 'states.mjs', 'fix.mjs', 'fit.mjs', 'fitview.mjs', 'ruler.mjs', 'fixview.mjs', 'weekly.mjs', 'weekview.mjs', 'jobs.mjs', 'app.mjs', 'tone.js', 'style.css']) await cp(`src/${f}`, `dist/${f}`);
 await cp('public', 'dist', { recursive: true });
 const urls = [''];
 const say = '롤이랑 배그, 200만 원';
@@ -96,6 +99,7 @@ for (const [k, [h, p, rows]] of Object.entries(LIST)) {
 }
 const page = async (path, title, desc, body, up) => { urls.push(path); await mkdir(`dist/${path}`, { recursive: true }); await writeFile(`dist/${path}index.html`, `${head(`${title} | ${NAME}`, desc, path, up)}${bar(up)}<main class="in">${body}</main>${foot}</body></html>`); };
 for (const g of MY_GPU) await page(`p/${partSlug(g)}/`, `${g}, 아직 쓸 만할까: 되는 게임과 작업, 갈아탈 그래픽카드`, `${g}로 롤, 발로란트, 배그, 고사양 게임, 영상 편집, 캐드가 되는지와 이번 주에도 권하는 AI가 몇 곳인지 정리했습니다.`, partPage(g, data, slugs[g]?.slug), '../../');
+await page('fit/', `그래픽카드 길이표: 내 본체에 들어갈까`, `RTX 5050부터 RX 9070 XT까지 그래픽카드 8종의 짧은 모델과 긴 모델 길이를 출처와 함께 적었습니다. AI 답 ${hist.size.all}개 중 카드 길이를 알려 준 답은 ${hist.size.told}개입니다.`, fitPage(data, '../'), '../');
 const s = hist.silent;
 await page('old/', `AI가 말 안 해 준 신형: 구형을 권한 답 ${s.all}개 중 ${s.none}개`, `신형이 나온 노트북과 컴퓨터를 권하면서 신형이 나왔다는 말을 하지 않은 AI 답을 ${hist.weeks.length}주치 모았습니다. 제품, AI, 질문, 주마다 근거를 달았습니다.`, oldPage(data, '../'), '../');
 // 매주 월요일 한 장씩 쌓인다. week/는 늘 가장 최근 주다.

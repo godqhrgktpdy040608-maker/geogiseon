@@ -6,6 +6,9 @@ import { fixView, mineForm, mineNews } from './fixview.mjs';
 import { news } from './weekview.mjs';
 import { mark, spot } from './pen.mjs';
 import { penResult, penSvg, real, samples, sheet } from './penview.mjs';
+import { ROOM, best, cm, lineup } from './fit.mjs';
+import { askSeller, fitResult, roomNews } from './fitview.mjs';
+import { ruler } from './ruler.mjs';
 import { jobOf } from './jobs.mjs';
 import { EMPTY, fresh, load } from './states.mjs';
 import { STEPS, answer, finding, ladder, meetList, saved, startAt, torn, verdict } from './view.mjs';
@@ -15,7 +18,7 @@ const boot = JSON.parse($('#data').textContent), { root } = boot;
 let data = boot.data, cur = boot.ad;
 const link = (c) => `${root}m/${c.id}/`;
 let need = boot.need, pc = { ...SAMPLE }, swaps = null, own = false;
-const at = (x) => (['money', 'mine'].includes(x) ? `#${x}` : root + x);
+const at = (x) => (['money', 'mine', 'fit'].includes(x) ? `#${x}` : root + x);
 const words = () => [...FORMS.filter((f) => need.forms.includes(f.id)).map((f) => f.name), ...USES.filter((x) => need.uses.includes(x.id)).map((x) => x.name), ...(need.avoid ?? []).map((b) => `${b === 'mac' ? '맥북' : b} 말고`), need.budget && `${need.budget}만 원`, need.light && '가벼운 걸로'].filter(Boolean).join(', ');
 const chips = () => {
   document.querySelectorAll('[data-u]').forEach((b) => b.setAttribute('aria-pressed', need.uses.includes(b.dataset.u)));
@@ -32,7 +35,15 @@ const meeting = () => { try { return JSON.parse(localStorage.getItem(MEET)); } c
 function store(key, v) { try { if (v) localStorage.setItem(key, JSON.stringify(v)); else localStorage.removeItem(key); return true; } catch { return false; } }
 function shelf() {
   const m = meeting();
-  const me = remembered(); $('#saved').innerHTML = (me ? mineNews(me, data, at) : '') + (m?.ad ? `<section>${meetList(readListing(m.ad), m.done ?? [])}</section>` : '') + saved(kept(), data, link);
+  const me = remembered(); const rm = myRoom(); $('#saved').innerHTML = (rm ? roomNews(rm, need, data, at) : '') + (me ? mineNews(me, data, at) : '') + (m?.ad ? `<section>${meetList(readListing(m.ad), m.done ?? [])}</section>` : '') + saved(kept(), data, link);
+}
+// 그래픽카드 자리: 폰으로 재거나 막대로 옮긴 길이
+const MYROOM = 'room';
+const myRoom = () => { try { return JSON.parse(localStorage.getItem(MYROOM)); } catch { return null; } };
+let room = myRoom()?.mm ?? ROOM.start, measured = !!myRoom();
+function fitting() {
+  $('#room').value = room; $('#room').setAttribute('aria-valuetext', cm(room)); $('#roomout').textContent = cm(room);
+  $('#fits').innerHTML = fitResult(room, need, data, { measured, page: `${root}fit/` });
 }
 const MINE = 'mypc';
 const remembered = () => { try { return JSON.parse(localStorage.getItem(MINE)); } catch { return null; } };
@@ -65,7 +76,7 @@ function draw(scroll) {
   try { history.replaceState(null, '', (p.size ? `?${p}` : location.pathname) + (scroll ? '' : location.hash)); } catch { /* 주소를 못 바꾸는 곳에서도 동작한다 */ }
   if ($('#ad').value.trim()) look();
   if ($('#ai').value.trim()) red();
-  $('#won').value = startAt(need); climb(); swaps = null; fix();
+  $('#won').value = startAt(need); climb(); swaps = null; fix(); fitting();
   if (scroll) $('#out').scrollIntoView({ behavior: smooth(), block: 'start' });
 }
 function climb() { const i = +$('#won').value; $('#won').setAttribute('aria-valuetext', `${STEPS[i]}만 원`); $('#stair').innerHTML = ladder(i, data); }
@@ -105,6 +116,8 @@ $('.pick').addEventListener('click', (e) => {
   $('#say').value = words(); $('#miss').textContent = ''; draw(false);
 });
 $('#won').addEventListener('input', climb);
+$('#room').addEventListener('input', (e) => { room = +e.target.value; measured = false; fitting(); });
+$('#measure').addEventListener('click', () => { const b = best(lineup(ROOM.max, need, data)); ruler($('#ruler'), { mm: b.size.s[0] }, (mm) => { room = mm; measured = true; fitting(); to('#fits'); }); });
 $('#look').addEventListener('click', look);
 $('#sample').addEventListener('click', () => { $('#ad').value = boot.ad; look(); if (innerWidth <= 860) to('#tear'); });
 async function copy(btn, text, done) {
@@ -135,6 +148,9 @@ document.addEventListener('click', (e) => {
     const ok = store(MINE, { pc, need: { uses: need.uses }, week: data.hist.weeks[0], n: data.hist.part[pc.gpu]?.[0] ?? 0 });
     e.target.textContent = ok ? '기억했어. 다시 오면 첫 화면에 있어' : '이 브라우저는 저장을 막아 뒀어'; if (ok) shelf();
   }
+  if (e.target.id === 'keeproom') { const ok = store(MYROOM, { mm: room, uses: need.uses, top: best(lineup(room, need, data))?.p.id ?? null }); e.target.textContent = ok ? '기억했어. 다시 오면 첫 화면에 있어' : '이 브라우저는 저장을 막아 뒀어'; if (ok) shelf(); }
+  if (e.target.id === 'unroom') { store(MYROOM, null); shelf(); }
+  if (e.target.id === 'fitcopy') copy(e.target, askSeller(room, best(lineup(room, need, data))), '복사했어');
   if (e.target.id === 'unpc') { store(MINE, null); shelf(); }
   if (e.target.id === 'fixlink') { own = true; draw(false); copy($('#fixlink'), `${location.origin}${location.pathname}${location.search}#mine`, '링크를 복사했어'); }
   if (e.target.id === 'fixpic') { const p = plan(pc, need, data), s = swaps ?? p.swaps; picture(e.target, '#fix svg', `내 컴퓨터 ${[p.l.cpu?.name.replace(/ \(.*/, ''), pc.gpu || '내장 그래픽', `${pc.ram}GB`].join(', ')}`, sayFor(p, s, enough(after(p, s), need)), '너도 사기 전에 물어봐'); }
@@ -186,6 +202,7 @@ if (p.get('u')) {
   need = { uses: list('u', USES.map((u) => u.id)), forms: list('f', FORMS.map((f) => f.id)), avoid: list('x', ['mac', '삼성', 'LG', '레노버', 'HP']), budget: b > 0 && b < 1000 ? b : null, light: p.has('l') };
   $('#say').value = words(); draw(false);
 } else if (own) draw(false); else chips();
+if (measured) fitting();
 hearts(); shelf(); refresh();
 
 // #이 바뀌면(할 일 누르기, 뒤로 가기) 화면을 바꾸고, 할 일 고르는 곳부터 다시 보여 준다

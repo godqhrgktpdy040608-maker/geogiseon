@@ -3,15 +3,28 @@ const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const T = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png' };
 const SIZES = [[320, '아이폰 SE 1세대'], [344, '갤럭시 Z 폴드 접었을 때'], [360, '갤럭시 S 시리즈'], [375, '아이폰 SE 3세대'], [393, '아이폰 15·16'], [412, '갤럭시 울트라'], [430, '아이폰 프로 맥스']];
-const PAGES = ['?u=pubg,solidworks&f=build,mini&b=200', '?c=i5-6500&g=GTX+1060&r=8', 'u/lol/', 'p/gtx-1060/', 'week/', 'old/', 'm/galaxybook4/', 'b/samsung/', 'q/'];
+const PAGES = ['?u=pubg,solidworks&f=build,mini&b=200', '?c=i5-6500&g=GTX+1060&r=8', 'u/lol/', 'p/gtx-1060/', 'week/', 'old/', 'fit/', 'm/galaxybook4/', 'b/samsung/', 'q/'];
 const root = path.join(__dirname, '../dist');
 const srv = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
   if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': T[path.extname(f)] ?? 'text/plain' }); r.end(fs.readFileSync(f));
 });
+// 폰을 자로 쓰기: 실제 1mm가 몇 픽셀인지 정해 두고, 학생증 모서리와 막히는 곳을 손가락처럼 끌어 본다
+const bad = [];
+async function fit(p, at) {
+  const H = 800, W = p.viewportSize().width, ppm = W / 67, drag = async (dx, dy) => { const x = W / 2, y = H / 2; await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + dx / 2, y + dy / 2); await p.mouse.move(x + dx, y + dy); await p.mouse.up(); };
+  await p.evaluate(() => { localStorage.removeItem('screen'); document.getElementById('measure').click(); });
+  const c = await p.$eval('.corner', (e) => [parseFloat(e.style.left), parseFloat(e.style.top)]), under = 12; // 화면 아래로 12mm 더 내려가야 폰 끝
+  await drag(12 + 53.98 * ppm - c[0], H + under * ppm - 85.6 * ppm - c[1]); await p.click('[data-r=set]');
+  const mm = () => p.$eval('.stop', (e) => +e.getAttribute('aria-valuenow')), a = await mm(); if (!a) return bad.push(`${at}: 크기 맞추기가 안 됨`);
+  const side = await p.$$eval('.side button', (l) => Math.min(...l.map((b) => b.offsetWidth))); if (side < 44) bad.push(`${at}: 재기 버튼이 ${side}px`);
+  await p.click('[data-r=move]'); await drag(0, 40 * ppm); const got = await mm(), want = a + (H - 70 + under * ppm) / ppm - 40;
+  await p.click('[data-r=done]'); if (Math.abs(got - want) > 2) bad.push(`${at}: ${want.toFixed()}mm를 ${got}mm로 잼`);
+  if (!(await p.textContent('#fits')).includes('폰으로 잰')) bad.push(`${at}: 잰 결과가 안 나옴`);
+}
 srv.listen(0, async () => {
-  const at = `http://localhost:${srv.address().port}/`, b = await chromium.launch(), bad = [];
+  const at = `http://localhost:${srv.address().port}/`, b = await chromium.launch();
   await Promise.all(SIZES.map(async ([w]) => {
     const p = await b.newPage({ viewport: { width: w, height: 800 } });
     p.on('pageerror', (e) => bad.push(`${w}: ${e.message}`));
@@ -19,10 +32,10 @@ srv.listen(0, async () => {
       await p.goto(at + u, { waitUntil: 'domcontentloaded' });
       await p.click('.tone summary');
       // 할 일을 하나씩 열어, 그 화면만 보이는지와 기능이 되는지까지 본다
-      const jobs = (await p.$('.tabs')) ? ['pen', 'mine', 'used', 'news', 'need'] : [''], go = { pen: async () => { await p.fill('#ai', '1. 삼성 갤럭시북4: 가성비가 좋아요. 2. 레노버 LOQ 15 (RTX 4050) 3. 맥북 에어 M3 8GB 램'); await p.click('#red'); if (!(await p.$('#re'))) bad.push(`${w} ${u}: 빨간펜이 안 됨`); }, mine: async () => { await p.click('[data-swap=gpu]', { timeout: 1500 }).catch(() => {}); await p.click('#mypc'); }, used: async () => { await p.click('#sample'); await p.click('#copy'); }, need: async () => { await p.click('[data-see=money]'); } };
+      const jobs = (await p.$('.tabs')) ? ['fit', 'pen', 'mine', 'used', 'news', 'need'] : [''], go = { fit: () => fit(p, `${w} ${u}`), pen: async () => { await p.fill('#ai', '1. 삼성 갤럭시북4: 가성비가 좋아요. 2. 레노버 LOQ 15 (RTX 4050) 3. 맥북 에어 M3 8GB 램'); await p.click('#red'); if (!(await p.$('#re'))) bad.push(`${w} ${u}: 빨간펜이 안 됨`); }, mine: async () => { await p.click('[data-swap=gpu]', { timeout: 1500 }).catch(() => {}); await p.click('#mypc'); }, used: async () => { await p.click('#sample'); await p.click('#copy'); }, need: async () => { await p.click('[data-see=money]'); } };
       const r = { over: 0, small: [] };
       for (const j of jobs) {
-        if (j) { await p.click(`.tabs a[href="#${j}"]`); await p.waitForFunction((j) => document.documentElement.dataset.job === j, j); await go[j]?.(); const seen = await p.evaluate(() => ['need', 'pen', 'mine', 'used', 'news'].filter((x) => document.getElementById(x).offsetParent)); if (seen.join() !== j) bad.push(`${w} ${u}#${j}: ${seen.join(', ')}이 보임`); }
+        if (j) { await p.click(`.tabs a[href="#${j}"]`); await p.waitForFunction((j) => document.documentElement.dataset.job === j, j); await go[j]?.(); const seen = await p.evaluate(() => ['need', 'fit', 'pen', 'mine', 'used', 'news'].filter((x) => document.getElementById(x).offsetParent)); if (seen.join() !== j) bad.push(`${w} ${u}#${j}: ${seen.join(', ')}이 보임`); }
         const x = await p.evaluate(() => ({ wide: [...document.querySelectorAll('main *, header *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.cards, .kinds, .pick')).slice(0, 3).map((e) => `${e.tagName}.${e.className}`).join(', '), over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('button, select, .go a, .tabs a, .jobs a, summary, .meet label, input[type=range]')].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 44).map((e) => e.textContent || e.id) }));
         if (x.over > 0) bad.push(`${w} ${u}#${j}: ${x.wide}`); r.over = Math.max(r.over, x.over); r.small.push(...x.small);
       }

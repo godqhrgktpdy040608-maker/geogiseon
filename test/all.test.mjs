@@ -217,3 +217,26 @@ test('구형을 권한 대목: 나란히 적은 신형과 떼어 적은 칩 이�
 test('할 일: 안쪽 자리로 들어와도 맞는 화면을 열고, 모르는 #은 첫 화면이다', () => {
   assert.deepEqual(['#pen', '#fix', '#tear', '#money', '', '#nope'].map(jobOf), ['pen', 'mine', 'used', 'need', 'need', 'need']);
 });
+
+test('폰을 자로 쓰기: 학생증 모서리 한 점에서 크기와 폰 끝을 되찾는다', async () => {
+  const { CARD, calibrate, mmAt, yAt } = await import('../src/fit.mjs');
+  // 1mm가 5.8픽셀이고 폰 끝이 화면 아래로 14mm 더 내려간 폰
+  const ppm = 5.8, height = 700, left = 12, edge = height + 14 * ppm, c = calibrate({ left, x: left + CARD.w * ppm, y: edge - CARD.h * ppm, height });
+  assert.ok(Math.abs(c.ppm - ppm) < 1e-9 && Math.abs(c.edge - edge) < 1e-9 && !c.why);
+  assert.ok(Math.abs(mmAt(yAt(197, 110, c), 110, c) - 197) < 1e-9);
+  assert.ok(calibrate({ left, x: 100, y: 300, height }).why, '카드 너비가 안 맞으면 다시 재라고 한다');
+  assert.ok(calibrate({ left, x: left + CARD.w * ppm, y: 20, height }).why, '폰 끝이 화면 안쪽이면 다시 재라고 한다');
+});
+test('들어가는 그래픽카드: 1cm 넘게 남는 것만 들어간다고 한다', async () => {
+  const { SIZE, best, fits, lineup } = await import('../src/fit.mjs'), s = SIZE.rtx5060;
+  assert.deepEqual([196, 200, 207, 309, 310].map((r) => fits(r, s)), ['no', 'tight', 'short', 'short', 'all']);
+  for (const [id, x] of Object.entries(SIZE)) assert.ok(x.s[0] < x.l[0] && [x.s, x.l].every((v) => /^https:/.test(v[2])), id);
+  assert.equal(best(lineup(130, { uses: [] }, { questions: [] })), null);
+});
+test('길이를 알려 준 답: 센 수와 남긴 대목이 맞는다', async () => {
+  const { LEN, sentence } = await import('../src/fit.mjs'), { size } = await import('../src/weekly.mjs');
+  const h = JSON.parse(await (await import('node:fs/promises')).readFile('data/history.json', 'utf8')), z = size(h);
+  assert.equal(z.told, z.rows.length); assert.ok(z.all >= z.told && z.rows.every((r) => LEN.test(r.s) && !r.s.includes('tr=aitab')));
+  assert.ok(!LEN.test('케이스는 300mm 이상을 지원해야 해요')); assert.ok(LEN.test('길이가 21.1센티미터로 짧아요'));
+  assert.equal(sentence('값이 싸요. 길이가 197mm라서 좋아요. 파워는 550W예요.'), '길이가 197mm라서 좋아요.');
+});
