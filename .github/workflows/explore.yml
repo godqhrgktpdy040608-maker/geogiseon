@@ -1,0 +1,11 @@
+name: 그래픽카드 답에서 크기 얘기 세기
+on: { push: { branches: [claude/explore-size] } }
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/explore.mjs
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
