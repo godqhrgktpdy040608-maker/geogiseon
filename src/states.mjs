@@ -3,10 +3,15 @@ const G = 'https://www.genrank.com/ko-kr/';
 export const STATES = {
   ok: (data, src) => `AI ${data.ais}곳의 추천은 ${src} 자료야. 월요일마다 새로 받아.`,
   slow: (data, src) => `AI 추천 자료가 늦게 오고 있어. 그동안 저장해 둔 ${src} 자료로 보여 줄게.`,
-  fail: (data, src) => `새 자료를 못 받았어. 인터넷 연결을 봐 줘. 지금은 저장해 둔 ${src} 자료야. <button type="button" class="plain" id="again">다시 받기</button>`,
+  fail: (data, src) =>
+    `새 자료를 못 받았어. 인터넷 연결을 봐 줘. 지금은 저장해 둔 ${src} 자료야. <button type="button" class="plain" id="again">다시 받기</button>`,
   stale: (data, src) => `${data.failed}에 GenRank에서 새 자료를 못 받았어. 그래서 마지막으로 받은 ${src} 자료로 보여 주고 있어.`,
 };
-export const fresh = (data, state = 'ok') => STATES[state === 'ok' && data.failed ? 'stale' : state](data, `<a href="${G}">GenRank.com</a> <span class="nb">${data.week}</span> 주`);
+export const fresh = (data, state = 'ok') =>
+  STATES[state === 'ok' && data.failed ? 'stale' : state](
+    data,
+    `<a href="${G}">GenRank.com</a> <span class="nb">${data.week}</span> 주`,
+  );
 export const EMPTY = {
   need: '<div class="empty"><h2>뭐 할 건지부터 알려 줘</h2><p>위에서 용도를 고르거나 “과제랑 롤, 100만 원”처럼 적으면 돼.</p></div>',
   use: '뭐 할 건지 못 알아들었어. 아래에서 골라 줘.',
@@ -20,7 +25,13 @@ export async function load(url, show) {
   try {
     const res = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
     if (!res.ok) throw new Error(res.status);
-    const next = await res.json(); if (!next.week || !next.questions?.length) throw new Error('empty');
-    clearTimeout(slow); return next;
-  } catch { clearTimeout(slow); show('fail'); return null; }
+    const next = await res.json();
+    if (!next.week || !next.questions?.length) throw new Error('empty');
+    clearTimeout(slow);
+    return next;
+  } catch {
+    clearTimeout(slow);
+    show('fail');
+    return null;
+  }
 }
