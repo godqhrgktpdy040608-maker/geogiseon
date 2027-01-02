@@ -3,15 +3,15 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { byId, find } from '../src/catalog.mjs';
 import { FORM_Q, USES, cpu, gpu } from '../src/brain.mjs';
 import { NEWER, excerpt, told } from '../src/pen.mjs';
+import { CASE, HOW, LEN } from '../src/fit.mjs';
 import { client } from './genrank.mjs';
 
 export { told };
 const PART = FORM_Q.part, DEVICE = [...new Set([...USES.flatMap((u) => u.q), ...FORM_Q.mini, ...FORM_Q.aio])];
-const VER = 3, KEEP = 26, FIRST = 10, FILE = 'data/history.json';
+const VER = 4, KEEP = 26, FIRST = 10, FILE = 'data/history.json';
 // 신형이 나온 달의 다음 달부터 구형으로 본다. 출시 달을 모르는 제품은 세지 않는다.
 export const isOld = (c, week) => { const nx = c?.next && byId[c.next]; return !!(nx && NEWER[c.id] && nx.out?.length > 4 && nx.out < week.slice(0, 7)); };
-// 그래픽카드를 권한 답이 그 카드의 길이를 숫자로 적었는지 본다. "300mm 이상"처럼 케이스 기준만 말한 것은 세지 않는다.
-export const LEN = /\d{2,3}(?:\.\d+)?\s*(?:mm|cm|밀리미터|센티미터|센티)(?!\s*이상)/i;
+// 그래픽카드를 권한 답이 그 카드의 길이를 숫자로 적었는지 본다. 기준(LEN)은 src/fit.mjs에 있다.
 const GPU_Q = FORM_Q.part[0];
 const token = (name) => gpu(name)?.name ?? cpu(name)?.name ?? null;
 
@@ -24,7 +24,7 @@ export function digest(week, results) {
       const put = (box, k) => { if (k && !(box[k] ??= []).includes(m)) box[k].push(m); };
       if (r.question.slug === GPU_Q && (a.entities ?? []).some((e) => gpu(e.name))) {
         const t = a.response_text.replace(/\s+/g, ' '), i = t.search(LEN);
-        w.size.push(i < 0 ? { m } : { m, s: t.slice(Math.max(0, i - 90), i + 70).trim() });
+        w.size.push({ m, ...(CASE.test(t) && { c: 1 }), ...(HOW.test(t) && { h: t.slice(Math.max(0, t.search(HOW) - 60), t.search(HOW) + 60).trim() }), ...(i >= 0 && { s: t.slice(Math.max(0, i - 90), i + 70).trim() }) });
       }
       for (const e of a.entities ?? []) {
         if (part) { put(w.part, token(e.name)); continue; }
